@@ -147,12 +147,12 @@ All on `main`, all bit-exact against Python goldens:
   k-induction on the controller (`formal/`). X-propagation testbench.
 - Physical sign-off (`signoff/A56/`): Magic DRC 0, KLayout foundry DRC 0, LVS match, antenna 0,
   STA setup +14.98 ns / hold +0.117 ns over 9 corners at 40 ns.
-- LVDS version (branch `lvds-integration`): CMOS → LVDS → CMOS on one chip, 12/12 bit-exact at RTL
+- LVDS version (the submission): CMOS → LVDS → CMOS on one chip, 12/12 bit-exact at RTL
   and on the routed netlist (`tb/dla_engine_chip_lvds_tb.sv`); full GAN 784/784 over the LVDS link at
   RTL (`tb/dla_engine_chip_gan_tb.sv`, `+define+LVDS_LINK`); formal proof of the link select
   (`formal/dla_link_sel.sby`); the receiver's own verification over 45 corners and Monte Carlo, before
-  and after layout (`analog/lvds_rx/LVDS_RX_DESIGN_RECORD.md`); layout reports in
-  `signoff/A56_lvds_phase2/`.
+  and after layout (`analog/lvds_rx/LVDS_RX_DESIGN_RECORD.md`); layout reports of the layout of
+  record (run `acv_lvds7b`) in `signoff/A56_lvds_phase3/`.
 
 ## 8. Open dependencies
 

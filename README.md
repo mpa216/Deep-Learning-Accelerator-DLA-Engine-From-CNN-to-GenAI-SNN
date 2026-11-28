@@ -4,11 +4,11 @@
 MNIST GAN generator on a structural INT8 matrix engine, backed by physical GlobalFoundries
 180nm (GF180MCU) SRAM macros. The submission is the **bridge-wrapped chip `dla_engine_chip`**,
 hardened into the Chipathon 2026 **A56 / ACV project block** (1620 × 1110 µm in the organizers' 18-pin
-template; the all-digital chip on `main` was built for the earlier 1675 × 1110 µm block): the eight-macro DLA
+template; the earlier all-digital chip, kept at commit `9be761d`, was built for the 1675 × 1110 µm block): the eight-macro DLA
 core (A×4 + B×4 SRAM, with the 24-bit result buffer moved out of SRAM into flip-flops) plus a 4-wire
 serial host bridge.
 
-> **This branch (`lvds-integration`) is the LVDS version, prepared to replace `main`.** It adds an
+> **This is the LVDS version, the submission on `main`** (merged from `lvds-integration`). It adds an
 > **optional LVDS host link**: a three-lane LVDS receiver hard macro (`lvds_rx_x3`, designed in this
 > repo under `analog/lvds_rx/`) on six analog pads, selected by a new `LINK_SEL` strap, for **18 pad
 > terminals** (the 11 below + 7). With `LINK_SEL` low or unconnected (pad pull-down) the chip is
@@ -19,7 +19,7 @@ serial host bridge.
 > [`signoff/A56_lvds_phase3/`](signoff/A56_lvds_phase3/), record in
 > [`analog/lvds_rx/LVDS_INTEGRATION.md`](analog/lvds_rx/LVDS_INTEGRATION.md), details in section VIII.
 
-The **all-digital version** (on `main`, 11 pad terminals) is **signed off** — Magic DRC = 0,
+The **all-digital version** (11 pad terminals; commit `9be761d`, the submission on `main` until the LVDS merge) is **signed off** — Magic DRC = 0,
 the PDK's KLayout foundry deck = 0 (598 rules, plus antenna), Netgen LVS "Circuits match uniquely",
 XOR = 0, **antenna = 0**, and 9-corner timing closure at 25 MHz on a single 3.3 V supply (setup
 +14.98 ns / hold +0.117 ns @ 40 ns, SPEF), ≈ 125 mW. The padframe's Metal2 DVDD/DVSS power pins are
@@ -122,7 +122,7 @@ commands: `WRITE_A`/`WRITE_B` (2-bit cmd + 10-bit addr + 8-bit data), `START`, a
 (24-bit result shifted out on MISO). `busy`/`done`/`wb_done` are additionally wired straight
 to pads for scope-visible bring-up.
 
-**E. Optional LVDS Host Link (`lvds_rx_x3`, `dla_link_sel.v`; this branch)**
+**E. Optional LVDS Host Link (`lvds_rx_x3`, `dla_link_sel.v`)**
 The three host→chip wires (`SCLK`, `MOSI`, `CS_N`) can also arrive as LVDS pairs (pads N02–N07),
 each through one lane of the `lvds_rx_x3` receiver macro (650 × 194 µm, Metal1–Metal3 only;
 100–450 mV differential at a common mode of 0.05–2.35 V, ≤ 5 ns delay). A strap pin, `LINK_SEL`
@@ -348,7 +348,7 @@ Single-supply **3.3 V** **LibreLane** flow on GF180MCU (`gf180mcuD`): logic in t
 
 Chipathon 2026 moved to **per-project blocks**: the auditor generates the padframe and hands back a
 DEF template (`librelane/A56_ACV.def`), and the participant hardens their design *into* that block.
-The all-digital submission (`main`) is the bridge-wrapped **`dla_engine_chip`** (serial bridge + eight-macro DLA core),
+The all-digital chip (the submission on `main` until the LVDS merge; commit `9be761d`) is the bridge-wrapped **`dla_engine_chip`** (serial bridge + eight-macro DLA core),
 hardened against the A56 / ACV template (1675 × 1110 µm) via `librelane/config_acv.yaml`, run
 **`acv_ring6`** — **signed off** (curated reports in [`signoff/A56/`](signoff/A56/)):
 
@@ -364,7 +364,7 @@ hardened against the A56 / ACV template (1675 × 1110 µm) via `librelane/config
 | Block IR-drop (PSM, connected design) | DVDD 54.8 mV / DVSS 70.6 mV (≤3.8% of 3.3 V) |
 | SRAM macros · die | 8 · 1675 × 1110 µm (1.859 mm²) |
 
-**The LVDS version (this branch).** `dla_engine_chip` with the `lvds_rx_x3` receiver, hardened via
+**The LVDS version (the submission on `main`).** `dla_engine_chip` with the `lvds_rx_x3` receiver, hardened via
 `librelane/config_acv_lvds.yaml` (= `config_acv.yaml` + the LVDS deltas) on
 `librelane/A56_ACV_lvds.def`, the organizers' **official 18-pin template** (1620 × 1110 µm, 55 µm
 narrower than the 11-pin block, so the SRAM grid sits 55 µm further west), written by
@@ -462,9 +462,9 @@ possible in this open toolset — a library, not a toolset, limitation. Function
 routed netlist is covered by zero-delay GLS instead.
 
 The **submission** files (`info.yaml`, `lvs_config.json`, `gds/dla_engine_chip.gds`,
-`verilog/dla_engine_chip.nl.v`) are, on this branch, the LVDS version: 18 pins in `info.yaml`, and
+`verilog/dla_engine_chip.nl.v`) are the LVDS version: 18 pins in `info.yaml`, and
 `lvs_config.json` also lists the receiver's SPICE (`macros/lvds_rx_x3/spice/lvds_rx_x3.spice`, the
-netlist its layout matched in strict LVS). On `main` they are the signed-off all-digital chip. Predecessors are
+netlist its layout matched in strict LVS). The signed-off all-digital chip's files are at commit `9be761d`. Predecessors are
 preserved for reference: the nine-macro *tiny* chip (`config_tiny1.yaml` → `c9_tiny1`) and the
 eleven-macro chip with its full Stage-2 padring (`chip_top`, chip-level LVS 0 over 71,668 devices, on
 the `main-eleven-macro` branch).
