@@ -1,0 +1,336 @@
+[
+ {
+  "findings": [
+   {
+    "title": "The serial-link timing rules for the host are incomplete and partly contradict each other. Several violations fail silently, and the reference host samples MISO 1 ns after MISO changes",
+    "kind": "risk",
+    "severity": "major",
+    "evidence": [
+     "TEST_PLAN.md:71-72 says 'Hold each SCLK level for at least 3 clk cycles, i.e. f_SCLK <= f_clk/8'. Expected: 3 clk per level is clk/8. Actual: 3 clk per level is clk/6; clk/8 needs 4. The testbench that TEST_PLAN.md:87-89 names as the reference host (tb/dla_engine_chip_tb.sv:60) and the GAN testbench (tb/dla_engine_chip_gan_tb.sv:108) both run at 3 clk per level.",
+     "TEST_PLAN section 3 gives no READ_C turnaround length; line 57 only says 'READ_C needs a turnaround'. In dla_serial_bridge.v:198-220, MISO is loaded 6 FSM cycles after the last address edge is detected (S_READ_SET, then 4 x S_READ_WAIT with C_RD_WAIT=3 at :107, then S_READ_GET). That is 8-9 clk after the pad edge. The testbench waits 3+6 = 9 clk and samples 1 ns after the loading edge (gan_tb :114, :197-199).",
+     "Every later MISO bit is sampled at the end of the SCLK HIGH half (gan_tb :155-163: sample first, then sclk_pulse). That is 1 ns after the clock edge that shifts it, because the bridge shifts 2-3 clk after the rise (:222-223). LVDS_INTEGRATION.md:233-244 records that a one-step change in event order already made 'every result come back halved'.",
+     "C_RD_WAIT=3 and the comments at dla_serial_bridge.v:20-28 and :100-107 describe a C buffer 'assembled from three byte planes of one 8-bit SRAM macro'. The taped-out C buffer is flip-flops with a 1-cycle read (dla_engine_top.v:180-191 USE_SRAM(0); dla_c_buffer_bank.v:153-167). About 4 clk of the turnaround therefore wait for a memory that is not on the chip.",
+     "CS_N high overrides every state (bridge :136-139), and a WRITE or START is applied one cycle after its last edge is detected (:182-196). Three undocumented windows follow. (1) If CS_N rises < 2 clk after the last SCLK rise, the frame is dropped. (2) A CS_N-high gap < 2 clk can be missed: the FSM then stays in S_DONE (:232-236) and ignores the whole next frame. (3) If CS_N falls < 2 clk before the first SCLK rise, the first command bit is lost (S_IDLE takes one cycle, :142-145).",
+     "wb_done is cleared only when the core samples the start pulse (dla_engine_top.v:107-109), 4-5 clk after the last START edge. Until then it 'stays high until the next START' (TEST_PLAN.md:26). A host that polls wb_done right after raising CS_N sees the previous tile's 1 and reads the previous tile's results. T4 (TEST_PLAN.md:101) only says 'START, wait for wb_done'.",
+     "Every simulation (RTL, the 200-s chip GLS and the 6-h GAN GLS) drives the pins from a host locked 1 ns after each clock edge (clk_wait #1, gan_tb :110-117) with zero-delay outputs. The synchronisers' 2-versus-3-clock latency and any MISO output delay are therefore never exercised."
+    ],
+    "explanation": "Expected: a host that follows TEST_PLAN section 3 works. Actual: the timing rules that decide success are missing or stated wrongly, and each violation gives wrong data with no error indication.\n\nWhy this happens:\n- The bridge sees the host only through 2-flop synchronisers, so each host action takes effect 2-3 clocks later, depending on phase.\n- The FSM gives CS_N absolute priority.\n- On silicon the MISO path adds flop clock-to-Q, the 24 mA pad and the board: several ns.\n\nAt 3 clk per level with the testbench's sample point, each MISO bit has 1 ns minus that delay of margin. That is negative for a fixed range of host phases, and such a host would read words shifted by one bit (the 'halved' symptom of the testbench race).\n\nLVDS_INTEGRATION.md section 6 noticed the READ_C part and recommends clk/8. TEST_PLAN's rule text and the reference testbenches were not updated, and the other windows are not documented at all: CS_N hold, high time and setup, MOSI hold, and the wait after START.\n\nThe most likely bring-up trap is the stale wb_done. T6 (one tile after reset, wb_done starts at 0) passes. In T9, every tile after the first can silently reuse the previous tile's results, and a 1 MHz bring-up clock makes the stale window 5 us long.",
+    "plain_language": "The chip does not watch the host's wires all the time. It glances at them once per clock tick and needs two glances to be sure. So every host action lands 2-3 ticks late, and anything shorter or faster than that is simply missed, with no error message. The bring-up guide lists some of these 'wait at least N ticks' rules, gets the arithmetic of one wrong, and leaves others out. The test program it tells you to copy reads the answer wire at the exact moment it changes. That only works in a simulator, where wires have no delay.",
+    "improvement": "Write the full host contract into TEST_PLAN section 3, in clock cycles:\n- CS_N fall to first SCLK rise: at least 2.\n- MOSI stable at least 1 clk before and after each SCLK rise.\n- Last SCLK rise to CS_N rise: at least 2.\n- CS_N high: at least 2.\n- READ_C first MISO sample: at least 10 clk plus the output delay after the last address edge.\n- After START: wait at least 6 clk, or until busy rises, before polling wb_done.\n\nFix the arithmetic: 4 clk per level is clk/8.\n\nChange the reference host to sample MISO at the end of the LOW half, just before raising SCLK. That gives at least 3 clk of margin even at clk/6, at no cost in speed.\n\nAdd a testbench mode with a random host phase and a 5-10 ns delay on MISO, busy and wb_done, and rerun the chip testbench (200 s).\n\nFor a respin:\n- size C_RD_WAIT for the 1-cycle flip-flop C buffer;\n- treat a CS_N rise after a complete frame as 'commit';\n- clear wb_done at the START frame's first edge.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "One image takes about 1.73 s on silicon (43.3 M clocks at 25 MHz; 2.31 s at the documented clk/8). 99.8 % of that is serial weight traffic, and 12 of the 16 PEs sit idle. Batching 4 latents needs no RTL change and would cut it to about 0.45 s",
+    "kind": "improvement",
+    "severity": "major",
+    "evidence": [
+     "Host schedule, tb/dla_engine_chip_gan_tb.sv:248-281: per layer, 256 WRITE_B; per 4-neuron tile, 1024 WRITE_A + START + wait for wb_done + 4 READ_C. 64+64+196 = 324 tiles gives, per image: 331,776 WRITE_A, 768 WRITE_B, 324 START and 1,296 READ_C frames, 6,701,424 SCLK rising edges.",
+     "Frame cost with h clk per SCLK level (do_write/do_start/do_read, :166-205): WRITE = 43h clk, READ_C = 77h, START to wb_done +2 = 24h+282. The 282 is CLEAR + 256 MAC + 2 pipeline + 16 write-back, plus synchroniser latency. With h=3 (as committed): 43,312,248 clk = 1.73 s at 25 MHz, which is 433 ms of simulated time at the testbench's 100 MHz. With h=4 (clk/8): 57,719,208 clk = 2.31 s.",
+     "Compute is 273 busy cycles per tile x 324 = 88,452 cycles = 3.54 ms, 0.20 % of the image. 282,624 useful MACs / 1.73 s = 0.16 MMAC/s, against a 400 MMAC/s peak (0.04 %).",
+     "The same core behind a 1-byte-per-clock parallel port (g300_pipeline_tb, digital_summary.tsv R4) finishes at 4,305,405 ns at 100 MHz. That is 430,540 cycles, or 17.2 ms at 25 MHz, so the serial link costs about 100x.",
+     "Only B column 0 and C[i][0] are used (README.md:160-161; TB :260, :279). The other 12 PEs multiply never-written B columns on every tile.",
+     "Layer 0 (64 inputs) rewrites 192 zero bytes per A row in all 64 tiles (TB :268-270). Those A bytes are already irrelevant because B[k>=64] = 0. That is 48,384 avoidable frames, about 0.25 s (14 %).",
+     "Expected (Papers/APIC_Paper_Longtin/apic_a_longtin_apsipa2026.tex:399): 2.15 s per image at clk/8, counting 20 bits x 8 clk per byte; the paper also names batching as a lever. Actual with the reference host's 12 clk of CS_N framing per frame: 2.31 s. Batching was never implemented or simulated."
+    ],
+    "explanation": "The 4x4 array is a matrix-matrix engine, but the schedule gives it a matrix-vector problem. Each weight byte costs one 20-edge frame and serves one image only, so the link, not the array, sets the speed. LVDS Mode A uses the same bridge and runs at the same speed.\n\nB holds 4 independent columns and C returns all 16 dot products. Four latents can therefore share every weight tile with no RTL change: WRITE_A is paid once per 4 images, and only WRITE_B and READ_C are paid four times.\n\nWith the same frame costs (h=3):\n- batch-4: 11.13 M clk = 0.445 s per image (3.9x);\n- batch-4 plus skipping the layer-0 re-padding: 0.383 s (4.5x).\n\nRTL options that were open before tapeout:\n- A burst write (address sent once, 8 edges per byte): about 0.66 s alone and about 0.17 s with batch-4 (about 10x).\n- A source-synchronous capture on the LVDS lanes, with SCLK clocking a shift register and one handshake per byte. This would lift the clk/6 ceiling that makes LVDS no faster.\n\nThe host/chip split (bias, requant, ReLU and tanh on the host) is not the bottleneck: activations are 768 of 332,544 written bytes, and READ_C is about 3 % of the time.",
+    "plain_language": "Picture a very fast calculator that can only be fed through a drinking straw, one digit at a time, with a 12-digit address label stuck to every digit. It spends 99.8 % of its time waiting for the straw. On top of that, it has 16 calculating units, but the program gives work to only 4 of them. Feeding it four images at once would put all 16 to work and share each weight delivery between four images. Each image would then be almost 4 times faster, and only the PC program would have to change.",
+    "improvement": "Host-only, now (S):\n- Run the batch-4 schedule: latents in B columns 0-3, READ_C of all 16 words.\n- Write the layer-0 zero padding of A once, instead of in every tile.\n- Simulate this at RTL (the 13-minute run) and report images per second next to the single-image figure.\n- Correct the paper's 2.15 s to the framed figure.\n\nFor any respin (L):\n- a burst/auto-increment WRITE_A;\n- a source-synchronous LVDS 'Mode B';\n- optionally a programmable K, so short layers do not stream zeros.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "All eight SRAMs have chip-enable (CEN) tied permanently low. The vendor's own model says the memory is then 'not operational', the simulations replaced that model instead of satisfying it, and the always-on SRAMs draw 93 % of the chip's power",
+    "kind": "risk",
+    "severity": "major",
+    "evidence": [
+     "rtl/gf180_sram_1rw_256x8.v:24 has 'assign cen = 1'b0;' for every macro.",
+     "Vendor model gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.v:103-104, 131-150: reads and writes are gated by cen_fell, which only a CEN 1->0 transition sets. With CEN never high, the model prints 'WARNING: CEN is not reset, memory is not operational'.",
+     "learning_notes.md:1122-1126 calls this 'a sim-model artifact, not silicon behaviour', with no datasheet reference and no SPICE check. Every RTL and gate-level run uses the project's own behavioural model (the else-branch of rtl/gf180_sram_1rw_256x8.v). That model also differs from the vendor truth table on write cycles: specs/2_truth_table.csv says Q holds, while the model does q_reg <= mem[A].",
+     "Power, run acv_lvds7b, 76-openroad-stapostpnr/*/power.rpt (in the lvds-rx worktree): Macro is 135.5 of 146.5 mW at nom_tt (92.5 %), 115.5 of 124.7 mW at nom_ss, and 161.4 of 174.3 mW at nom_ff. The SRAM Liberty charges 338.663 pJ per CLK edge whenever !CEN (..._tt_025C_3v30.lib:273-281), i.e. on every cycle, busy or idle.",
+     "Expected (TEST_PLAN.md:39): 'about 125 mW at 25 MHz (typical corner)'. Actual: 125.07 mW is the max_ss_125C_3v00 corner (= metrics.json power__total); the tt corner reports 146.5 mW."
+    ],
+    "explanation": "One tie-off has two consequences.\n\nRisk: the only functional description of the macro that the vendor ships says CEN must go high and then low after power-up before the memory operates. The project decided this is a simulator quirk and substituted a hand-written model. As a result, no simulation has ever run the integration the vendor describes. Nothing in the repo settles the question either way. If the silicon shares the model's assumption, every SRAM access fails and the chip cannot compute; hence major severity, medium confidence.\n\nCost: with CEN low, each macro does a full read on every clock. About 93 % of the reported power goes into re-reading one address while the chip waits for the serial link, which is 99.8 % of an image. At tt that is about 146 mW x 1.73 s = 0.25 J per image. Gating CEN to compute and write cycles would cut SRAM read energy about 490x (88,452 cycles instead of 43.3 M) and total energy per image roughly 7-13x.\n\nSide note: the datasheet gives 338.663 uW at 1 MHz per access (specs/4_Power_Consumption2.csv), but the Liberty puts that energy on both clock edges. The reported SRAM power is therefore probably 2x too high. The SRAMs are still more than 80 % of the real power either way.",
+    "plain_language": "Each memory block has an 'enable' switch, and the design glues it permanently to 'on'. The memory maker's own simulation model says that if the switch has never been flipped from off to on, the memory does not work. The project decided the model was wrong and used its own simpler model instead, without checking with the maker. If the maker's model is right about the real chip, nothing works. Separately, 'always on' means each memory does a full read every clock tick. So about 93 % of the chip's power goes into memories re-reading the same byte while the chip waits for data.",
+    "improvement": "Before tapeout this was one flop and one gate per bank: drive CEN from logic, high during reset and low only on compute and write cycles (e.g. a registered CEN = ~(we | compute window)). That satisfies the vendor model, allows a gate-level run with the vendor model, and cuts idle power by about 90 %.\n\nNow, with the layout frozen:\n- Ask the SRAM's maintainers whether the macro needs a CEN-high pulse after power-up.\n- Or simulate the macro's control block (control_3v256x8 / gen_3v256x8 in the .spice) with CEN held low from the VDD ramp.\n- Run the 200-s chip GLS once with the vendor model to see whether it objects to anything else.\n- Correct the TEST_PLAN power figure: 146 mW at tt as reported, probably about 80 mW real.",
+    "effort": "M",
+    "confidence": "medium"
+   },
+   {
+    "title": "Three of the eight SRAM macros (B columns 1-3), 12 of the 16 PEs and 12 of the 16 C words have never been checked through the pads or at gate level. The README says the chip-level GLS proves all 8 macros",
+    "kind": "flaw",
+    "severity": "major",
+    "evidence": [
+     "tb/data/d3004n4_input.memh has 256 lines (one input column), and d3004n4_expected.memh holds 4 values. Every pad-level and gate-level testbench writes B only at addr = k*N and reads C only at row*N: tb/dla_engine_top_gls_tb.sv:140-146 and :171; tb/dla_engine_chip_tb.sv:180-192; tb/dla_engine_chip_gan_tb.sv:258-260 and :279. The LVDS testbench reuses d3004n4.",
+     "Columns 1-3 are exercised only at RTL, on dla_engine_top or the APB wrapper that is not on the chip:\n- tb/dla_xprop_tb.sv:99 uses all-ones B, which cannot detect a column swap;\n- tb/dla_apb_tb.sv:79-90;\n- tb/uvm (Makefile:25, TOPLEVEL := dla_engine_top).",
+     "Expected (README.md:318-320): 'This proves the whole taped-out chain - pads -> serial bridge -> 8 SRAM macros + PE array + flip-flop C'. TEST_PLAN.md:103 (T6) says 'all 4 A rows / 4 B columns'. Actual at gate level: 5 macros (A x4 + B column 0), 4 PEs and 4 C words.",
+     "In every GLS the unwritten B columns are X, so 12 accumulators carry X through the whole 6-h run without being checked. T7 (SRAM march, TEST_PLAN.md:104) has no testbench or vectors in the repo."
+    ],
+    "explanation": "A hookup, synthesis or place-and-route error in GEN_B_COLS[1..3], their PEs or the matching C words would pass every gate-level test. It would show up only on silicon, and even there T6 as written uses column 0 only.\n\nThe GAN demo does not need these columns, but two things do: batching (the main speed-up in the performance finding) and the T6/T7 bring-up claims.\n\nThe 6-h zero-delay GLS is in effect a logic-equivalence check of the routed netlist, and it covers only 5 of the 8 memories.",
+    "plain_language": "Of the eight memory blocks, the tests that run on the final, laid-out circuit only ever put data into five. The other three, and three quarters of the multipliers, compute on junk that no test ever looks at. Yet the documentation says all eight were proven.",
+    "improvement": "- Generate d3004n4 with four different input columns (16 goldens) and rerun the chip GLS; G1 took 200 s.\n- Write the T7 march as a testbench now, so the silicon procedure is verified in advance.\n- Alternatively, prove RTL-to-netlist equivalence with Yosys's equivalence tool eqy (shipped alongside the sby already in use), with the SRAM and receiver black-boxed. That covers all columns and all inputs in minutes.\n- Correct README.md:318-320 and the T6 text.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "The formal and coverage results claim more than they verify: of the '13 rules proven', only one constrains behaviour, and '100 % functional coverage' is 25 bins of operand and result values on the core alone",
+    "kind": "process",
+    "severity": "major",
+    "evidence": [
+     "Lead item (1) already covers the vacuous bridge proof. In addition, formal/README.md:15-23 and :33-39 still present the bind technique and 'dla_serial_bridge: PASS (successful proof by k-induction)'. learning_notes.md:1005-1009 says '13 rules total ... Both proofs pass'.",
+     "4 of the 5 controller assertions are true by construction:\n- a_kidx_bound checks 'k_idx <= 8'd255' on an 8-bit register (formal/dla_controller_props.sv:30);\n- a_busy_def restates dla_controller.v:80;\n- a_done_busy_excl and a_clr_en_excl follow from decoding one 2-bit state (dla_controller.v:77-80).\nOnly a_done_after_full (:39) can fail.",
+     "UVM:\n- tb/uvm/Makefile:25 sets TOPLEVEL := dla_engine_top, so there is no bridge, link select or receiver.\n- It runs 7 directed + 16 random operations (dla_uvm.py:124-143, :408).\n- Coverage is 7 coverpoints / 25 bins of operand and result values (:285-294), and the directed operations were 'chosen to CLOSE the corner coverpoints' (:121-123). 100 % therefore holds by construction.\n- The driver holds start high until wb_done (:193-200), a start protocol the chip never uses: the bridge pulses start for one clock (dla_serial_bridge.v:193-196).",
+     "No line, toggle or FSM coverage is measured anywhere, although Verilator 5.046 with --coverage is in the toolchain. No test or property covers any of these: CS_N aborts in each state, short CS_N gaps, back-to-back frames, writes or START during compute, the busy dropout."
+    ],
+    "explanation": "Expected (learning_notes section 15.2, formal/README): 13 rules machine-proven and coverage closed.\n\nActual:\n- One meaningful property is proven.\n- The bridge, which the whole host contract depends on, has no proven property at all.\n- The coverage model measures whether interesting numbers were multiplied, not whether the control logic was exercised.\n\nThat is why the protocol hazards in the host-contract finding and the busy dropout went uncaught.",
+    "plain_language": "The proofs and coverage percentages look complete, but they say little. Most of the 'proven' rules are true by definition, like proving that a number stored in 8 bits is at most 255. The rules for the serial interface were never actually checked. And the 100 % coverage figure only counts whether certain numbers were multiplied, using a list written together with the tests that hit it.",
+    "improvement": "1. Rewrite the bridge proof as a wrapper with end-to-end port properties under an assumed legal host:\n   - a complete WRITE frame produces exactly one wr_en with the shifted address and data;\n   - an aborted frame produces none;\n   - a READ_C frame returns rd_data bit-exact on MISO.\n2. Replace the tautologies with temporal properties at dla_engine_top level, e.g. 'busy stays high from start until wb_done', which would have caught the busy dropout.\n3. Run Verilator --coverage over the existing chip-level testbenches and publish the uncovered lines and FSM arcs.\n4. Point the UVM driver at dla_engine_chip through the bridge, with randomised SCLK half-period, host phase and CS_N aborts.\n5. Correct formal/README.md and learning_notes section 15.2.",
+    "effort": "M",
+    "confidence": "high"
+   },
+   {
+    "title": "busy drops for one clock between the multiply and the write-back, and done is a single 40 ns pulse, so neither status pin means 'job finished'",
+    "kind": "flaw",
+    "severity": "minor",
+    "evidence": [
+     "dla_engine_top.v:80-90, :96, :111-113, :207: busy = busy_d | wb_active. busy_d falls one cycle after the controller leaves COMPUTE. wb_active rises only one cycle after start_wb = done_use & !done_use_q. So for exactly one clock, busy = 0 while done = 1.",
+     "The project's own gate-level figure shows it (learning_notes_figs/chip_serial_bridge_gls_waveform.png): busy has a notch at about 1654.63 us, at the same time as the done pulse, and stays high again until wb_done rises at about 1654.81 us.",
+     "Expected (TEST_PLAN.md:24): busy is 'High while computing or writing back'; T4 (:101) says 'busy pulses high and then wb_done rises'. Actual: busy gives two pulses per START (257 + 16 clk). done is high for one clock: S_DONE lasts one cycle (dla_controller.v:47-51), plus the 1-cycle pipeline."
+    ],
+    "explanation": "A host or scope trigger that treats busy falling as 'finished' fires 17 clocks early, before the C buffer holds the new results. Today this is masked, because a READ_C frame needs at least 72 clocks before it reads. A faster or parallel host would read stale data.\n\ndone is too short to poll. wb_done is the only safe completion flag, and even it has the post-START caveat from the host-contract finding.",
+    "plain_language": "The 'busy' light blinks off for one clock tick in the middle of the job, exactly when the 'done' light flashes. A host watching the busy light would think the job had ended before the results are actually stored.",
+    "improvement": "In a respin, one OR gate fixes it: busy = busy_use | done_use | wb_active. Alternatively, use a single 'job active' flop, set by start and cleared with wb_done, and add the property 'busy stays high from start to wb_done'.\n\nNow: state in TEST_PLAN that busy and done are for the scope only, and that hosts must use wb_done (after the post-START wait).",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "Requantisation constants are calibrated per latent from a host-side INT8 forward pass, so a new image needs the PC to compute layers 0 and 2 itself first",
+    "kind": "process",
+    "severity": "minor",
+    "evidence": [
+     "scripts/gen_g300_int8_assets.py:\n- :150-157 computes acc0 = W0*zq for all 256 neurons in Python, then sH0 = max(h0_real)/127, giving MA0/MB0;\n- :159-165 does the same for layer 2 (65,536 MACs), giving MA2/MB2;\n- :168-169 derives MW4 from sH2;\n- the same script also writes the expected image (:171-186).",
+     "The constants are compiled into the host (include of g300_quant_params.vh, tb/dla_engine_chip_gan_tb.sv:34) and applied per tile right after READ_C (:287-301). README.md:269 says 'calibrated per latent and baked in at compile time'. T9/T10 (TEST_PLAN.md:106-107) rerun the script for each seed."
+    ],
+    "explanation": "To run a new latent, the host must first compute layers 0 and 2 (81,920 of the 282,624 MACs) to obtain sH0 and sH2. By then a PC could finish the image on its own in milliseconds.\n\nAs a test of the chip's arithmetic this is fine. Expected: the chip's accumulators equal the Python ones. Actual: they do, bit-exact.\n\nAs evidence that the host/chip split can generate images, it is circular. The split itself is sensible: activations are about 0.2 % of the link traffic, so moving bias, requant and tanh onto the chip would save almost nothing.",
+    "plain_language": "To choose the scaling numbers for each new picture, the Python script first works out the first two layers of that picture on the PC. So the PC has done a good part of the chip's job before the chip starts. The demo proves the chip multiplies correctly. It does not prove that the PC and chip together can make a new picture.",
+    "improvement": "Host-only (S), two options:\n- Defer requant until all accumulators of a layer have been read (the host reads all 256 or 784 anyway), and compute sH0/sH2 from the chip's own accumulators. This is dynamic per-layer quantisation: identical arithmetic, no extra chip traffic.\n- Or use one static set of constants calibrated over many latents. The experimental branch measured a cost of 0.15-0.59 gray levels for shared calibration (CLAUDE.md).\n\nThe golden script then only produces the reference image, not the constants.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "The host cannot read back what the chip stored or detect a lost frame: there is no A/B read-back, no ID, status or frame counter, and no interlock against writes or START while busy",
+    "kind": "improvement",
+    "severity": "minor",
+    "evidence": [
+     "The 2-bit command field is fully used (dla_serial_bridge.v:78-81), and READ_C uses only addr[3:0] (:199). addr[9:4] is left free and could have served as a sub-opcode for debug reads.",
+     "A write takes over its single-port macro's address port (dla_a_buffer_bank.v:42-43, dla_b_buffer_bank.v:42-43), and the bridge never checks busy:\n- a WRITE during compute silently corrupts that cycle's MAC;\n- a START while busy is dropped (dla_controller.v:31-35);\n- a START during the 16-cycle write-back clears the accumulators mid-copy and raises wb_done about 240 cycles early (dla_engine_top.v:107-125).",
+     "The CMOS SCLK/MOSI/CS_N pads have pull-ups and pull-downs disabled (dla_engine_chip.sv:135-140; TEST_PLAN.md:34-37 says 'never leave ... floating'). An MCU in reset or booting leaves CS_N floating, and the bridge listens to the CMOS pins until lvds_active rises.",
+     "The SRAM test T7 (TEST_PLAN.md:104) has to infer faults through the multiplier ('identity-style partner operand'). There is no scan chain and no BIST."
+    ],
+    "explanation": "An image takes 6.7 M SCLK edges, and the host-contract finding shows several silent failure modes. The host cannot tell a link error from a silicon error. Debugging T4-T7 is therefore blind: a wrong first result could come from the MOSI path, the SRAM, the array or the MISO path.",
+    "plain_language": "The PC can send data and ask for answers, but it cannot ask 'what did you actually store?' or 'did you get my last message?'. If a message is lost or garbled, nothing reports it. You only see a wrong answer at the end, with no way to tell which part failed.",
+    "improvement": "Respin (M):\n- Decode READ_C with addr[9] = 1 as a debug read that returns a constant ID word, a status word (busy, wb_done, lvds_active, a frame counter) or an A/B byte.\n- Block wr_en and start while busy, and latch an error bit.\n- Enable CS_N_PU (and SCLK_PD) on the CMOS pads, so an undriven host reads as idle.\n\nNow, in host software:\n- Add a link check before T4: write known A/B patterns, compute identity tiles, read them back.\n- Count frames.",
+    "effort": "M",
+    "confidence": "high"
+   }
+  ],
+  "strengths": [
+   "Exact arithmetic by construction: a signed 8x8 product, sign-extended into a 24-bit accumulator that cannot overflow at K=256 (256 x 128^2 = 2^22 < 2^23; dla_pe.v:104-114). All 8 Verilator WIDTH warnings (verification/2026-11-28/work/digital/verilator.out) are in-range power-of-two div/mod into 2- or 8-bit fields, or constant compares. They are benign at N=4/K=256.",
+   "Bit-exact end-to-end checking against an independently written Python golden at every level: d3004, d3004n4 and g3005; the full 784-pixel image at RTL and on the routed netlist through the pads; both CMOS and LVDS. digital_summary.tsv shows all 15 rows PASS, including the 200-s and 672-s chip GLS.",
+   "The LVDS integration is minimal and well reasoned. The signed-off bridge is untouched. dla_link_sel.v has a 2-FF strap synchroniser, keeps EN low in reset, waits 64 clocks to wake and exits combinationally. It is proven with a wrapper-style proof that includes cover goals and a negative control. The LVDS testbench switches CMOS -> LVDS -> CMOS on one chip while driving random garbage on the unused link (dla_engine_chip_lvds_tb.sv:9-17; gan_tb :129-132).",
+   "The bridge structure is robust and quiet out of reset. Every asynchronous pin is double-flopped with idle-state reset values (cs_n_sync = 11). CS_N high returns the FSM to IDLE from any state, and extra edges after a frame are ignored (dla_serial_bridge.v:54-76, :136-139, :232-236). This is also why the missing reset synchroniser is harmless here.",
+   "The team audits itself honestly. It found and documented its own vacuous bind proof and the zero-delay testbench race (LVDS_INTEGRATION.md section 6) and keeps expected-versus-actual tables. Its cycle model is exact: the paper's 88,452 compute cycles per image equals the RTL's 273 busy cycles per tile x 324.",
+   "Sensible pin economy with a safe default. A 4-wire serial link plus three direct status pins fits the 11-pin ACV slot. LINK_SEL's enabled pull-down makes an unbonded strap behave exactly like the signed-off all-digital chip (dla_engine_chip.sv:143-145)."
+  ],
+  "notes": "TIME TO GENERATE ONE IMAGE (requested by the user)\n\nThese figures are cycle-exact but analytic: I derived them from tb/dla_engine_chip_gan_tb.sv and the RTL, and did not run a simulation.\n- Committed host timing (each SCLK level held 3 clk, i.e. SCLK = clk/6): 43,312,248 clock cycles per 784-pixel image. On silicon at 25 MHz that is 1.73 s, or 0.58 images/s.\n  - In the testbench it is 433 ms of simulated time (100 MHz testbench clock).\n  - Simulating that image takes about 13 min at RTL and about 6 h at gate level (README.md:338).\n- At the TEST_PLAN rate, SCLK = clk/8: 57,719,208 cycles = 2.31 s. The paper says 2.15 s because it omits 12 clk of CS_N framing per frame.\n- Over LVDS: the same, plus about 75 cycles of receiver wake-up.\n- At a 1 MHz bring-up clock: 43 s per image at clk/6, 58 s at clk/8.\n- Of the 1.73 s, compute (busy) is only 88,452 cycles = 3.54 ms (0.20 %). The same core behind a parallel port needs 430,540 cycles = 17.2 ms (digital_summary R4).\n- Host-only improvements: batch-4 brings it to 0.445 s per image; batch-4 without the layer-0 re-padding, 0.383 s.\n- With RTL changes: burst write alone gives about 0.66 s; burst write plus batch-4 about 0.17 s.\n\nPredicted gan_probe output for the lead's image_time.sh:\n- cmos6: cycles_after_reset about 43,312,253; busy_cycles 88,452; starts 324; byte_writes 332,544; c_reads 1,296; sclk_rising_edges 6,701,424; sim end about 433.1 ms.\n- cmos8: about 57,719,213 cycles.\n\nEvidence on the lead's own items:\n- (1) Beyond the dropped bind: formal/README.md:33-39 and learning_notes.md:1005-1009 still claim the bridge proof passes.\n- (2) Confirmed. dla_controller.sby:10 and dla_serial_bridge.sby:9 read /foss/designs/rtl/..., the main checkout as mounted in the container. dla_link_sel.sby uses [files] ../rtl, which is correct.\n- (3) Confirmed for both configs. config_acv.yaml:48-49 and config_acv_lvds.yaml:80-81 set only CLOCK_PORT and CLOCK_PERIOD, and constraints/README.md:3-5 admits the all-digital sign-off also used the auto-SDC. The hand-written SDC also times rst_n as a synchronous input (constraints/dla_engine_chip.sdc:43-45).\n- (4) The 100 MHz testbench is harsher than silicon on the input side: a 3.5-8 ns receiver delay is 35-80 % of a 10 ns period. It is blind on the output side, where MISO has zero delay. The phase-locked host (+1 ns after every edge) is the bigger blind spot.\n- (6) See the figures above.\n- (10) The ceiling is the bridge's 2-FF oversampling of SCLK as data (dla_serial_bridge.v:54-76). Any pad technology is therefore capped at clk/6.\n\nOther observations, kept out of the findings:\n- No reset synchroniser. rst_n comes straight from the pad and is released asynchronously. This is harmless here, because with idle inputs (CS_N high, no START) every FSM's next state equals its reset state. A respin should still add one.\n- Metastability is fine. The 2-FF synchronisers on SCLK, MOSI, CS_N and LINK_SEL have ample settling time at 40 ns. lvds_active = awake & sync[1] is glitch-free. The source mux in front of the synchronisers is acceptable, because its select only changes between frames.\n- The flip-flop C buffer (16x24 FF, a 16:1 mux and a 16-cycle write-back) duplicates the PE accumulators, which already hold their values until the next CLEAR. Reading c_bus directly would have saved about 400 flops.\n- Wording: README.md:162 says 'returns an INT8 dot product'; it returns a 24-bit accumulator.\n- README.md:331 passes ACTUAL_MEMH without '+'. This is harmless because the default path is the same.\n- The APB wrapper, which is not on the chip, has the same missing busy interlock.\n- The SRAM Liberty double-counts per-access energy (rise and fall are both 338.663 pJ), so the reported 125-175 mW is probably about 1.8x high (medium confidence).\n- I edited nothing and ran no simulations or tools beyond reading files, grep and small Python arithmetic."
+ },
+ {
+  "findings": [
+   {
+    "title": "The clock enters on pad W12, which the organizers' own notes still call each quadrant's fixed down-bonded ground, and there has been no written answer since August",
+    "kind": "risk",
+    "severity": "critical",
+    "evidence": [
+     "info.yaml:84: pin 1 is `clk  # W12 (gf180mcu_fd_io__in_s, schmitt)`. info.yaml:76-78 notes that the template says 'the first pin must be a ground connection'",
+     "layout_announcement/layout_info.txt:7: 'There is one fixed down bonded ground per quadrant (the first quadrant pin). Use the first pin for a quiet ground.' The same file says '(use a ground pin first)'",
+     "README.md:433-454 (open question 1): 'if W12 is still down-bonded to the package ground, clk would be tied to ground'. The organizers' statements conflict: the down-bonds were removed 08-23, the Week-37 slide strikes the rule through, and the 09-21 info.yaml template still states it",
+     "The official 2026-11-26 frame lowers the probability but does not settle it: A56_ACV_padring.cfg:134 `PAD W12 W gf180mcu_fd_io__in_s ;`, A56_ACV_pad_map.yaml has pin_index 0 = clk at W12, and BOND appears only as a commented template line (cfg:31). Package bonding is decided after this"
+    ],
+    "explanation": "The clock can only enter through W12, and no other pad can take over. If the assembler still down-bonds the first pad of each quadrant, the clock input is shorted to package ground and nothing on the die can run. Expected: a written statement (or the ACV bond diagram) that W12 is an ordinary bonded signal pad. Actual: the question is open on the GitHub issue and the organizers' documents contradict each other. The pad cell itself is not damaged (in_s, input only, pulls off), but the chip could never be clocked.",
+    "plain_language": "At packaging, each corner group of pads has one pad that may be wired straight to ground. Our clock pin is on that pad. If they wire it, the clock can never reach the chip and the chip is dead on arrival. The newest frame files suggest they will not, but nobody has said so in writing.",
+    "improvement": "Ask one explicit question: 'Is ACV pad W12 down-bonded in the package? Please confirm with the bond diagram.' Send it in the same message as the other open questions (finding 4). If ground-first turns out to be required, the documented fallback is the pin order [DVSS, clk ... wb_done, DVDD], a regenerated template and one full re-harden, weld and sign-off. That rebuild is effort L and re-rolls antenna (finding 5), so the answer is needed well before the final-GDS deadline.",
+    "effort": "S",
+    "confidence": "medium"
+   },
+   {
+    "title": "The netlist named for integrated LVS has no power connections, while the LVS that passed used a different, powered netlist",
+    "kind": "flaw",
+    "severity": "major",
+    "evidence": [
+     "lvs_config.json:28-29 sets LVS_VERILOG_FILES = $UPRJ_ROOT/verilog/dla_engine_chip.nl.v. info.yaml:23 sets lvs_ready: true",
+     "verilog/dla_engine_chip.nl.v has 0 occurrences of '.VDD(' and no DVDD/DVSS port (grep). Its u_lvds instance (line 123523) has only the 10 signal pins",
+     "runs/acv_lvds7b/68-netgen-lvs/lvs_script.lvs, the LVS that gave 'Circuits match uniquely', reads 53-openroad-fillinsertion/dla_engine_chip.pnl.v with `-blackbox`. final/pnl/dla_engine_chip.pnl.v has 77,351 '.VDD(' connections, `inout DVDD` (line 146) and `lvds_rx_x3 u_lvds (.VDD(DVDD), .VSS(DVSS), ...)` (line 368580)",
+     "No record anywhere (README, LVDS_INTEGRATION.md, learning_notes.md, signoff/) shows the lvs_config.json flow being run. The all-digital submission (9be761d) shipped the same unpowered nl.v, so this predates the merge"
+    ],
+    "explanation": "lvs_config.json is written for the organizers' caravel-style LVS, which takes the schematic side from LVS_VERILOG_FILES. That file has no DVDD/DVSS and none of the cells' VDD/VSS/VNW/VPW pins. The extracted power network, including the receiver's and the SRAMs' supply pins, then has nothing to match, so integrated LVS will most likely fail even though the layout is correct. Expected: the submitted LVS netlist is the one that matched. Actual: a different file. The block LVS also treated both macros as black boxes. With EXTRACT_ABSTRACT empty, the organizers would compare their transistors as well, which has never been tried.",
+    "plain_language": "For the final wiring check, the organizers compare the drawing with a text list of connections. We pointed them at a list that leaves out every power wire. Our own check passed only because it used the complete list, which we did not hand over.",
+    "improvement": "Commit runs/acv_lvds7b/final/pnl/dla_engine_chip.pnl.v as verilog/dla_engine_chip.pnl.v and keep nl.v for simulation. Point LVS_VERILOG_FILES at the pnl.v and run the lvs_config.json flow once on the block before claiming lvs_ready. Settle LVS_NOFLATTEN/abstract for the SRAM and lvds_rx_x3 through question 4 of finding 4. Effort S for the file change; running their LVS script is M.",
+    "effort": "S",
+    "confidence": "medium"
+   },
+   {
+    "title": "origin/main is inconsistent right now: an 18-pin info.yaml with the 11-pin, 1675 um-wide all-digital GDS",
+    "kind": "process",
+    "severity": "major",
+    "evidence": [
+     "`git show origin/main:info.yaml` lists 18 pins (6c8d529, pushed 2026-11-26 11:09)",
+     "origin/main:gds/dla_engine_chip.gds is blob 920cbb31, the same as 9be761d (the all-digital 1675 x 1110 um block, 11 pin names). The proposed main holds blob ccdd848f, i.e. sha256 86be4530 (1620 x 1110 um, 73 template pins)",
+     "origin/main's lvs_config.json also lacks the receiver SPICE (diff origin/main..4d21f82)",
+     "LVDS_INTEGRATION.md s7: the organizers measured main's GDS reaching x = 1634.36 um, past the official 1620 um block. pad_map.yaml 'source_info' shows they build from main's info.yaml"
+    ],
+    "explanation": "The organizers' audit checks the layer-0/0 size against the block and the pin names and counts against info.yaml. Any pull of main before the merge is pushed finds 18 declared pins but 11 in the GDS, and a GDS 55 um wider than its block. Expected: info.yaml, GDS, netlist and lvs_config on main describe one chip. Actual: they have disagreed since 2026-11-26.",
+    "plain_language": "The branch the organizers download now has the new pin list but the old chip drawing, which is also too wide for the new slot. Any automatic check run on it today would fail.",
+    "improvement": "Push the proposed main once the running checks finish (after fixing finding 2 if possible). Then ask the organizers to re-run their GDS audit (size, pin count) on the new commit, and record the result in signoff/A56_lvds_phase3/.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "Questions 4-7 for the organizers (macro LVS keys, secondary ESD, fill near the analog macro, re-review and deadlines) were drafted but never sent, and who inserts fill is still open",
+    "kind": "process",
+    "severity": "major",
+    "evidence": [
+     "analog/lvds_rx/LVDS_INTEGRATION.md:426-427: 'Questions 4-7 were only in the long draft below (the issue posted was the short version) and are still open.' The questions are at :455-461",
+     "README.md:428-457 lists only two open questions (ground-first, fill). The 3.3 V pad-ring bias question from the owner's notes (CLAUDE.md OPEN item 2c) is not in the tracked README",
+     "Density: signoff/A56_lvds_phase3/klayout_drc/summary.txt has 6 whole-die findings (M1.4-M5.4, MT.3; rule > 30 %, block 14.5-28 %). README: 'We assume fill is inserted at chip integration; to be confirmed'",
+     "layout_announcement/'Chipation 2026 project gds audit.xlsx' lists other teams' submissions as GRADIENT_NAV2_filled.gds, nanocgra_lite_3x3_opt_filled.gds and A44_SAR_ADC_CORE_1000_R3_DUMMY_FILL_REPAIR, so some teams fill their own blocks",
+     "layout_info.txt: 'Allocation of extended configurations may be limited to teams with high schematic/layout review scores'. The layout-review deck (Layout_presentation, September) predates the receiver",
+     "Partial answer already in hand: the 2026-11-26 A56_ACV_padring.v:324-336 and :385-395 power all 18 of our pads from W21/W22, so our segment runs at whatever DVDD we supply. That part of the bias question is low risk"
+    ],
+    "explanation": "Each of these can block late. If fill is the team's job, the block fails chip-level density, and fill added blindly over or next to the 650 x 194 um receiver changes parasitics its post-layout sign-off never saw. If a re-review or an earlier deadline applies to a changed design, the LVDS version could be refused. Question 4 decides whether integrated LVS compares the receiver's transistors at all, and question 5 whether the organizers also require their own secondary-ESD cell.",
+    "plain_language": "Several decisions belong to the organizers and we have not asked them. The biggest are who adds the 'dummy metal' every chip needs, and whether the new analog part needs another review. Not asking means finding out at the deadline.",
+    "improvement": "Post one comment on the A56 issue now covering: questions 4-7, who inserts fill and whether to keep it out of the receiver, the W12 question (finding 1) and the final-GDS deadline. Put every open question in README so the list is complete in one place. As a contingency, prepare a fill run with the PDK's KLayout fill script that excludes the receiver; that part is effort M.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "The layout of record cannot be rebuilt with confidence from the repository: antenna closure on a knife edge, no confirm run, a hand-patched PDK, sign-off scripts outside git",
+    "kind": "process",
+    "severity": "major",
+    "evidence": [
+     "config_acv_lvds.yaml:247-254, on the final floorplan: margin 75 -> 2 nets, 80 -> 2 nets (acv_lvds7a), 85 -> global-router crash GRT-0183, 82 -> 0 (acv_lvds7b). Line 229 sets ROUTING_CORES: 4 because 'the detailed router's result can depend on the thread count'",
+     "librelane/lvds/README.md:22 says the committed config 'reproduces it', but no confirm re-run or DEF diff is recorded. The project's own rule, learning_notes.md:385, is 're-running a promoted config reproduces a byte-identical DEF'",
+     "runs/acv_lvds7b/resolved.json reads every std-cell view (LIB, LEF, GDS, SPICE) from /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/, which was hand-merged into the container. README.md:226-229 names only the Docker image. The only tracked merge recipe is the Colab notebook librelane/colab_run_dla.ipynb",
+     "signoff/A56_lvds_phase3/README.md ('How these were produced') relies on analog/lvds_rx/.scratch/integ/kdrc.sh, slew_nets.py and flag_nets.py, which analog/lvds_rx/.gitignore:2 (`.scratch/`) ignores",
+     "The only copy of the welded ODB/DEF and SPEF is runs/acv_lvds7b (1.9 GB, gitignored) inside the .claude/worktrees/lvds-rx worktree, so removing that worktree deletes it. final/odb/dla_engine_chip.odb and final/def/dla_engine_chip.def next to it are stale pre-weld copies",
+     "63-klayout-drc ran for 4 ms (KLAYOUT_DRC_RUNSET None) although RUN_KLAYOUT_DRC and ERROR_ON_KLAYOUT_DRC are true, so the in-flow gate does nothing. Tool versions are not in signoff/: LibreLane 3.0.2 appears only in resolved.json, and OpenROAD, KLayout and the image digest are absent"
+    ],
+    "explanation": "A forced change (finding 1, an organizer request, any fix) means a new harden whose antenna result is a lottery. It is followed by a manual weld, SPEF STA, KLayout and integration tail whose scripts and PDK set-up live outside git. Expected: one documented command rebuilds the same DEF from a clean checkout and a known container. Actual: never demonstrated, and some of the pieces exist only on this machine.",
+    "plain_language": "The final layout came out clean after a few lucky re-tries, and some of the tools and set-up steps needed to repeat it exist only on this one computer. If the organizers ask for any change, making a clean layout again could take days instead of an hour.",
+    "improvement": "1) Re-run the committed config once as acv_lvds7b_confirm and diff its DEF against 7b (about 1 h plus the tail). 2) Move kdrc.sh, slew_nets.py, flag_nets.py and collect_phase3.sh into librelane/lvds/, and have build_acv_lvds_connected.sh also run the SPEF STA, the four KLayout passes and check_integration.py. 3) Commit a scripts/setup_as_pdk.sh that merges 3V3lib into $PDK_ROOT, and a versions.txt (image digest, LibreLane, OpenROAD, KLayout) in signoff/. 4) Before any worktree cleanup, archive runs/acv_lvds7b/final plus _connected.odb and the SPEF as a GitHub release asset. 5) The cause of the re-roll is addressed in finding 7.",
+    "effort": "M",
+    "confidence": "high"
+   },
+   {
+    "title": "Power delivery on the LVDS layout is unchecked: no IR-drop run, no current-density check of the power weld, and the supply noise the receiver sees is unknown",
+    "kind": "flaw",
+    "severity": "minor",
+    "evidence": [
+     "config_acv_lvds.yaml:237 sets RUN_IRDROP_REPORT: false. The 54.8 / 70.6 mV it quotes was 'measured 2026-08-25, run acv_ring4', the 1675 um all-digital floorplan. Run acv_lvds7b (steps 01-76) has no IR-drop step",
+     "README.md:364 gives block IR drop for the all-digital chip. The LVDS table (README.md:377-386) has no IR row",
+     "power_weld.txt: 12 fingers, 89 stacks (DVDD 45, DVSS 44), each with 2-cut via2_3 / via3_4 masters that the weld created itself",
+     "The whole block's current enters there: power__total 0.1251 W / 3.3 V = 38 mA, plus 2.4 mA with the receiver on. If shared evenly that is about 0.45 mA per Via2/Via3 cut on DVDD, and about 0.67 mA per um over roughly 60 um of Metal2 fingers",
+     "analog/lvds_rx/layout/lib/power.py:12-13: 'the open PDK ships no electromigration table'. Its J_MAX = 1 mA/um (line 28) is an assumption",
+     "config_acv_lvds.yaml:198 puts u_lvds on the same DVDD/DVSS as the 8 SRAMs. TB6's disturbances (100 mVpp ripple, 20 mA / 1 ns spikes behind 1 ohm + 2 nH) are assumptions (spec/decisions.yaml:169). The receiver has no power model",
+     "gf180mcu_tapeout_checklist.md section 14 ('Check IR drop', 'current density in vias', 'peak current', 'power-pad current capability') has no evidence for this layout"
+    ],
+    "explanation": "The floorplan, the weld's via masters and the set of macros have all changed since the only IR measurement. The drop is probably fine: the SRAMs moved 55 um closer to the west power entry and the receiver sits beside it. But the sign-off claims parity with the all-digital chip while missing that chip's IR check. Nothing shows whether one DVDD/DVSS pad pair and the 2-cut stacks have current-density margin.",
+    "plain_language": "Power enters our block through one pair of pads and a row of small vertical connections that a script added. Nobody has re-measured, on the new layout, how much voltage is lost on the way to the circuits. Nobody has checked whether those connections are thick enough to carry the current for years.",
+    "improvement": "Resume acv_lvds7b `--from OpenROAD.RCX` with RUN_IRDROP_REPORT=true; the config comment says PSM works on the welded design, and it takes minutes. Record the worst drop and the drop at the receiver's straps (expected below the 3.8 % measured before). Ask the organizers for the gf180 via current limit. If the margin is thin, give the weld 2x2 via arrays where the plates allow: a metal-only change in connect_power.py.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "The 288 max-cap / 620 max-slew flags come from 1.7-2.3 mm unbuffered SRAM-address wires (wire-length repair is off). They include real Liberty-limit breaches, and the same wires drive the antenna re-roll",
+    "kind": "improvement",
+    "severity": "minor",
+    "evidence": [
+     "76-openroad-stapostpnr/max_ss_125C_3v00/checks.rpt: `_11855_/B` (mux2_2) slew 2.049 ns against a limit of 1.500 ns, which is also that pin's max_transition in the AS ss Liberty. `hold1686/Y` (dlybuff_2) loads 0.495 pF against its Liberty max_capacitance of 0.493. The clock buffers are flagged only against the default SDC's blanket 0.2 pF; clkbuff_12's Liberty limit is 5.0 pF",
+     "51-odb-reportwirelength/wire_lengths.csv: net1694 2.30 mm, net1689 2.19 mm, net880 2.08 mm, net878 2.04 mm. These are the nets listed in signoff/A56_lvds_phase3/sta_flags.txt",
+     "net1689 (the B-column SRAM address, driven by the hold buffer hold1689, a dlybuff_2) has 8 logic loads and 49 antenna diodes (netlist grep)",
+     "The diode_2 Liberty pin has no capacitance attribute and default_input_pin_cap is 0. Timing therefore sees none of the 12,705 antenna-cell instances (55,780 um2), whose SPICE model has two junction diodes each",
+     "resolved.json: DESIGN_REPAIR_MAX_WIRE_LENGTH 0, GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH 0, RUN_POST_GRT_DESIGN_REPAIR False",
+     "signoff/A56/README.md:25 claims the flags are pad-net waivers and 'no cell liberty rating is violated'. That is wrong for the internal slew flags"
+    ],
+    "explanation": "Nothing fails at 25 MHz (setup slack +14.4 ns, and the Liberty tables go to 5 ns, so delays are not extrapolated). But the sign-off claim is wrong, slow edges on 2 mm wires waste power, and long Metal3/Metal4 runs driven by weak cells are what cause antenna violations. Expected: slew at most 1.5 ns at every corner. Actual: 22 internal nets reach up to 2.05 ns at ss/125 C.",
+    "plain_language": "A few control wires stretch across almost the whole chip and are driven by tiny buffers, so their signals rise slowly. The timing tool still says the chip is fast enough. These same long wires are why the antenna check kept failing and needed lucky re-tries.",
+    "improvement": "Correct the README claim now (effort S). If a re-harden happens anyway (findings 1 and 5), set DESIGN_REPAIR_MAX_WIRE_LENGTH and GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH to about 800 um and RUN_POST_GRT_DESIGN_REPAIR: true, or give each SRAM column its own address register or buffer in RTL. Expected result: the long nets split, slews fall under 1.5 ns, and antenna ratios drop, so the repair margin no longer has to be re-rolled. The re-harden itself is effort M.",
+    "effort": "M",
+    "confidence": "high"
+   },
+   {
+    "title": "Documents contradict the merged main: several records still say main is the all-digital chip, and signoff/A56 vouches for a GDS hash that is no longer at the repo root",
+    "kind": "documentation",
+    "severity": "minor",
+    "evidence": [
+     "signoff/A56/README.md:4 says 'matching the GDS submitted at the repo root'. signoff/A56/klayout_drc/README.md:8-9 gives 'gds/dla_engine_chip.gds, SHA-256 fca33675... (the signed-off file, unchanged)'. The root GDS is now 86be4530...",
+     "analog/lvds_rx/LVDS_INTEGRATION.md:4 says '`main` and the signed-off chip are untouched'. Lines 17-19 say 'the phase-3 commit stays local', yet origin/lvds-integration is at 78ee816 (phase 3)",
+     "signoff/A56_lvds_phase3/README.md:9-10: '`main` keeps the signed-off all-digital chip'",
+     "info.yaml:73 cites 'A56_ACV.def, 2026-08-31'. info.yaml:113-116 says 'to be confirmed by the organizers' regenerated DEF template'. info.yaml:18 calls the engine 'systolic', but it is a broadcast grid",
+     "README.md:429 says the submission 'uses the auditor's DEF exactly as issued (2026-08-31)'; the LVDS version uses the 11-26 template with the analog fingers merged. README.md:26 calls the weld an 'in-flow connector'; it runs between two LibreLane calls",
+     "TEST_PLAN.md:137 quotes '+14.98 ns setup' (the LVDS layout has +14.43). TEST_PLAN.md:149 cites signoff/A56 as the physical sign-off. TEST_PLAN.md:159 still lists 'the organizers' regenerated 18-pin template' as an open dependency",
+     "macros/lvds_rx_x3/KNOWN_LIMITS.json:10 says pad_slot_x is 'UNVERIFIED'. Its integration_open items 16-17 are already answered by check_integration and the official template"
+    ],
+    "explanation": "Organizers and reviewers read these files. A sign-off README that names a GDS hash which is not in the repo invites the question of which chip was checked. The owner's untracked CLAUDE.md ('READ THIS FIRST') also still names acv_ring6 / fca33675 as the submission, so future AI sessions start from the wrong chip.",
+    "plain_language": "Several notes still describe the old chip as the one being submitted. Someone checking our files would be confused about which layout was tested.",
+    "improvement": "In one commit: add a 'historical: all-digital chip, commit 9be761d' banner to both READMEs in signoff/A56/. Update LVDS_INTEGRATION.md's header and section 7, the phase-3 README, info.yaml's comments and description, README section VIII, TEST_PLAN sections 6-8 and KNOWN_LIMITS. Refresh the status block in CLAUDE.md.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "TEST_PLAN gives no expected time per image and no standing power-up rule for the receiver",
+    "kind": "documentation",
+    "severity": "minor",
+    "evidence": [
+     "TEST_PLAN.md:106: T9 (full GAN image) has a pass criterion (784/784) but no expected duration, and the plan states no duration anywhere",
+     "verification/2026-11-28/logs/image_time.txt: PROBE cycles_after_reset = 43,312,253, busy_cycles = 88,452, sclk_rising_edges = 6,701,424, with SCLK = clk/6 (tb/dla_engine_chip_gan_tb.sv:108). That is 1.73 s per image at 25 MHz, about 2.3 s at the plan's clk/8, and about 43 s at T2's 1 MHz bring-up clock. Computing is only 3.5 ms of it",
+     "analog/lvds_rx/.scratch/integ/gan_lvds.log vs gan_cmos.log: $finish at 433,123,316,000 ps vs 433,122,576,000 ps. LVDS adds 74 clocks (the wake-up), so the time per image is the same",
+     "KNOWN_LIMITS.json en_and_supply / low_supply_off_state: the integrator must 'hold EN low until VDD >= 2.0 V' and keep the logic that reads RXk_O in reset. TEST_PLAN does this only inside T1 (TEST_PLAN.md:98, rst_n = 0 during the ramp), not as a board rule",
+     "TEST_PLAN.md:112: in T15 the 2.4 mA step is about 6 % of the roughly 38 mA drawn at 25 MHz"
+    ],
+    "explanation": "The bench operator needs to know that one image takes about 1.7 s at speed and about 43 s at the bring-up clock, so a long wait is not mistaken for a hang. A measured time and current also turn T9 into a throughput and energy record (about 0.22 J per image at 125 mW). The power-up rule protects the receiver's known low-supply behaviour.",
+    "plain_language": "The test recipe says what the right picture looks like but not how long to wait for it: about 1.7 seconds at full speed, about 43 seconds at the slow start-up speed. It should also say plainly that reset must be held while the power comes up.",
+    "improvement": "Add to T9 and T11 the expected durations (1.73 s at 25 MHz with SCLK = clk/6, about 2.3 s at clk/8, about 43 s at 1 MHz), and record the measured time and I_DD. Add to section 1: 'hold rst_n low until DVDD >= 2.0 V'. Measure T15's current step with the clock stopped. Fix the stale numbers from finding 8.",
+    "effort": "S",
+    "confidence": "high"
+   },
+   {
+    "title": "Simulation outputs are committed in the folders the simulator writes to: the merge adds 85 MB, and today's re-check is already overwriting the committed evidence",
+    "kind": "process",
+    "severity": "minor",
+    "evidence": [
+     "`git diff --shortstat 6c8d529 4d21f82`: 1,173 files, +1,562,937 lines. The tracked tree grows from 343.1 MB (4,523 files) to 428.2 MB (5,684 files). analog/lvds_rx/sim alone is 56.8 MB in 655 files, and the merge adds 415 PNGs",
+     "analog/lvds_rx/sim/tb1_op/results/tb1_op/results.json is 12.1 MB in HEAD but 1.8 MB on disk now (rewritten 2026-11-28 22:34). tb3_off/results.json is 9.5 MB in HEAD and 0.29 MB on disk",
+     "`git status` shows 36 tracked files modified, mostly under analog/lvds_rx/sim/tb1_op, tb2_ac, tb3_off, tb3_trip and tb_selftest",
+     "No file exceeds 50 MB and nothing is in Git LFS. That is good: layout_info.txt says the organizers' downloader does not handle LFS"
+    ],
+    "explanation": "This does not block the submission. But every re-run rewrites the design record in place: a `git commit -a` would silently replace the full corner and Monte Carlo results with a smoke subset. The organizers' download is also 25 % bigger and diffs are hard to review.",
+    "plain_language": "The analog test results are saved in the same folders the simulator writes into. A quick re-check today has already replaced some of the saved full results on disk. A careless commit would lose the evidence the design record points to.",
+    "improvement": "When the running re-check ends, copy its outputs under verification/2026-11-28/ and restore the committed files with `git restore analog/lvds_rx/sim`. Point future re-checks at a separate output directory. Longer term, keep each bench's summary.md and CSV on main, move the raw results.json and PNGs to the lvds-rx branch or a release asset, and add .gitignore patterns for them.",
+    "effort": "S",
+    "confidence": "high"
+   }
+  ],
+  "strengths": [
+   "Every hash ties together: the committed GDS (86be4530) and netlist (41c0435b) are byte-identical to run acv_lvds7b's final views, and the KLayout deck ran on a GDS copy with the same sha256. The lead's re-run on 2026-11-28 reproduced KLayout 0 in 660 categories, antenna 0 of 11 and the same 6 density findings",
+   "Several independent checks agree: Magic DRC 0, the KLayout foundry deck 0, a custom via-array check for rule Vn.2b (absent from the open deck) 0, Magic vs KLayout XOR 0, and antenna 0 in both OpenROAD and the KLayout deck",
+   "check_integration.py makes the integration claims testable and passes 10/10. Each LVDS_* net is exactly its port plus one receiver pin, which proves RSZ_DONT_TOUCH_RX worked. The drops are 39.9-43.4 um, each under its own pad. 0 of 77,342 cells sit in the cut. All 73 official pins are re-derived exactly. The furthest metal is at x = 1597 um, inside the 1620 um block",
+   "The power weld checks itself before writing: on acv_lvds6a it refused (44 stacks, one finger with 2 against a minimum of 3) instead of shipping a weak weld. After the fix it re-verified 12 fingers, 89 stacks and a minimum clearance of 1.575 um",
+   "Care was taken around the analog macro: routing obstructions over the receiver's top margin were added after a clock leaf was found running beside its inputs (acv_lvds6a). In 7b nothing runs on Metal1-Metal3 beside the inputs and nothing crosses the receiver's core on Metal4",
+   "The default is safe: LINK_SEL's pad pull-down makes an unbonded strap give the all-digital chip. The CMOS path is cycle-identical (the pad test ends at 1,664,076 ns, as on main's RTL), and gate-level simulation on the routed netlist passes 12/12 over CMOS, then LVDS, then CMOS",
+   "The hold margin is real: the worst +0.114 ns already includes the default SDC's 0.25 ns clock uncertainty, on a flop-to-flop path on one clock leaf with no skew (u_dla.done_raw). The physical margin is about 0.36 ns",
+   "The GDS meets the auditor's mechanics: one top cell (dla_engine_chip), a layer 0/0 boundary of exactly 1620 x 1110 um, and 83 Metal2 labels for the 73 template pins. No LFS, and the largest file is 22.5 MB",
+   "The records are honest: expected-vs-actual tables, documented dead ends (DRT-0073, GRT-0183, what margin 100 does, the stale pre-weld ODB), and the phase-3 record corrects its own earlier 'pad-load waiver' claim"
+  ],
+  "notes": "TIME TO GENERATE ONE IMAGE (requested). The lead's cycle probe (verification/2026-11-28/logs/image_time.txt, CMOS link, SCLK = clk/6) counts 43,312,253 clocks per image. On silicon that is 1.73 s at 25 MHz, about 2.31 s at the documented clk/8 (DIG-2), and about 43 s at the 1 MHz bring-up clock (about 58 s with clk/8). Of the 1.73 s, computing is 88,452 clocks = 3.5 ms (0.2 %). The rest is serial traffic: 332,544 byte writes, 324 STARTs, 1,296 C reads and 6.70 M SCLK edges. The LVDS link (Mode A) gives the same time: the RTL run ends at 433,123,316 ns against 433,122,576 ns for CMOS, a difference of 74 testbench clocks (the wake-up), about 3 us on silicon. Energy is about 0.22 J per image at 125 mW, or 0.23 J with the receiver on. Simulation wall time: full-image RTL takes 840 s (CMOS) / 908 s (LVDS), the lead's probe run took 1,320 s, and full-image gate level takes about 6 h.\n\nSIGN-OFF PARITY WITH THE ALL-DIGITAL CHIP (asked). SPEF timing over 9 corners is present for both (76-openroad-stapostpnr). IR drop is missing on the LVDS layout (finding 6); the all-digital number itself comes from acv_ring4. The receiver's power is not modelled; at 2.4 mA it is about 6 % of 38 mA, negligible for IR but worth stating. The max-cap/slew flags are of the same kind as before, but some are real Liberty breaches (finding 7). The counts 288/620 compare with 282/636 (all-digital) and 277/444 (phase 2).\n\nCHECKS OF THE LEAD'S ITEMS. (2) Confirmed: formal/dla_serial_bridge.sby:9 and dla_controller.sby:10 read /foss/designs/rtl/..., which from a worktree is the main checkout at 9be761d. Both RTL files are identical at HEAD, so today's results are unaffected. (3) Confirmed and extended: PNR_SDC_FILE and SIGNOFF_SDC_FILE are None, so base.sdc applies. It puts an 8 ns input AND output delay, an inv_2 driver and a 72.9 fF load on the six analog inout LVDS_* ports, which causes their 12 meaningless flags. It sets blanket limits of 0.2 pF / 1.5 ns / fanout 9. The RXk_O -> mux -> synchroniser paths are untimed, so KNOWN_LIMITS integration_open item 15 was never closed. (5) Confirmed: the signed docx says 'fixed-function digital ASIC ... 4-wire synchronous serial host interface' and 'digital clock DC to 25 MHz only'. The receiver itself is characterised with 100 Mb/s PRBS7 (TB6), so that wording describes how the link is used, not the circuit. EAR99 is very likely unchanged, but the signed text should be revised. (7) Extended in finding 4. (8) Extended in findings 5 and 7. (9) Overstated (see strengths). (10) Confirmed by the 74-clock difference.\n\nCONSIDERED BUT NOT RAISED. The six pad-to-receiver drops are 0.28 um Metal2/Metal3 with one Via2 (final DEF). The macro's own input strips are 0.5 um, so this is not specific to the integration. Checklist section 13 ('ESD path width and via capacity') is unevidenced; widening the drops would be a cheap metal-only change if an ESD review asks. The SRAM LEF lacks antenna gate data on 9 input pins (warning.log), so OpenROAD's antenna check is blind there; the KLayout deck (0) covers it. The STA has 40 unannotated drivers (unused pad feedback inputs and CTS dummy loads; 0 after filtering). Generic cell names (lvds_lane, lvds_bias, LibreLane VIA_*) could collide at chip merge; the organizers usually make names unique.\n\nCHECKLIST SECTIONS WITHOUT EVIDENCE: 2 (versions and deck hashes, partly), 12 latch-up ('unverified' in KNOWN_LIMITS), 13 ESD (secondary ESD unqualified), 14 power integrity / electromigration, 15 fill.\n\nDuring the review, the review branch's HEAD moved from 4d21f82 to dd71fc1 (the lead's verification checkpoint). The files cited are unchanged except the analog result files being rewritten by the running re-check (finding 10). Nothing was edited, created or run beyond read-only parsing."
+ }
+]

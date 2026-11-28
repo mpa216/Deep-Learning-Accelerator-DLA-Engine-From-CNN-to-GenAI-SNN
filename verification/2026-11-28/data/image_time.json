@@ -1,0 +1,39 @@
+{
+ "clock_ns": 40.0,
+ "note": "cmos6/lvds6: SCLK = clk/6 (testbench as committed); cmos8: SCLK = clk/8 (the host timing LVDS_INTEGRATION.md s6 recommends). Expected pixels sha256 prefix ff462dabdd123a7b (tb/data/g300_int8/g300_int8_expected.memh).",
+ "runs": {
+  "cmos6": {
+   "status": "PASS",
+   "cycles_after_reset": 43312253,
+   "busy_cycles": 88452,
+   "starts": 324,
+   "byte_writes": 332544,
+   "c_reads": 1296,
+   "sclk_rising_edges": 6701424,
+   "silicon_s_at_25MHz": 1.7325,
+   "compute_ms_at_25MHz": 3.538,
+   "compute_share_pct": 0.204,
+   "busy_cycles_per_start": 273.0,
+   "rtl_sim_wall_s": 1320,
+   "pixels_sha256_prefix": "ff462dabdd123a7b"
+  },
+  "lvds6": {
+   "status": "PASS",
+   "cycles_after_reset": 43312327,
+   "busy_cycles": 88452,
+   "starts": 324,
+   "byte_writes": 332544,
+   "c_reads": 1296,
+   "sclk_rising_edges": 6701424,
+   "silicon_s_at_25MHz": 1.7325,
+   "compute_ms_at_25MHz": 3.538,
+   "compute_share_pct": 0.204,
+   "busy_cycles_per_start": 273.0,
+   "rtl_sim_wall_s": 1318,
+   "pixels_sha256_prefix": "ff462dabdd123a7b"
+  },
+  "cmos8": {
+   "status": "pending"
+  }
+ }
+}
