@@ -1,0 +1,23 @@
+{
+ "what": "re-verification of the lvds_rx_x3 receiver macro on the merged tree with today's container (ngspice-46), 2026-11-28; scripts/analog_recheck.sh, JOBS=2",
+ "A0_harness_lint": {"expected": "0 findings", "actual": "0 findings", "verdict": "PASS", "wall_s": 43},
+ "A1_smoke_regression": {
+  "scope": "every env + pre-layout gate at the smoke scope (worst5 corners, 30 Monte Carlo samples); same benches and limits as the delivered full tier",
+  "expected": "all gates PASS (record: full tier 19 PASS, TB11 not applicable)",
+  "actual": "19 PASS, TB11 not applicable, green; runs SELFTEST 14, TB1 147, TB2 35, TB3_trip 30, TB3_off 450, TB3_hmc 180, TB4 70, TB4b 70, TB5 60, TB6 20, TB7 105, TB7_mc 450, TB8 40, TB9 20, TB10 10, TB12 40 (1,741 simulations, each count = the expected count)",
+  "verdict": "PASS", "wall_s": 10291,
+  "note": "tools/audit_hashes.py then reported 12 of 17 benches 'not current' against the FULL tier: expected, because the smoke run had replaced the full-tier records it audits; after restoring the committed records nothing differs"
+ },
+ "A2_postlayout_propagation_delay": {
+  "scope": "tbl_pd: pre-layout and extracted RC cores, worst5 corners + ff/125C/3.6 V, VIC 0.05/1.2/2.35 V, VID 0.1/0.35 V (36 runs each)",
+  "expected": "PASS, and the same numbers as the committed record (results/post_layout/TBL.md)",
+  "actual": "pre PASS (247 s), extracted PASS (5162 s); every tbl_pd metric row of TBL.md identical to the committed record, only the CPU-time column differs (13702 -> 10245 s extracted)",
+  "verdict": "PASS (reproduced exactly)"
+ },
+ "A3_TBL_gate_on_committed_records": {
+  "expected": "record (T13): TBL PASS, 178 pairs, largest margin use 23.6 %",
+  "actual": "TBL PASS, 178 pairs, 0 failed, 0 missing, largest margin use 0.2361, D-012 condition met (evaluator re-run on the restored committed records)",
+  "verdict": "PASS (reproduced exactly)",
+  "note": "run right after A1/A2 the evaluator said FAIL on one check (tbl_en TB8 min_pulse_s cases 3/5, margin use 0.947): an artefact, because its pre-layout reference 'worst of 45 corners' had been overwritten by the smoke run's 5-corner TB8 records; lesson recorded in the review (re-checks must write to their own output directory)"
+ }
+}

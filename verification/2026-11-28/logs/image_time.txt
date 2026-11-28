@@ -17,3 +17,12 @@ tb/dla_engine_chip_gan_tb.sv:390: $finish called at 433123316000 (1ps)
 PROBE cycles_after_reset=43312327 busy_cycles=88452 starts=324 byte_writes=332544 c_reads=1296 sclk_rising_edges=6701424 first_start_cycle=165276 last_busy_cycle=43311401 sim_end_ps=433123316000
 >> lvds6 rc=0 wall=1318s pixels_sha256=ff462dabdd123a7b
 ######## cmos8
+link: CMOS serial pins (LINK_SEL low, LVDS lanes floating)
+layer 0 done (t=114192736000)
+layer 1 done (t=228385376000)
+layer 2 done (t=577192176000)
+PASS: all 784 pixels match expected -- full GAN image generated through the serial bridge on dla_engine_chip
+verification/2026-11-28/work/image_time/dla_engine_chip_gan_tb_clk8.sv:390: $finish called at 577192176000 (1ps)
+PROBE cycles_after_reset=57719213 busy_cycles=88452 starts=324 byte_writes=332544 c_reads=1296 sclk_rising_edges=6701424 first_start_cycle=220266 last_busy_cycle=57717979 sim_end_ps=577192176000
+>> cmos8 rc=0 wall=1795s pixels_sha256=ff462dabdd123a7b
+IMAGE_TIME_EXIT 0

@@ -1,2 +1,7 @@
 analog re-check start 2026-11-28T16:31:28+01:00 jobs=2 ngspice: ngspice-46
 A0 lint rc=0 wall=43s | LINT total findings: 0
+A1 smoke regression rc=0 wall=10291s | REPORT results/REPORT.md (326 lines)
+A1 audit_hashes rc=1 | AUDIT_HASHES tier=full benches=17 not_current=12
+A2 tbl_pd rc=0 wall=5410s
+analog re-check end 2026-11-28T20:54:01+01:00
+ANALOG_EXIT 0

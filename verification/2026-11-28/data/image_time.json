@@ -33,7 +33,19 @@
    "pixels_sha256_prefix": "ff462dabdd123a7b"
   },
   "cmos8": {
-   "status": "pending"
+   "status": "PASS",
+   "cycles_after_reset": 57719213,
+   "busy_cycles": 88452,
+   "starts": 324,
+   "byte_writes": 332544,
+   "c_reads": 1296,
+   "sclk_rising_edges": 6701424,
+   "silicon_s_at_25MHz": 2.3088,
+   "compute_ms_at_25MHz": 3.538,
+   "compute_share_pct": 0.153,
+   "busy_cycles_per_start": 273.0,
+   "rtl_sim_wall_s": 1795,
+   "pixels_sha256_prefix": "ff462dabdd123a7b"
   }
  }
 }

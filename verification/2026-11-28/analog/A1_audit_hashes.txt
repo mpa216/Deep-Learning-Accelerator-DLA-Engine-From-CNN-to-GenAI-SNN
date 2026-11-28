@@ -1,0 +1,18 @@
+TB1:helper:tb1_np.json         planned   2209 stored    329 hash-match    329 by-ingredients     0 stale     0 missing  1880 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB1                            planned    987 stored    147 hash-match    147 by-ingredients     0 stale     0 missing   840 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB2                            planned    315 stored     35 hash-match     35 by-ingredients     0 stale     0 missing   280 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB3_trip                       planned    270 stored     30 hash-match     30 by-ingredients     0 stale     0 missing   240 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB3_off                        planned  15000 stored    450 hash-match    450 by-ingredients     0 stale     0 missing 14550 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB3_hmc                        planned    600 stored    180 hash-match    180 by-ingredients     0 stale     0 missing   420 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB4                            planned    630 stored     70 hash-match      0 by-ingredients    70 stale     0 missing   560 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB4b                           planned     70 stored     70 hash-match      0 by-ingredients    70 stale     0 missing     0 extra   0 not_ok   0  OK
+TB5                            planned    180 stored     60 hash-match      0 by-ingredients    60 stale     0 missing   120 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB6                            planned     20 stored     20 hash-match      0 by-ingredients    20 stale     0 missing     0 extra   0 not_ok   0  OK
+TB7                            planned    945 stored    105 hash-match      0 by-ingredients   105 stale     0 missing   840 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB7_mc                         planned   1500 stored    450 hash-match      0 by-ingredients   450 stale     0 missing  1050 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB8                            planned    360 stored     40 hash-match      0 by-ingredients    40 stale     0 missing   320 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB9:helper:tb9_input_hot.json  planned     12 stored     12 hash-match     12 by-ingredients     0 stale     0 missing     0 extra   0 not_ok   0  OK
+TB9                            planned    180 stored     20 hash-match     20 by-ingredients     0 stale     0 missing   160 extra   0 not_ok   0  STALE/INCOMPLETE 
+TB10                           planned     10 stored     10 hash-match      0 by-ingredients    10 stale     0 missing     0 extra   0 not_ok   0  OK
+TB12                           planned     40 stored     40 hash-match      0 by-ingredients    40 stale     0 missing     0 extra   0 not_ok   0  OK
+AUDIT_HASHES tier=full benches=17 not_current=12

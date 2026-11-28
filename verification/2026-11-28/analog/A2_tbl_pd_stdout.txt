@@ -1,0 +1,5 @@
+START benches tbl_pd jobs 2 force False
+tbl_pd_pre rc 0 wall 247 s | **Overall: PASS**
+tbl_pd_pex rc 0 wall 5162 s | **Overall: PASS**
+evaluate rc 1 | TBL FAIL  pairs 178  checks failed 1  missing 0  not ok 0  count errors 0  margin used max 0.9468523518872135  D-012 ok 1
+EXIT 0
