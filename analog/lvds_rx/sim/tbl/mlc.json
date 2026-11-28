@@ -1,0 +1,41 @@
+{
+ "pexc": {
+  "renamed": 81,
+  "mlc_fingers": [
+   "x21",
+   "x69",
+   "x103",
+   "x236",
+   "x272",
+   "x319",
+   "x482",
+   "x507",
+   "x638",
+   "x757",
+   "x861",
+   "x896"
+  ],
+  "source": "results/layout/lvds_rx_x3.pex_c.spice",
+  "source_sha256": "7db28907b7cb44b4b7914705ecf2ca3586d9b96c08d923e9bd6a9761b115f2ed"
+ },
+ "pexrc": {
+  "renamed": 3829,
+  "mlc_fingers": [
+   "x21",
+   "x69",
+   "x103",
+   "x236",
+   "x272",
+   "x319",
+   "x482",
+   "x507",
+   "x638",
+   "x757",
+   "x861",
+   "x896"
+  ],
+  "source": "results/layout/lvds_rx_x3.pex_rc.spice",
+  "source_sha256": "82aeb710c020baac992f8468c8e51cdaf5886b8b292c2c41bf34cb8216b0916f"
+ },
+ "core_sha256": "12b8123ca20db8679600e10ba1676027d46e39c3c76223967911f9096f415f85"
+}

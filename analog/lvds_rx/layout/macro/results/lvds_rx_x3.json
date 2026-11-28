@@ -1,0 +1,594 @@
+{
+ "cell": "lvds_rx_x3",
+ "steps": {
+  "build": {
+   "ok": true,
+   "errors": []
+  },
+  "metal_cap": {
+   "ok": true,
+   "pieces_over_cap": [],
+   "longest_merged_polygon_um": {
+    "m1": 0.0,
+    "m2": 40.95,
+    "m3": 150.1
+   }
+  },
+  "magic_drc": {
+   "ok": true,
+   "mag": {
+    "total": 2108,
+    "rules": [
+     "RULE (2252) Metal1 overlap of contact < 0.055um in one direction (CO.6)"
+    ],
+    "allowed": 2252,
+    "other": 0,
+    "effective": 0
+   },
+   "gds_readback": {
+    "total": 0,
+    "rules": [],
+    "allowed": 0,
+    "other": 0,
+    "effective": 0
+   },
+   "allow": [
+    "(CO.6)"
+   ]
+  },
+  "klayout": {
+   "dbu": 0.001,
+   "dbu_ok": true,
+   "main": 0,
+   "main_rules": {},
+   "main_lyrdb_files": 1,
+   "antenna": 0,
+   "antenna_rules": {},
+   "antenna_lyrdb_files": 1,
+   "ok": true
+  },
+  "via_arrays": {
+   "ok": true,
+   "script": "/foss/designs/scripts/check_via_arrays.py",
+   "sha256": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d",
+   "copies": {
+    "/foss/designs/scripts/check_via_arrays.py": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d",
+    "/foss/designs/.claude/worktrees/lvds-rx/scripts/check_via_arrays.py": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d"
+   },
+   "copies_identical": true,
+   "exit_code": 0,
+   "violations": 0,
+   "layers": {
+    "Via1 design (SRAM IP excluded)": {
+     "cuts": 1588,
+     "clusters": 1588,
+     "big": 0,
+     "violations": 0
+    },
+    "Via1 incl. SRAM IP": {
+     "cuts": 1588,
+     "clusters": 1588,
+     "big": 0,
+     "violations": 0
+    },
+    "Via2 design (SRAM IP excluded)": {
+     "cuts": 2547,
+     "clusters": 2547,
+     "big": 0,
+     "violations": 0
+    },
+    "Via2 incl. SRAM IP": {
+     "cuts": 2547,
+     "clusters": 2547,
+     "big": 0,
+     "violations": 0
+    }
+   },
+   "not_present": [
+    "Via3",
+    "Via4",
+    "Via5"
+   ],
+   "control": {
+    "detected": true,
+    "exit_code": 1,
+    "violations": 2
+   }
+  },
+  "render": {
+   "ok": true
+  },
+  "lvs": {
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/t10/work/lvds_rx_x3/lvs_good.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    4,
+    4
+   ],
+   "nets": [
+    16,
+    16
+   ],
+   "counts_equal": true,
+   "clean": true,
+   "ok": true,
+   "extraction_warnings": [
+    "Warning: Calma reading is not undoable!  I hope that's OK.",
+    "lvds_lane: 12 warnings",
+    "lvds_bias: 10 warnings",
+    "Total of 22 warnings."
+   ]
+  },
+  "lvs_reference": {
+   "ok": true,
+   "reference": "netlist/lvds_rx_lvs_ref.spice",
+   "sha256": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_sha256": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_sha256_ok": true,
+   "flattened_subcells": [
+    "lvds_esd2",
+    "lvds_hyst",
+    "lvds_out",
+    "lvds_pre"
+   ],
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/t10/work/lvds_rx_x3/lvs_reference.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    4,
+    4
+   ],
+   "nets": [
+    16,
+    16
+   ],
+   "counts_equal": true,
+   "clean": true
+  },
+  "subcells": {
+   "ok": true,
+   "lvds_lane": {
+    "ok": true,
+    "selfcheck": {
+     "ok": true,
+     "n_mos": 311,
+     "n_res": 12,
+     "want_fingers": 311,
+     "n_diode": 4,
+     "n_cap": 0
+    },
+    "finger_rows": 23,
+    "fingers": 311,
+    "readback_ok": true
+   },
+   "lvds_bias": {
+    "ok": true,
+    "selfcheck": {
+     "ok": true,
+     "n_mos": 60,
+     "n_res": 18,
+     "want_fingers": 60,
+     "n_diode": 0,
+     "n_cap": 0
+    },
+    "finger_rows": 11,
+    "fingers": 60,
+    "readback_ok": true
+   }
+  },
+  "negctl": {
+   "ok": true,
+   "wrong_W": {
+    "detected": true,
+    "why": [
+     "Netlists match uniquely with property errors.",
+     "Netlists match uniquely.",
+     "Netlists match uniquely.",
+     "The following cells had property errors:"
+    ]
+   },
+   "cut_wire": {
+    "detected": true,
+    "net": "vbn",
+    "at": [
+     171.4,
+     119.01,
+     228.6,
+     119.29
+    ],
+    "why": [
+     "Netlists match uniquely.",
+     "Netlists match uniquely.",
+     "Number of nets: 17 **Mismatch**            |Number of nets: 16 **Mismatch**",
+     "NET mismatches: Class fragments follow (with fanout counts):",
+     "Net: lvds_lane_2/VBN                       |(no matching net)"
+    ]
+   },
+   "bridge": {
+    "detected": true,
+    "nets": [
+     "EN",
+     "RX0_O"
+    ],
+    "at": [
+     161.65,
+     40.09,
+     162.05,
+     40.71
+    ],
+    "gap_um": 0.42,
+    "why": [
+     "Netlists match uniquely.",
+     "Netlists match uniquely.",
+     "Number of nets: 15 **Mismatch**            |Number of nets: 16 **Mismatch**",
+     "NET mismatches: Class fragments follow (with fanout counts):",
+     "(no matching net)                          |Net: RX0_O"
+    ]
+   },
+   "sliver_magic": {
+    "detected": true,
+    "count": 1
+   },
+   "sliver_klayout": {
+    "detected": true,
+    "count": 1,
+    "rules": {
+     "M1.1": 1
+    }
+   }
+  },
+  "antenna_no_esd": {
+   "ok": true,
+   "removed": {
+    "marker_polygons": 4,
+    "plates": 4,
+    "plate_area_um2": 160.0,
+    "plate_contacts": 640,
+    "cells": [
+     "lvds_lane"
+    ]
+   },
+   "expected_plates_per_lane_cell": 4,
+   "diodes_extracted_after": 0,
+   "antenna": 0,
+   "antenna_rules": {}
+  },
+  "pex": {
+   "netlists": {
+    "lvds_rx_x3.pex_c": {
+     "file": "results/layout/lvds_rx_x3.pex_c.spice",
+     "magic_port_order": [
+      "RX0_O",
+      "RX1_O",
+      "RX2_O",
+      "EN",
+      "RX0_P",
+      "RX0_N",
+      "RX1_P",
+      "RX1_N",
+      "RX2_P",
+      "RX2_N",
+      "VDD",
+      "VSS"
+     ],
+     "elements": {
+      "X": 1047,
+      "C": 475,
+      "R": 0,
+      "D": 12
+     },
+     "bytes": 138992,
+     "extract_s": 1.6
+    },
+    "lvds_rx_x3.pex_rc": {
+     "file": "results/layout/lvds_rx_x3.pex_rc.spice",
+     "magic_port_order": [
+      "RX0_O",
+      "RX1_O",
+      "RX2_O",
+      "EN",
+      "RX0_P",
+      "RX0_N",
+      "RX1_P",
+      "RX1_N",
+      "RX2_P",
+      "RX2_N",
+      "VDD",
+      "VSS"
+     ],
+     "elements": {
+      "X": 1047,
+      "C": 5813,
+      "R": 10601,
+      "D": 12
+     },
+     "bytes": 790293,
+     "extract_s": 8.8
+    },
+    "lvds_lane.pex_c": {
+     "file": "results/layout/lvds_lane.pex_c.spice",
+     "magic_port_order": [
+      "INP",
+      "INN",
+      "OUT",
+      "EN",
+      "VBN",
+      "VB2",
+      "VREF",
+      "VBP",
+      "VDD",
+      "VSS"
+     ],
+     "elements": {
+      "X": 323,
+      "C": 146,
+      "R": 0,
+      "D": 4
+     },
+     "bytes": 30469,
+     "extract_s": 0.9
+    },
+    "lvds_lane.pex_rc": {
+     "file": "results/layout/lvds_lane.pex_rc.spice",
+     "magic_port_order": [
+      "INP",
+      "INN",
+      "OUT",
+      "EN",
+      "VBN",
+      "VB2",
+      "VREF",
+      "VBP",
+      "VDD",
+      "VSS"
+     ],
+     "elements": {
+      "X": 323,
+      "C": 1794,
+      "R": 3182,
+      "D": 4
+     },
+     "bytes": 175749,
+     "extract_s": 1.8
+    },
+    "lvds_bias.pex_c": {
+     "file": "results/layout/lvds_bias.pex_c.spice",
+     "magic_port_order": [
+      "EN",
+      "VBN",
+      "VB2",
+      "VREF",
+      "VBP",
+      "VDD",
+      "VSS"
+     ],
+     "elements": {
+      "X": 78,
+      "C": 79,
+      "R": 0,
+      "D": 0
+     },
+     "bytes": 7729,
+     "extract_s": 0.6
+    },
+    "lvds_bias.pex_rc": {
+     "file": "results/layout/lvds_bias.pex_rc.spice",
+     "magic_port_order": [
+      "EN",
+      "VBN",
+      "VB2",
+      "VREF",
+      "VBP",
+      "VDD",
+      "VSS"
+     ],
+     "elements": {
+      "X": 78,
+      "C": 449,
+      "R": 968,
+      "D": 0
+     },
+     "bytes": 45110,
+     "extract_s": 0.7
+    }
+   },
+   "rc_repair": {
+    "lvds_rx_x3": {
+     "pairs": 475,
+     "scaled": 5775,
+     "added": 24,
+     "missing": [],
+     "max_rel_err": 4.230261599405019e-06,
+     "total_fF": {
+      "c_extraction": 2842.6,
+      "rc_before": 4285.7,
+      "rc_after": 2842.6
+     }
+    },
+    "lvds_lane": {
+     "pairs": 146,
+     "scaled": 1782,
+     "added": 8,
+     "missing": [],
+     "max_rel_err": 3.013736611494847e-06,
+     "total_fF": {
+      "c_extraction": 822.5,
+      "rc_before": 1230.9,
+      "rc_after": 822.5
+     }
+    },
+    "lvds_bias": {
+     "pairs": 79,
+     "scaled": 447,
+     "added": 0,
+     "missing": [],
+     "max_rel_err": 4.230261599405019e-06,
+     "total_fF": {
+      "c_extraction": 251.7,
+      "rc_before": 418.0,
+      "rc_after": 251.7
+     }
+    }
+   },
+   "caps": {
+    "lane0": {
+     "RX": {
+      "fF": [
+       6.086,
+       6.093
+      ],
+      "mismatch_pct": 0.115
+     },
+     "gate": {
+      "fF": [
+       42.349,
+       42.531
+      ],
+      "mismatch_pct": 0.429
+     }
+    },
+    "lane1": {
+     "RX": {
+      "fF": [
+       6.095,
+       6.093
+      ],
+      "mismatch_pct": 0.033
+     },
+     "gate": {
+      "fF": [
+       42.349,
+       42.531
+      ],
+      "mismatch_pct": 0.429
+     }
+    },
+    "lane2": {
+     "RX": {
+      "fF": [
+       6.095,
+       6.093
+      ],
+      "mismatch_pct": 0.033
+     },
+     "gate": {
+      "fF": [
+       42.349,
+       42.531
+      ],
+      "mismatch_pct": 0.429
+     }
+    },
+    "outputs_fF": {
+     "RX0_O": 17.612,
+     "RX1_O": 16.338,
+     "RX2_O": 23.407
+    },
+    "EN_fF": 118.739
+   },
+   "smoke": {
+    "prelayout": {
+     "rc": 0,
+     "wall_s": 0.2,
+     "values": {
+      "v(rx0_o)": 3.3,
+      "v(rx1_o)": 9.143991e-10,
+      "v(rx2_o)": 3.3,
+      "i(vdd)": -0.00187548
+     },
+     "errors": [],
+     "levels": [
+      1,
+      0,
+      1
+     ],
+     "idd_vs_prelayout_pct": 0.0
+    },
+    "pex_c": {
+     "rc": 0,
+     "wall_s": 1.0,
+     "values": {
+      "v(rx0_o)": 3.3,
+      "v(rx1_o)": 4.276792e-09,
+      "v(rx2_o)": 3.3,
+      "i(vdd)": -0.00187505
+     },
+     "errors": [],
+     "levels": [
+      1,
+      0,
+      1
+     ],
+     "idd_vs_prelayout_pct": -0.02
+    },
+    "pex_rc": {
+     "rc": 0,
+     "wall_s": 4.9,
+     "values": {
+      "v(rx0_o)": 3.3,
+      "v(rx1_o)": 4.314581e-09,
+      "v(rx2_o)": 3.3,
+      "i(vdd)": -0.00187386
+     },
+     "errors": [],
+     "levels": [
+      1,
+      0,
+      1
+     ],
+     "idd_vs_prelayout_pct": -0.09
+    }
+   },
+   "ok": true
+  }
+ },
+ "started": "2026-11-21 02:25:47",
+ "fixed_bbox_um": [
+  0.0,
+  0.0,
+  650.0,
+  194.2
+ ],
+ "core_um": [
+  25.0,
+  25.0,
+  625.0,
+  169.2
+ ],
+ "y0": 42.15,
+ "instances": [
+  [
+   "lvds_lane",
+   100.0,
+   42.15
+  ],
+  [
+   "lvds_lane",
+   300.0,
+   42.15
+  ],
+  [
+   "lvds_lane",
+   500.0,
+   42.15
+  ],
+  [
+   "lvds_bias",
+   571.4,
+   42.15
+  ]
+ ],
+ "python_build_s": 6.1,
+ "schematic_lines": 143,
+ "all_ok": true,
+ "verdict": "PASS",
+ "layout_json": "results/layout.json",
+ "wall_s": 92.9
+}

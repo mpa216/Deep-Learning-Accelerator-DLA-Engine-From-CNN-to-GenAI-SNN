@@ -1,0 +1,185 @@
+{
+ "cell": "t_stage3p",
+ "steps": {
+  "build": {
+   "ok": true,
+   "errors": [],
+   "genbbox_mismatch": []
+  },
+  "metal_cap": {
+   "ok": true,
+   "pieces_over_cap": [],
+   "longest_merged_polygon_um": {
+    "m1": 19.74,
+    "m2": 0.4,
+    "m3": 14.8
+   }
+  },
+  "selfcheck": {
+   "ok": true,
+   "n_mos": 18,
+   "mos": {
+    "pfet_03v3 w=1.85 l=0.28": 18
+   },
+   "n_res": 0,
+   "want_fingers": 18,
+   "n_diode": 0,
+   "n_cap": 0
+  },
+  "magic_drc": {
+   "ok": true,
+   "mag": {
+    "total": 152,
+    "rules": [
+     "RULE (170) Metal1 overlap of contact < 0.055um in one direction (CO.6)"
+    ],
+    "allowed": 170,
+    "other": 0,
+    "effective": 0
+   },
+   "gds_readback": {
+    "total": 0,
+    "rules": [],
+    "allowed": 0,
+    "other": 0,
+    "effective": 0
+   },
+   "allow": [
+    "(CO.6)"
+   ]
+  },
+  "klayout": {
+   "dbu": 0.001,
+   "dbu_ok": true,
+   "main": 0,
+   "main_rules": {},
+   "main_lyrdb_files": 1,
+   "antenna": 0,
+   "antenna_rules": {},
+   "antenna_lyrdb_files": 1,
+   "ok": true
+  },
+  "lvs": {
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/t8/work/t_stage3p/lvs_good.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    3,
+    3
+   ],
+   "nets": [
+    5,
+    5
+   ],
+   "counts_equal": true,
+   "clean": true,
+   "ok": true
+  },
+  "finger_readback": {
+   "ok": true,
+   "rows": [
+    {
+     "row": "mp3",
+     "ok": true,
+     "symbols": "(dL)ABBAABBAABBAABBA(dR)",
+     "read_gate_order": [
+      "VDD",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "D2A",
+      "D2B",
+      "D2B",
+      "D2A",
+      "VDD"
+     ],
+     "n_read": 18,
+     "n_expected": 18,
+     "mismatch": null
+    }
+   ]
+  },
+  "negctl": {
+   "ok": true,
+   "wrong_W": {
+    "detected": true,
+    "why": [
+     "Netlists match uniquely with property errors.",
+     "Property errors were found.",
+     "The following cells had property errors:"
+    ]
+   },
+   "cut_wire": {
+    "detected": true,
+    "net": "n3a",
+    "at": [
+     3.39,
+     2.21,
+     16.59,
+     2.48
+    ],
+    "why": [
+     "pfet_03v3 (18->6)                          |pfet_03v3 (4->3) **Mismatch**",
+     "Number of devices: 6 **Mismatch**          |Number of devices: 3 **Mismatch**",
+     "Number of nets: 7 **Mismatch**             |Number of nets: 5 **Mismatch**",
+     "NET mismatches: Class fragments follow (with fanout counts):",
+     "Net: D2A                                   |(no matching net)"
+    ]
+   },
+   "sliver_magic": {
+    "detected": true,
+    "count": 1
+   },
+   "sliver_klayout": {
+    "detected": true,
+    "count": 1,
+    "rules": {
+     "M1.1": 1
+    }
+   }
+  },
+  "render": {
+   "ok": true
+  }
+ },
+ "started": "2026-11-21 02:19:53",
+ "all_ok": true,
+ "verdict": "PASS",
+ "wall_s": 25.7,
+ "bbox_um": [
+  20.06,
+  6.05
+ ]
+}

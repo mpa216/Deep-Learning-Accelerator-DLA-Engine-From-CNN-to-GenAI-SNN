@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LVDS receiver gallery</title>
+<style>
+  :root { --ink:#1b1f24; --mute:#5a6470; --line:#d8dde3; --bg:#f6f7f9; --card:#ffffff; --accent:#0b5cad; --warn:#8a5a00; --warnbg:#fff6e0; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.7rem; margin:0 0 4px; }
+  h2 { font-size:1.25rem; margin:40px 0 8px; padding-top:16px; border-top:1px solid var(--line); }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  p { margin:8px 0; max-width:78ch; }
+  .sub { color:var(--mute); margin-bottom:16px; }
+  figure { margin:14px 0 6px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { color:var(--mute); font-size:0.9rem; padding:8px 4px 2px; }
+  .note { background:var(--warnbg); color:var(--warn); border:1px solid #ecd9a6; border-radius:8px; padding:10px 14px; max-width:78ch; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px) { .two { grid-template-columns:1fr; } }
+  table { border-collapse:collapse; margin:10px 0; font-size:0.95rem; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 14px 6px 0; text-align:left; vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  code { background:#eceff3; padding:1px 5px; border-radius:4px; font-size:0.9em; }
+  ul { max-width:78ch; padding-left:22px; }
+</style>
+</head>
+<body>
+<main>
+<h1>LVDS receiver <code>lvds_rx_x3</code>: circuit and simulation gallery</h1>
+<p class="sub">Three-lane LVDS receiver macro in GF180MCU 3.3 V devices. State on 2026-11-22: verification complete. The macro passes every check before and after layout, the final audit passed, and the package for chip integration is built (section 5).</p>
+
+<p class="note">The schematics below were drawn by hand (by script) from the netlist <code>netlist/lvds_rx_core.spice</code>; they are not generated from it. The waveform plots are single runs at the typical corner (27 &deg;C, 3.3 V) with ideal sources, made as illustrations. The pass/fail record of the design is the regression in <code>results/</code>, not these pictures.</p>
+
+<h2>1. What the circuit does</h2>
+<p>An LVDS link sends each bit as a small voltage difference between two wires: about 0.1 to 0.35 V, sitting on a level anywhere between 0.05 and 2.35 V. The receiver looks only at which wire is higher and turns that into a normal 0 V / 3.3 V logic signal for the digital chip. The macro holds three identical receivers (lanes) that share one bias block, plus an enable pin (EN) that switches everything off.</p>
+<figure><img src="block_diagram.png" alt="Block diagram of one receiver lane">
+<figcaption>One lane. The signal passes through three stages; the bias block supplies the reference voltages to all three lanes.</figcaption></figure>
+
+<h2>2. The schematic, stage by stage</h2>
+
+<h3>Stage 1: input stage</h3>
+<p><b>Job:</b> accept the two input wires at any level from near 0 V to 2.35 V, and enlarge their difference.</p>
+<ul>
+<li><b>Two input pairs.</b> A PMOS pair (Mp1a/b) works when the inputs are near ground; an NMOS pair (Mn1a/b) works when the inputs are high. Together they cover the whole range. This is what "rail-to-rail" means.</li>
+<li><b>Dump devices</b> (Mpda/b, Mnda/b, gates on VREF = about 1.6 V). When the inputs are high, the PMOS dump devices take the current the PMOS pair cannot use; when the inputs are low, the NMOS dump devices do the same for the NMOS pair. The result is that the gain stays almost the same over the whole input range instead of doubling in the middle.</li>
+<li><b>Folded branch</b> (M3 sinks, M5 cascodes). The PMOS pair's signal current is turned around ("folded") so it lands on the same load as the NMOS pair's.</li>
+<li><b>Load resistors</b> RLa/RLb turn the summed signal current into the output voltages OA and OB.</li>
+</ul>
+<figure><img src="schematic_stage1.png" alt="Stage 1 schematic">
+<figcaption>Stage 1 (<code>lvds_pre</code>). Blue names are connections to other sheets.</figcaption></figure>
+
+<h3>Stage 2: comparator with hysteresis</h3>
+<p><b>Job:</b> make a firm decision and not change its mind on noise.</p>
+<ul>
+<li>A differential pair (Ms1/Ms2) compares OA and OB.</li>
+<li>Each side has two PMOS loads: a diode-connected one (Mld) and a cross-coupled one (Mlc) driven by the <i>other</i> side. The cross-coupled devices are a little stronger, so once the stage has decided, it holds that decision until the input moves a few millivolts past zero the other way. That gap is the hysteresis.</li>
+<li>Resistors Rs1/Rs2 make the size of that gap less dependent on the transistors.</li>
+</ul>
+<figure><img src="schematic_stage2.png" alt="Stage 2 schematic">
+<figcaption>Stage 2 (<code>lvds_hyst</code>).</figcaption></figure>
+
+<h3>Stage 3: output</h3>
+<p><b>Job:</b> turn the two-wire decision into one full-swing logic wire and drive it into the chip.</p>
+<ul>
+<li>Mp3a/b with the mirror Mn3a/b combine D2A and D2B into one node (d3) that swings from rail to rail.</li>
+<li>The NAND gate forces the output LOW when EN = 0.</li>
+<li>Three inverters, each larger than the last, give the output enough strength.</li>
+</ul>
+<figure><img src="schematic_stage3.png" alt="Stage 3 schematic">
+<figcaption>Stage 3 (<code>lvds_out</code>). The NAND and inverters are shown as gate symbols; each is one PMOS/NMOS pair (two pairs for the NAND).</figcaption></figure>
+
+<h3>Shared bias</h3>
+<p><b>Job:</b> produce the four reference voltages the lanes need.</p>
+<ul>
+<li>Resistor Rrb and the diode-connected Mbn set a reference current; mirrors turn it into VBN and VBP (which set the currents in every stage) and VB2 (for the cascodes).</li>
+<li>A resistor divider makes VREF = 0.48 &times; VDD for the dump devices; Cvref keeps it quiet.</li>
+<li>EN = 0 opens every branch, so the macro draws almost no current when off.</li>
+</ul>
+<p><b>Known weakness:</b> this simple bias lets the currents change with supply, temperature and process (up to +60 % at the fast, hot, high-supply corner). It is the cause of the saturation-margin relaxation (decision D-012), which the audit accepted on condition that this corner is re-checked after layout. A constant-gm bias is the planned upgrade if it turns out to be needed.</p>
+<figure><img src="schematic_bias.png" alt="Bias schematic">
+<figcaption>Bias (<code>lvds_bias</code>), one copy for all three lanes.</figcaption></figure>
+<p>Not drawn: each input pin also passes through a small protection cell (a series resistor and two diodes). That cell is flagged <b>unqualified</b>: it has not been tested as ESD protection.</p>
+
+<h2>3. Simulation pictures</h2>
+
+<h3>A bit pattern travelling through the three stages</h3>
+<figure><img src="wave_transient.png" alt="Transient waveforms">
+<figcaption>Typical corner, 100 Mb/s, &plusmn;100 mV input (the smallest the standard allows) at 1.2 V. Delay from input crossing to output: about 3.5 ns in this run.</figcaption></figure>
+
+<h3>Hysteresis loop</h3>
+<figure><img src="wave_hysteresis.png" alt="Hysteresis loop">
+<figcaption>The output switches HIGH when the input difference rises past about +6.6 mV and back LOW when it falls past about &minus;6.6 mV: a 13 mV gap, nearly identical at the three input levels. The standard requires a decision by &plusmn;100 mV.</figcaption></figure>
+
+<h3>Stage-1 gain versus frequency</h3>
+<figure><img src="wave_stage1_gain.png" alt="Stage 1 gain">
+<figcaption>Small-signal gain about 17 dB (7.2 times) up to roughly 200 MHz, almost the same at the three input levels: the dump devices are doing their job. Typical corner only; across all corners the regression measured a minimum of 4.78.</figcaption></figure>
+
+<h3>From the regression: eye diagrams</h3>
+<div class="two">
+<figure><img src="eye_tt_200Mbps_vid100mV.png" alt="Eye diagram typical">
+<figcaption>Typical corner, 200 Mb/s, &plusmn;100 mV. All bits overlaid: the edges land in the same place (78 ps spread), so the "eye" is wide open: 98 % of the bit time, no bit errors.</figcaption></figure>
+<figure><img src="eye_ss125c_200Mbps_vid100mV.png" alt="Eye diagram slow hot">
+<figcaption>Slow transistors, 125 &deg;C, 3.0 V: the hardest corner for speed. The edges spread over 238 ps and the eye is still 95 % open, with no bit errors.</figcaption></figure>
+</div>
+<p>Both eye diagrams are from the closing full regression on the final sizing (2026-11-22).</p>
+
+<h3>From the regression: Monte Carlo histograms (final sizing)</h3>
+<div class="two">
+<figure><img src="hist_offset_tt.png" alt="Offset histogram">
+<figcaption>Input offset of 1,000 randomly mismatched copies at the typical corner, 1.2 V common mode: spread (sigma) 3.0 mV. Green lines are the &plusmn;95 mV budget.</figcaption></figure>
+<figure><img src="hist_hysteresis_ff_m40c.png" alt="Hysteresis histogram">
+<figcaption>Hysteresis of 100 copies at the fast, cold, 3.6 V corner, 1.2 V common mode: mean 9.8 mV, spread (sigma) 0.88 mV, every copy inside the 6 to 35 mV window (green lines; decision D-009). This corner failed in iteration 1 (17 of 600 copies under 6 mV); the second stage-2 re-size (D-018) halved how much mismatch moves the hysteresis.</figcaption></figure>
+</div>
+
+<h2>4. The layout</h2>
+<figure><img src="layout_macro.png" alt="Layout of the whole macro">
+<figcaption>The whole macro, 650 &times; 194.2 &micro;m: three identical lanes (centred at 100, 300 and 500 &micro;m) and the shared bias block on the right. The inputs arrive at the top edge (pad side); the enable and the three outputs leave at the bottom edge (core side). Everything is drawn on Metal1 to Metal3, so the chip's own wiring can pass over it on Metal4 and Metal5.</figcaption></figure>
+<div class="two">
+<figure><img src="layout_lane.png" alt="Layout of one lane">
+<figcaption>One lane, 142.8 &times; 126.4 &micro;m, rows from the top: the two protection cells and the PMOS tail; the PMOS input pair with its dump twins (the long block); the fold cascodes and sinks; the NMOS input pair with its tail and the stage-2 tail; the stage-1 load resistors with the stage-2 pair and its resistors; the stage-2 loads with the stage-3 mirror; the output gates. The hatched horizontal bands are the VDD and VSS power straps.</figcaption></figure>
+<figure><img src="layout_bias.png" alt="Layout of the bias block">
+<figcaption>The bias block, 53.2 &times; 141.1 &micro;m: the reference resistor and the other bias resistors, the NMOS and PMOS reference diodes and their mirrors, the Vref divider with its 2 pF decoupling capacitor, and the enable switches.</figcaption></figure>
+</div>
+<p>All three pass the foundry design-rule deck, strict layout-versus-schematic, the antenna checks and the deliberate-fault tests (gate LAYOUT). These pictures show the layout after the second stage-2 re-size (2026-11-21, decision D-018): the hysteresis loads got more fingers, so the lane grew 2.1 &micro;m in height and the macro became 650 &times; 194.2 &micro;m, still inside the 600 &times; 150 &micro;m core limit. <code>docs/figures/make_layout_figures.py</code> renders them from the delivered GDS files.</p>
+
+<h2>5. Where things stand</h2>
+<table>
+<tr><th>Item</th><th>State on 2026-11-22</th></tr>
+<tr><td>Schematic (netlist) and sizing</td><td>Re-sized twice after layout: stage 2 faster with the layout's wiring capacitance in every simulation (D-016), then its hysteresis made less sensitive to mismatch (D-017, D-018). Frozen (<code>sizing/FROZEN.md</code>)</td></tr>
+<tr><td>Pre-layout regression</td><td>Passed on the final sizing: 19 gates, about 21,000 runs (closing run 2026-11-22); two test definitions settled by the owner (D-019 power-up, D-020 idle window)</td></tr>
+<tr><td>Audits</td><td>Both pass with findings (<code>results/AUDIT_1.md</code>, <code>results/AUDIT_2.md</code>); the open findings are minor</td></tr>
+<tr><td>Layout</td><td>Done: lane, bias block and macro, 650 &times; 194.2 &micro;m; every layout check passes, also re-checked from the GDS alone and re-run in the closing task</td></tr>
+<tr><td>Post-layout simulation</td><td>Passed (gate TBL): every timing, gain, eye, hysteresis, offset and package check of the extracted layout within 30 % of its margin; delay at the slow corner with a 350 mV input 4.57 ns against 5 ns</td></tr>
+<tr><td>Package (GDS, LEF, Liberty, SPICE, Verilog model)</td><td>Built and checked (7 of 7); placing it on the chip (integration) is the next step and needs the owner's go-ahead</td></tr>
+</table>
+<p class="sub">Files: <code>docs/figures/draw_schematic.py</code> draws the schematics, <code>docs/figures/make_waveforms.py</code> runs and plots the three illustration simulations, <code>docs/figures/make_layout_figures.py</code> renders the layout pictures. More detail: <code>DESIGN_GUIDE.md</code> and <code>CARRY_ON_GUIDE.md</code> in the project folder.</p>
+</main>
+</body>
+</html>

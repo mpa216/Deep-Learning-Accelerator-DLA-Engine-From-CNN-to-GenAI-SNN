@@ -1,0 +1,37 @@
+{
+ "description": "post-layout gate TBL (pex): tb2_ac with core = sim/tbl/core_pexrc.spice",
+ "limits": {
+  "a1": {
+   "min": 4.0
+  },
+  "f3db_stage_over_dr": {
+   "min": 0.8
+  },
+  "f3db_chain_hz": {
+   "min": 50000000.0,
+   "scale": 1e-06,
+   "unit": "MHz"
+  }
+ },
+ "name": "tbl_ac_pex",
+ "deck": "tbl_ac.spice",
+ "corners": [
+  "worst5",
+  "ff:125:3.6"
+ ],
+ "grid": {
+  "vic": [
+   0.05,
+   1.2,
+   2.35
+  ]
+ },
+ "jobs": 4,
+ "vars": {
+  "dr": 100000000.0,
+  "core": "sim/tbl/core_pexrc.spice",
+  "alters": "alter m.xdut.x21.m0 m = 0.001\nalter m.xdut.x69.m0 m = 0.001\nalter m.xdut.x103.m0 m = 0.001\nalter m.xdut.x236.m0 m = 0.001\nalter m.xdut.x272.m0 m = 0.001\nalter m.xdut.x319.m0 m = 0.001\nalter m.xdut.x482.m0 m = 0.001\nalter m.xdut.x507.m0 m = 0.001\nalter m.xdut.x638.m0 m = 0.001\nalter m.xdut.x757.m0 m = 0.001\nalter m.xdut.x861.m0 m = 0.001\nalter m.xdut.x896.m0 m = 0.001"
+ },
+ "timeout": 1800,
+ "post": "../tb2_ac/hooks.py:post_tb2"
+}

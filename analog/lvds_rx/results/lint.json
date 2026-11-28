@@ -1,0 +1,34 @@
+{
+ "rules": {
+  "matched": {
+   "findings": [],
+   "failed": 0
+  },
+  "ngspice": {
+   "findings": [],
+   "failed": 0
+  },
+  "sizes": {
+   "findings": [],
+   "failed": 0
+  },
+  "pins": {
+   "findings": [],
+   "failed": 0
+  },
+  "frozen": {
+   "findings": [],
+   "failed": 0
+  }
+ },
+ "failed": 0,
+ "checked": {
+  "matched_files": [
+   "netlist/lvds_rx_core.spice",
+   "netlist/lvds_rx_lvs_ref.spice",
+   "netlist/lvds_rx_lvs_ref_flat.spice",
+   "sizing/sizes.spice"
+  ],
+  "ngspice_files": 60
+ }
+}

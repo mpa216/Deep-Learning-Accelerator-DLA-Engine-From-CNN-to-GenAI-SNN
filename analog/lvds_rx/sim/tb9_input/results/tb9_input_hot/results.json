@@ -1,0 +1,342 @@
+{
+ "harness": "1.3",
+ "ngspice": "46",
+ "runs": [
+  {
+   "id": "tt_125c_3v60__vin0.05",
+   "corner": "tt_125c_3v60",
+   "process": "tt",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_typical",
+   "params": {
+    "vin": 0.05
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 5.268669841584173e-10,
+    "iin_balance_a": 6.485148524248731e-16,
+    "i_p_a": -5.268669841584173e-10,
+    "i_n_a": -3.3975662108910866e-10,
+    "i_p_b": -5.694305821782174e-10,
+    "i_n_b": -5.694312306930698e-10
+   },
+   "errors": [],
+   "elapsed": 2.935,
+   "cached": true,
+   "hash": "3147e5c72ae8d4807e9ace39111427ec94898c8944b32a9832289fa416866f6e",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/tt_125c_3v60__vin0.05"
+  },
+  {
+   "id": "tt_125c_3v60__vin1.2",
+   "corner": "tt_125c_3v60",
+   "process": "tt",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_typical",
+   "params": {
+    "vin": 1.2
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 2.761906504950491e-10,
+    "iin_balance_a": 2.1782178270577607e-16,
+    "i_p_a": -2.761906504950491e-10,
+    "i_n_a": -2.713174076237621e-10,
+    "i_p_b": -2.771971128712868e-10,
+    "i_n_b": -2.771973306930695e-10
+   },
+   "errors": [],
+   "elapsed": 2.883,
+   "cached": true,
+   "hash": "b602b62c0e5b7bf31da38ecc725862e6d9a917ef771401f565d70e9817cf333f",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/tt_125c_3v60__vin1.2"
+  },
+  {
+   "id": "tt_125c_3v60__vin2.35",
+   "corner": "tt_125c_3v60",
+   "process": "tt",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_typical",
+   "params": {
+    "vin": 2.35
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 3.0903651188118797e-10,
+    "iin_balance_a": 1.3883168324049997e-15,
+    "i_p_a": 3.0903651188118797e-10,
+    "i_n_a": 3.7446149108911605e-11,
+    "i_p_b": -2.4963145792079206e-09,
+    "i_n_b": -2.496315967524753e-09
+   },
+   "errors": [],
+   "elapsed": 2.927,
+   "cached": true,
+   "hash": "f36fed4b2b5ac6b903cfdb0fbd066c04325f12b22db8bc9918b5c4294f621f1c",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/tt_125c_3v60__vin2.35"
+  },
+  {
+   "id": "tt_125c_3v60__vin2.4",
+   "corner": "tt_125c_3v60",
+   "process": "tt",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_typical",
+   "params": {
+    "vin": 2.4
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 3.272917673267331e-10,
+    "iin_balance_a": 1.451584158868737e-15,
+    "i_p_a": 3.272917673267331e-10,
+    "i_n_a": 4.3031054059406115e-11,
+    "i_p_b": -2.5091165846534648e-09,
+    "i_n_b": -2.5091180362376237e-09
+   },
+   "errors": [],
+   "elapsed": 2.983,
+   "cached": true,
+   "hash": "c9303267dd4070adafc9ad9ab59e3a6897327b8a85ad8ce45498f581a714c850",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/tt_125c_3v60__vin2.4"
+  },
+  {
+   "id": "ss_125c_3v60__vin0.05",
+   "corner": "ss_125c_3v60",
+   "process": "ss",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ss",
+   "params": {
+    "vin": 0.05
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 1.1116596607920792e-09,
+    "iin_balance_a": 2.0089108891926683e-15,
+    "i_p_a": -1.0701847891089105e-09,
+    "i_n_a": -1.1116596607920792e-09,
+    "i_p_b": -1.1474332772277225e-09,
+    "i_n_b": -1.1474352861386117e-09
+   },
+   "errors": [],
+   "elapsed": 3.087,
+   "cached": true,
+   "hash": "17876af969ae3573a47f02b63b1fe79823da0cdc91e7a4a631d00ede6e84a6d2",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ss_125c_3v60__vin0.05"
+  },
+  {
+   "id": "ss_125c_3v60__vin1.2",
+   "corner": "ss_125c_3v60",
+   "process": "ss",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ss",
+   "params": {
+    "vin": 1.2
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 9.32855131683169e-10,
+    "iin_balance_a": 1.463366336707027e-15,
+    "i_p_a": -9.253643336633663e-10,
+    "i_n_a": -9.32855131683169e-10,
+    "i_p_b": -9.289853524752478e-10,
+    "i_n_b": -9.289868158415845e-10
+   },
+   "errors": [],
+   "elapsed": 2.897,
+   "cached": true,
+   "hash": "0dc9f9e8fbe8c641bdfd4aa7e4562aa9762b8674a27a11fe7226ace7b6b5fcf0",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ss_125c_3v60__vin1.2"
+  },
+  {
+   "id": "ss_125c_3v60__vin2.35",
+   "corner": "ss_125c_3v60",
+   "process": "ss",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ss",
+   "params": {
+    "vin": 2.35
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 4.0503744455445526e-10,
+    "iin_balance_a": 4.1732673255405e-15,
+    "i_p_a": 4.0503744455445526e-10,
+    "i_n_a": 3.469600297029717e-11,
+    "i_p_b": -8.359634728613861e-09,
+    "i_n_b": -8.359638901881187e-09
+   },
+   "errors": [],
+   "elapsed": 2.947,
+   "cached": true,
+   "hash": "0ce2e3e50994cd05de81d2042abe0b68e6c8b3ac5f80be4541d7960a26f13eda",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ss_125c_3v60__vin2.35"
+  },
+  {
+   "id": "ss_125c_3v60__vin2.4",
+   "corner": "ss_125c_3v60",
+   "process": "ss",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ss",
+   "params": {
+    "vin": 2.4
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 4.4981326435643563e-10,
+    "iin_balance_a": 4.325742575063055e-15,
+    "i_p_a": 4.4981326435643563e-10,
+    "i_n_a": 3.7248903960396784e-11,
+    "i_p_b": -8.41782783029703e-09,
+    "i_n_b": -8.417832156039605e-09
+   },
+   "errors": [],
+   "elapsed": 2.833,
+   "cached": true,
+   "hash": "f993fb38cfd09dfb3a9d7a7fad540e7e542b88431b6a1390692d66b775d89fa8",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ss_125c_3v60__vin2.4"
+  },
+  {
+   "id": "ff_125c_3v60__vin0.05",
+   "corner": "ff_125c_3v60",
+   "process": "ff",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ff",
+   "params": {
+    "vin": 0.05
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 2.8216064653465533e-10,
+    "iin_balance_a": 5.346534461734301e-17,
+    "i_p_a": -2.8216064653465533e-10,
+    "i_n_a": -7.036188910891139e-12,
+    "i_p_b": -3.0483900297029747e-10,
+    "i_n_b": -3.048390564356421e-10
+   },
+   "errors": [],
+   "elapsed": 2.839,
+   "cached": true,
+   "hash": "43f49f8abf4319a06219985464cfbd8b1db6fb341cd2bbe2d69153905eeae1ac",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ff_125c_3v60__vin0.05"
+  },
+  {
+   "id": "ff_125c_3v60__vin1.2",
+   "corner": "ff_125c_3v60",
+   "process": "ff",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ff",
+   "params": {
+    "vin": 1.2
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 8.446486633663178e-12,
+    "iin_balance_a": 5.554455417702883e-17,
+    "i_p_a": -8.446486633663178e-12,
+    "i_n_a": 9.991378217825425e-13,
+    "i_p_b": -8.54073871287129e-12,
+    "i_n_b": -8.540683168317112e-12
+   },
+   "errors": [],
+   "elapsed": 2.586,
+   "cached": true,
+   "hash": "6549f15fefa910a9efbd096bef5fe44b89f9d7ddccf0c515115241193cbba8f3",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ff_125c_3v60__vin1.2"
+  },
+  {
+   "id": "ff_125c_3v60__vin2.35",
+   "corner": "ff_125c_3v60",
+   "process": "ff",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ff",
+   "params": {
+    "vin": 2.35
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 6.34926710891089e-11,
+    "iin_balance_a": 1.1287128904939536e-17,
+    "i_p_a": 6.34926710891089e-11,
+    "i_n_a": 4.3491928712871766e-11,
+    "i_p_b": -1.428182404950499e-10,
+    "i_n_b": -1.42818229207921e-10
+   },
+   "errors": [],
+   "elapsed": 2.881,
+   "cached": true,
+   "hash": "a6cc141390f3365da5adf5f8cb73f4c94fc2d73acfaa2305a9081bb7d3b17807",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ff_125c_3v60__vin2.35"
+  },
+  {
+   "id": "ff_125c_3v60__vin2.4",
+   "corner": "ff_125c_3v60",
+   "process": "ff",
+   "temp": 125.0,
+   "vdd": 3.6,
+   "res": "res_ff",
+   "params": {
+    "vin": 2.4
+   },
+   "seed": null,
+   "status": "ok",
+   "metrics": {
+    "iin_a": 8.000796386138563e-11,
+    "iin_balance_a": 2.7029703069718917e-17,
+    "i_p_a": 8.000796386138563e-11,
+    "i_n_a": 4.35516562376233e-11,
+    "i_p_b": -1.3426770059405946e-10,
+    "i_n_b": -1.342676735643564e-10
+   },
+   "errors": [],
+   "elapsed": 2.832,
+   "cached": true,
+   "hash": "cea33f8558cdefc2ebfdbb7e59b6d3a3d085437922470a657a71dfa87697e77e",
+   "retry": null,
+   "first_status": null,
+   "run_dir": "work/ff_125c_3v60__vin2.4"
+  }
+ ]
+}

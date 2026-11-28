@@ -1,0 +1,90 @@
+{
+ "audit": "AUDIT_2 step (a): rebuild from sizing/ in a fresh copy",
+ "started": "2026-11-21 02:42:57",
+ "tree": ".scratch/audit2/rebuild",
+ "steps": [
+  {
+   "cmd": "python3 sizing/lvds_rx_sizing.py",
+   "rc": 0,
+   "tail": [
+    "asserts: 128 total, 0 failed; sigma_total 3.34 mV; I_lane(tt) 755 uA, I_bias(tt) 166 uA",
+    "tt: Iref 52.4 uA, Itp 107.4, Itn 104.5, I3 123.9, VR 1.151, CM 2.149, A1p 7.48 A1n 7.85, f1 112 MHz fp2 0.60 GHz, alpha 4/6"
+   ]
+  },
+  {
+   "cmd": "python3 netlist/gen_core.py",
+   "rc": 0,
+   "tail": [
+    "wrote netlist/lvds_rx_core.spice"
+   ]
+  },
+  {
+   "cmd": "python3 netlist/gen_lvs_ref.py",
+   "rc": 0,
+   "tail": [
+    "wrote netlist/lvds_rx_lvs_ref.spice",
+    "wrote netlist/lvds_rx_lvs_ref_flat.spice"
+   ]
+  }
+ ],
+ "files": {
+  "sizing/sizes.spice": {
+   "committed": "2549687c013a12cf82f57d1f8fc1da86038a919ca388123934116ce5fe9c6c74",
+   "rebuilt": "2549687c013a12cf82f57d1f8fc1da86038a919ca388123934116ce5fe9c6c74",
+   "identical": true,
+   "frozen": "2549687c013a12cf82f57d1f8fc1da86038a919ca388123934116ce5fe9c6c74",
+   "frozen_ok": true
+  },
+  "layout/device_table.json": {
+   "committed": "bf3e986315b5dab740e73907c1a506005aceeb7559a2af84a2103753987c0d11",
+   "rebuilt": "bf3e986315b5dab740e73907c1a506005aceeb7559a2af84a2103753987c0d11",
+   "identical": true,
+   "frozen": "bf3e986315b5dab740e73907c1a506005aceeb7559a2af84a2103753987c0d11",
+   "frozen_ok": true
+  },
+  "netlist/lvds_rx_core.spice": {
+   "committed": "12b8123ca20db8679600e10ba1676027d46e39c3c76223967911f9096f415f85",
+   "rebuilt": "12b8123ca20db8679600e10ba1676027d46e39c3c76223967911f9096f415f85",
+   "identical": true,
+   "frozen": "12b8123ca20db8679600e10ba1676027d46e39c3c76223967911f9096f415f85",
+   "frozen_ok": true
+  },
+  "netlist/lvds_rx_lvs_ref.spice": {
+   "committed": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "rebuilt": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "identical": true,
+   "frozen": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_ok": true
+  },
+  "netlist/lvds_rx_lvs_ref_flat.spice": {
+   "committed": "2e34f904a22c7b6aea05affd9dfdb096e38c526a18a971cb0cf2b7261e026746",
+   "rebuilt": "2e34f904a22c7b6aea05affd9dfdb096e38c526a18a971cb0cf2b7261e026746",
+   "identical": true,
+   "frozen": "2e34f904a22c7b6aea05affd9dfdb096e38c526a18a971cb0cf2b7261e026746",
+   "frozen_ok": true
+  },
+  "results/sizing.json": {
+   "committed": "533aee7e18ebdf152d61e3bbf6d644473013037e5a862ed182afadd4d548978f",
+   "rebuilt": "533aee7e18ebdf152d61e3bbf6d644473013037e5a862ed182afadd4d548978f",
+   "identical": true,
+   "frozen": null,
+   "frozen_ok": null
+  },
+  "sizing/sizing_report.md": {
+   "committed": "5ea6a3eab145eb2f9e37e62a56d76d90d161c0e14696e0fbfad8fa47beb0c9dd",
+   "rebuilt": "5ea6a3eab145eb2f9e37e62a56d76d90d161c0e14696e0fbfad8fa47beb0c9dd",
+   "identical": true,
+   "frozen": null,
+   "frozen_ok": null
+  }
+ },
+ "sizing_asserts": {
+  "total": 128,
+  "failed": 0,
+  "tally_ok": 1,
+  "nf_m_violations": 0
+ },
+ "all_ok": true,
+ "verdict": "PASS",
+ "wall_s": 41.3
+}

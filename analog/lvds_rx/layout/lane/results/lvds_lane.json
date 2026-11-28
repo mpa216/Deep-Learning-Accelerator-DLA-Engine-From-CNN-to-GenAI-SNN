@@ -1,0 +1,1626 @@
+{
+ "cell": "lvds_lane",
+ "steps": {
+  "build": {
+   "ok": true,
+   "errors": [],
+   "genbbox_mismatch": []
+  },
+  "metal_cap": {
+   "ok": true,
+   "pieces_over_cap": [],
+   "longest_merged_polygon_um": {
+    "m1": 86.3,
+    "m2": 106.8,
+    "m3": 142.8
+   }
+  },
+  "selfcheck": {
+   "ok": true,
+   "n_mos": 311,
+   "mos": {
+    "pfet_03v3 w=5.0 l=0.28": 6,
+    "nfet_03v3 w=4.0 l=0.28": 4,
+    "pfet_03v3 w=3.75 l=0.28": 4,
+    "nfet_03v3 w=3.0 l=0.28": 3,
+    "pfet_03v3 w=3.7 l=0.28": 3,
+    "nfet_03v3 w=1.5 l=0.28": 3,
+    "pfet_03v3 w=3.0 l=0.28": 4,
+    "nfet_03v3 w=2.0 l=0.28": 4,
+    "pfet_03v3 w=2.0 l=0.5": 6,
+    "pfet_03v3 w=1.85 l=0.28": 40,
+    "nfet_03v3 w=4.66 l=0.28": 4,
+    "nfet_03v3 w=4.37 l=0.5": 8,
+    "nfet_03v3 w=2.5 l=1.0": 52,
+    "nfet_03v3 w=4.75 l=0.5": 40,
+    "nfet_03v3 w=4.52 l=0.5": 18,
+    "pfet_03v3 w=4.8 l=0.4": 88,
+    "pfet_03v3 w=5.0 l=1.0": 24
+   },
+   "n_res": 12,
+   "want_fingers": 311,
+   "n_diode": 4,
+   "n_cap": 0
+  },
+  "magic_drc": {
+   "ok": true,
+   "mag": {
+    "total": 688,
+    "rules": [
+     "RULE (736) Metal1 overlap of contact < 0.055um in one direction (CO.6)"
+    ],
+    "allowed": 736,
+    "other": 0,
+    "effective": 0
+   },
+   "gds_readback": {
+    "total": 0,
+    "rules": [],
+    "allowed": 0,
+    "other": 0,
+    "effective": 0
+   },
+   "allow": [
+    "(CO.6)"
+   ]
+  },
+  "klayout": {
+   "dbu": 0.001,
+   "dbu_ok": true,
+   "main": 0,
+   "main_rules": {},
+   "main_lyrdb_files": 1,
+   "antenna": 0,
+   "antenna_rules": {},
+   "antenna_lyrdb_files": 1,
+   "ok": true
+  },
+  "lvs": {
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/t9/work/lvds_lane/lvs_good.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    72,
+    72
+   ],
+   "nets": [
+    29,
+    29
+   ],
+   "counts_equal": true,
+   "clean": true,
+   "ok": true
+  },
+  "finger_readback": {
+   "ok": true,
+   "rows": [
+    {
+     "row": "nandn",
+     "ok": true,
+     "symbols": "(dL)YX(dR)",
+     "read_gate_order": [
+      "VSS",
+      "d3",
+      "EN",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "d3",
+      "EN",
+      "VSS"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "nandp",
+     "ok": true,
+     "symbols": "(dL)(P1)(P2)(dR)",
+     "read_gate_order": [
+      "VDD",
+      "d3",
+      "EN",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "d3",
+      "EN",
+      "VDD"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "inv1n",
+     "ok": true,
+     "symbols": "(dL)M(dR)",
+     "read_gate_order": [
+      "VSS",
+      "nd",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "nd",
+      "VSS"
+     ],
+     "n_read": 3,
+     "n_expected": 3,
+     "mismatch": null
+    },
+    {
+     "row": "inv1p",
+     "ok": true,
+     "symbols": "(dL)M(dR)",
+     "read_gate_order": [
+      "VDD",
+      "nd",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "nd",
+      "VDD"
+     ],
+     "n_read": 3,
+     "n_expected": 3,
+     "mismatch": null
+    },
+    {
+     "row": "inv2n",
+     "ok": true,
+     "symbols": "(dL)M(dR)",
+     "read_gate_order": [
+      "VSS",
+      "i1",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "i1",
+      "VSS"
+     ],
+     "n_read": 3,
+     "n_expected": 3,
+     "mismatch": null
+    },
+    {
+     "row": "inv2p",
+     "ok": true,
+     "symbols": "(dL)MM(dR)",
+     "read_gate_order": [
+      "VDD",
+      "i1",
+      "i1",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "i1",
+      "i1",
+      "VDD"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "inv3n",
+     "ok": true,
+     "symbols": "(dL)MM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "i2",
+      "i2",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "i2",
+      "i2",
+      "VSS"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "inv3p",
+     "ok": true,
+     "symbols": "(dL)MMMM(dR)",
+     "read_gate_order": [
+      "VDD",
+      "i2",
+      "i2",
+      "i2",
+      "i2",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "i2",
+      "i2",
+      "i2",
+      "i2",
+      "VDD"
+     ],
+     "n_read": 6,
+     "n_expected": 6,
+     "mismatch": null
+    },
+    {
+     "row": "ld",
+     "ok": true,
+     "symbols": "(dL)aabbccddccddddccbbaa(dR)",
+     "read_gate_order": [
+      "VDD",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "VDD"
+     ],
+     "n_read": 22,
+     "n_expected": 22,
+     "mismatch": null
+    },
+    {
+     "row": "mpu2a",
+     "ok": true,
+     "symbols": "(dL)M(dR)",
+     "read_gate_order": [
+      "VDD",
+      "EN",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "EN",
+      "VDD"
+     ],
+     "n_read": 3,
+     "n_expected": 3,
+     "mismatch": null
+    },
+    {
+     "row": "mpu2b",
+     "ok": true,
+     "symbols": "(dL)M(dR)",
+     "read_gate_order": [
+      "VDD",
+      "EN",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "EN",
+      "VDD"
+     ],
+     "n_read": 3,
+     "n_expected": 3,
+     "mismatch": null
+    },
+    {
+     "row": "mp3",
+     "ok": true,
+     "symbols": "(dL)ABBAABBAABBAABBA(dR)",
+     "read_gate_order": [
+      "VDD",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "d2a",
+      "d2b",
+      "d2b",
+      "d2a",
+      "VDD"
+     ],
+     "n_read": 18,
+     "n_expected": 18,
+     "mismatch": null
+    },
+    {
+     "row": "mn3",
+     "ok": true,
+     "symbols": "(dL)DC(dR)",
+     "read_gate_order": [
+      "VSS",
+      "n3a",
+      "n3a",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "n3a",
+      "n3a",
+      "VSS"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "ms1",
+     "ok": true,
+     "symbols": "(dL)MM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "oa",
+      "oa",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "oa",
+      "oa",
+      "VSS"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "ms2",
+     "ok": true,
+     "symbols": "(dL)MM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "ob",
+      "ob",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "ob",
+      "ob",
+      "VSS"
+     ],
+     "n_read": 4,
+     "n_expected": 4,
+     "mismatch": null
+    },
+    {
+     "row": "nq",
+     "ok": true,
+     "symbols": "abbaabbaabbaABBAABBAABBAABBAABBAabbaabba",
+     "read_gate_order": [
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF"
+     ],
+     "expected_gate_order": [
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF"
+     ],
+     "n_read": 40,
+     "n_expected": 40,
+     "mismatch": null
+    },
+    {
+     "row": "mnt",
+     "ok": true,
+     "symbols": "(dL)MMMMMMMMMM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VSS"
+     ],
+     "n_read": 12,
+     "n_expected": 12,
+     "mismatch": null
+    },
+    {
+     "row": "mt2",
+     "ok": true,
+     "symbols": "(dL)MMMMMMMMMMMM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VSS"
+     ],
+     "n_read": 14,
+     "n_expected": 14,
+     "mismatch": null
+    },
+    {
+     "row": "m3",
+     "ok": true,
+     "symbols": "(dL)ABBAABBAABBAABBAABBAABBA(dR)",
+     "read_gate_order": [
+      "VSS",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VBN",
+      "VSS"
+     ],
+     "n_read": 26,
+     "n_expected": 26,
+     "mismatch": null
+    },
+    {
+     "row": "m5a",
+     "ok": true,
+     "symbols": "(dL)MMMMMMM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VSS"
+     ],
+     "n_read": 9,
+     "n_expected": 9,
+     "mismatch": null
+    },
+    {
+     "row": "m5b",
+     "ok": true,
+     "symbols": "(dL)MMMMMMM(dR)",
+     "read_gate_order": [
+      "VSS",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VSS"
+     ],
+     "expected_gate_order": [
+      "VSS",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VB2",
+      "VSS"
+     ],
+     "n_read": 9,
+     "n_expected": 9,
+     "mismatch": null
+    },
+    {
+     "row": "pq",
+     "ok": true,
+     "symbols": "abbaabbaabbaabbaabbaABBAABBAABBAABBAABBAABBAABBAABBAABBAABBAABBAabbaabbaabbaabbaabbaabba",
+     "read_gate_order": [
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF"
+     ],
+     "expected_gate_order": [
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "gn",
+      "gp",
+      "gp",
+      "gn",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF",
+      "VREF"
+     ],
+     "n_read": 88,
+     "n_expected": 88,
+     "mismatch": null
+    },
+    {
+     "row": "mpt",
+     "ok": true,
+     "symbols": "(dL)MMMMMMMMMMMMMMMMMMMMMM(dR)",
+     "read_gate_order": [
+      "VDD",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VDD"
+     ],
+     "expected_gate_order": [
+      "VDD",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VBP",
+      "VDD"
+     ],
+     "n_read": 24,
+     "n_expected": 24,
+     "mismatch": null
+    }
+   ]
+  },
+  "negctl": {
+   "ok": true,
+   "wrong_W": {
+    "detected": true,
+    "why": [
+     "Netlists match uniquely with property errors.",
+     "Property errors were found.",
+     "The following cells had property errors:"
+    ]
+   },
+   "cut_wire": {
+    "detected": true,
+    "net": "oa",
+    "at": [
+     -23.24,
+     60.76,
+     -5.46,
+     61.04
+    ],
+    "why": [
+     "Number of nets: 30 **Mismatch**            |Number of nets: 29 **Mismatch**",
+     "NET mismatches: Class fragments follow (with fanout counts):",
+     "Net: oa.0                                  |(no matching net)",
+     "Netlists do not match.",
+     "Final result: Netlists do not match."
+    ]
+   },
+   "bridge": {
+    "detected": true,
+    "nets": [
+     "d2a",
+     "d2b"
+    ],
+    "layer": "m3",
+    "at": [
+     -19.1,
+     29.44,
+     -18.7,
+     30.06
+    ],
+    "gap_um": 0.42,
+    "why": [
+     "nfet_03v3 (136->33)                        |nfet_03v3 (43->34) **Mismatch**",
+     "pfet_03v3 (175->22)                        |pfet_03v3 (36->27) **Mismatch**",
+     "Number of devices: 66 **Mismatch**         |Number of devices: 72 **Mismatch**",
+     "Number of nets: 28 **Mismatch**            |Number of nets: 29 **Mismatch**",
+     "NET mismatches: Class fragments follow (with fanout counts):"
+    ]
+   },
+   "sliver_magic": {
+    "detected": true,
+    "count": 1
+   },
+   "sliver_klayout": {
+    "detected": true,
+    "count": 1,
+    "rules": {
+     "M1.1": 1
+    }
+   }
+  },
+  "render": {
+   "ok": true
+  },
+  "lvs_reference": {
+   "ok": true,
+   "reference": "netlist/lvds_rx_lvs_ref.spice",
+   "sha256": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_sha256": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_sha256_ok": true,
+   "flattened_subcells": [
+    "lvds_esd2",
+    "lvds_hyst",
+    "lvds_out",
+    "lvds_pre"
+   ],
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/t9/work/lvds_lane/lvs_reference.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    47,
+    47
+   ],
+   "nets": [
+    29,
+    29
+   ],
+   "counts_equal": true,
+   "clean": true
+  },
+  "via_arrays": {
+   "ok": true,
+   "script": "/foss/designs/scripts/check_via_arrays.py",
+   "sha256": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d",
+   "copies": {
+    "/foss/designs/scripts/check_via_arrays.py": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d",
+    "/foss/designs/.claude/worktrees/lvds-rx/scripts/check_via_arrays.py": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d"
+   },
+   "copies_identical": true,
+   "exit_code": 0,
+   "violations": 0,
+   "layers": {
+    "Via1 design (SRAM IP excluded)": {
+     "cuts": 480,
+     "clusters": 480,
+     "big": 0,
+     "violations": 0
+    },
+    "Via1 incl. SRAM IP": {
+     "cuts": 480,
+     "clusters": 480,
+     "big": 0,
+     "violations": 0
+    },
+    "Via2 design (SRAM IP excluded)": {
+     "cuts": 757,
+     "clusters": 757,
+     "big": 0,
+     "violations": 0
+    },
+    "Via2 incl. SRAM IP": {
+     "cuts": 757,
+     "clusters": 757,
+     "big": 0,
+     "violations": 0
+    }
+   },
+   "not_present": [
+    "Via3",
+    "Via4",
+    "Via5"
+   ],
+   "control": {
+    "detected": true,
+    "exit_code": 1,
+    "violations": 2
+   }
+  },
+  "antenna_no_esd": {
+   "ok": true,
+   "removed": {
+    "marker_polygons": 4,
+    "plates": 4,
+    "plate_area_um2": 160.0,
+    "plate_contacts": 640,
+    "cells": [
+     "lvds_lane"
+    ]
+   },
+   "expected_plates": 4,
+   "expected_area_um2": 160.0,
+   "diodes_extracted_after": 0,
+   "antenna": 0,
+   "antenna_rules": {},
+   "antenna_lyrdb_files": 1
+  },
+  "input_caps": {
+   "ok": true,
+   "pairs": {
+    "INP/INN": {
+     "ok": true,
+     "fF": [
+      4.399,
+      4.405
+     ],
+     "mismatch_pct": 0.156,
+     "limit_pct": 2.0,
+     "terms": [
+      {
+       "to": "VDD",
+       "a_fF": 2.268,
+       "b_mirror_fF": 2.563
+      },
+      {
+       "to": "VSS",
+       "a_fF": 1.946,
+       "b_mirror_fF": 1.659
+      },
+      {
+       "to": "VBP",
+       "a_fF": 0.039,
+       "b_mirror_fF": 0.037
+      },
+      {
+       "to": "gp",
+       "a_fF": 0.146,
+       "b_mirror_fF": 0.146
+      }
+     ]
+    },
+    "gp/gn": {
+     "ok": true,
+     "fF": [
+      42.349,
+      42.531
+     ],
+     "mismatch_pct": 0.429,
+     "limit_pct": 2.0,
+     "terms": [
+      {
+       "to": "tp",
+       "a_fF": 12.892,
+       "b_mirror_fF": 13.475
+      },
+      {
+       "to": "VREF",
+       "a_fF": 2.309,
+       "b_mirror_fF": 2.837
+      },
+      {
+       "to": "VBN",
+       "a_fF": 0.576,
+       "b_mirror_fF": 0.278
+      },
+      {
+       "to": "oa",
+       "a_fF": 1.26,
+       "b_mirror_fF": 1.016
+      },
+      {
+       "to": "fb",
+       "a_fF": 0.897,
+       "b_mirror_fF": 0.669
+      },
+      {
+       "to": "tn",
+       "a_fF": 1.203,
+       "b_mirror_fF": 0.997
+      },
+      {
+       "to": "fa",
+       "a_fF": 2.423,
+       "b_mirror_fF": 2.609
+      },
+      {
+       "to": "VSS",
+       "a_fF": 13.374,
+       "b_mirror_fF": 13.293
+      }
+     ]
+    }
+   },
+   "capacitors": 146,
+   "nets": 31,
+   "warnings": [
+    "Warning: Calma reading is not undoable!  I hope that's OK.",
+    "lvds_lane: 12 warnings",
+    "Total of 12 warnings."
+   ]
+  }
+ },
+ "started": "2026-11-21 02:24:23",
+ "all_ok": true,
+ "verdict": "PASS",
+ "wall_s": 47.1,
+ "python_build_s": 4.6,
+ "box_um": [
+  142.8,
+  127.4
+ ],
+ "schematic": {
+  "reference_devices": 47,
+  "dummy_devices": 46
+ },
+ "routes": {
+  "VSS": {
+   "m2_um": 69.1,
+   "m3_um": 33.63,
+   "vias": 22,
+   "terminals": 11
+  },
+  "VDD": {
+   "m2_um": 59.53,
+   "m3_um": 30.08,
+   "vias": 18,
+   "terminals": 9
+  },
+  "gp": {
+   "m2_um": 53.63,
+   "m3_um": 37.84,
+   "vias": 9,
+   "terminals": 3
+  },
+  "gn": {
+   "m2_um": 46.86,
+   "m3_um": 37.84,
+   "vias": 9,
+   "terminals": 3
+  },
+  "INP": {
+   "m2_um": 12.87,
+   "m3_um": 22.92,
+   "vias": 2,
+   "terminals": 2
+  },
+  "INN": {
+   "m2_um": 12.87,
+   "m3_um": 22.92,
+   "vias": 2,
+   "terminals": 2
+  },
+  "oa": {
+   "m2_um": 46.77,
+   "m3_um": 37.78,
+   "vias": 8,
+   "terminals": 4
+  },
+  "ob": {
+   "m2_um": 46.65,
+   "m3_um": 37.27,
+   "vias": 6,
+   "terminals": 4
+  },
+  "fa": {
+   "m2_um": 21.89,
+   "m3_um": 42.28,
+   "vias": 5,
+   "terminals": 3
+  },
+  "fb": {
+   "m2_um": 19.33,
+   "m3_um": 42.46,
+   "vias": 5,
+   "terminals": 3
+  },
+  "tp": {
+   "m2_um": 36.1,
+   "m3_um": 126.69,
+   "vias": 10,
+   "terminals": 5
+  },
+  "tn": {
+   "m2_um": 2.2,
+   "m3_um": 13.18,
+   "vias": 2,
+   "terminals": 2
+  },
+  "ts": {
+   "m2_um": 23.0,
+   "m3_um": 17.12,
+   "vias": 4,
+   "terminals": 2
+  },
+  "sa": {
+   "m2_um": 7.33,
+   "m3_um": 61.84,
+   "vias": 3,
+   "terminals": 2
+  },
+  "sb": {
+   "m2_um": 8.73,
+   "m3_um": 26.64,
+   "vias": 3,
+   "terminals": 2
+  },
+  "d2a": {
+   "m2_um": 19.91,
+   "m3_um": 62.26,
+   "vias": 8,
+   "terminals": 4
+  },
+  "d2b": {
+   "m2_um": 24.28,
+   "m3_um": 65.88,
+   "vias": 6,
+   "terminals": 4
+  },
+  "VREF": {
+   "m2_um": 63.05,
+   "m3_um": 12.28,
+   "vias": 8,
+   "terminals": 4
+  },
+  "VBN": {
+   "m2_um": 24.84,
+   "m3_um": 14.0,
+   "vias": 8,
+   "terminals": 4
+  },
+  "VB2": {
+   "m2_um": 6.68,
+   "m3_um": 4.08,
+   "vias": 4,
+   "terminals": 2
+  },
+  "VBP": {
+   "m2_um": 2.48,
+   "m3_um": 2.69,
+   "vias": 2,
+   "terminals": 1
+  },
+  "EN": {
+   "m2_um": 40.52,
+   "m3_um": 10.18,
+   "vias": 8,
+   "terminals": 4
+  },
+  "n3a": {
+   "m2_um": 2.81,
+   "m3_um": 13.45,
+   "vias": 2,
+   "terminals": 2
+  },
+  "d3": {
+   "m2_um": 21.66,
+   "m3_um": 37.09,
+   "vias": 8,
+   "terminals": 4
+  },
+  "nd": {
+   "m2_um": 13.2,
+   "m3_um": 42.87,
+   "vias": 9,
+   "terminals": 4
+  },
+  "i1": {
+   "m2_um": 14.4,
+   "m3_um": 43.35,
+   "vias": 12,
+   "terminals": 4
+  },
+  "i2": {
+   "m2_um": 14.2,
+   "m3_um": 42.83,
+   "vias": 10,
+   "terminals": 4
+  },
+  "OUT": {
+   "m2_um": 13.68,
+   "m3_um": 35.19,
+   "vias": 5,
+   "terminals": 3
+  }
+ },
+ "power": {
+  "ok": true,
+  "straps": [
+   {
+    "strap": "S0",
+    "net": "VSS",
+    "y": 1.75,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 8,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.0,
+    "loads": [],
+    "j_mA_per_um": 0.0,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.0
+   },
+   {
+    "strap": "S1",
+    "net": "VDD",
+    "y": 19.25,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 16,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.377,
+    "loads": [
+     "stage-2 loads (= mt2) + mp3 pair (bound: 2 x mt2)"
+    ],
+    "j_mA_per_um": 0.151,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.509
+   },
+   {
+    "strap": "S2",
+    "net": "VSS",
+    "y": 35.35,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 11,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.252,
+    "loads": [
+     "mn3 pair (bound: 2 x mt2)"
+    ],
+    "j_mA_per_um": 0.101,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.34
+   },
+   {
+    "strap": "S3",
+    "net": "VDD",
+    "y": 58.45,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 2,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.249,
+    "loads": [
+     "RL pair = 2 x m3 - mpt + mnt"
+    ],
+    "j_mA_per_um": 0.1,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.336
+   },
+   {
+    "strap": "S4",
+    "net": "VSS",
+    "y": 75.25,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 17,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.482,
+    "loads": [
+     "mnt + 2 x m3 + mt2 (sources)"
+    ],
+    "j_mA_per_um": 0.193,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.651
+   },
+   {
+    "strap": "S6",
+    "net": "VSS",
+    "y": 106.05,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 6,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.0,
+    "loads": [],
+    "j_mA_per_um": 0.0,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.0
+   },
+   {
+    "strap": "S7",
+    "net": "VDD",
+    "y": 123.55,
+    "width": 2.5,
+    "length": 142.8,
+    "squares": 57.1,
+    "r_end_to_end_ohm": 5.14,
+    "ring_and_trunk_ties": 9,
+    "spine_cuts": 8,
+    "dc_load_mA": 0.107,
+    "loads": [
+     "mpt (source)"
+    ],
+    "j_mA_per_um": 0.043,
+    "j_ok": true,
+    "m4_crossings_cell": 1,
+    "m4_crossings_macro": 7,
+    "crossings_ok": true,
+    "ir_drop_mV_half_pitch": 0.145
+   }
+  ],
+  "spines": [
+   {
+    "net": "VSS",
+    "x": -70.2,
+    "w": 1.2,
+    "y1": 0.5,
+    "y2": 107.3,
+    "cuts_per_strap": [
+     8,
+     8,
+     8,
+     8
+    ]
+   },
+   {
+    "net": "VDD",
+    "x": 70.2,
+    "w": 1.2,
+    "y1": 18.0,
+    "y2": 124.8,
+    "cuts_per_strap": [
+     8,
+     8,
+     8
+    ]
+   }
+  ],
+  "rails_tied_inside_cell": {
+   "VDD": true,
+   "VSS": true
+  },
+  "macro_len": 542.8,
+  "assumptions": {
+   "RSH_ohm_sq": 0.09,
+   "R_via_ohm": 4.5,
+   "J_MAX_mA_per_um": 1.0,
+   "M4_width": 5.0,
+   "M4_pitch": 75.0,
+   "note": "J_MAX is an assumption, not a PDK number; currents are the DC values booked by the caller"
+  }
+ },
+ "klayout_skipped": false
+}

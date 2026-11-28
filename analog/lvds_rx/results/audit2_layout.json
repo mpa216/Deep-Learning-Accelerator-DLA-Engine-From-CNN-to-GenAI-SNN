@@ -1,0 +1,236 @@
+{
+ "audit": "AUDIT_2 step (c): layout checks from the delivered GDS alone",
+ "started": "2026-11-21 02:41:43",
+ "gds": "results/layout/lvds_rx_x3.gds",
+ "steps": {
+  "identity": {
+   "gds_sha256": "892add3ba9d5678886b7c95fd525a1ce2fd3bd1663b6679324fd69c7b6b96f89",
+   "pex_netlists_from": {
+    "lvds_rx_x3.pex_c.spice": "892add3ba9d5678886b7c95fd525a1ce2fd3bd1663b6679324fd69c7b6b96f89",
+    "lvds_rx_x3.pex_rc.spice": "892add3ba9d5678886b7c95fd525a1ce2fd3bd1663b6679324fd69c7b6b96f89"
+   },
+   "frame": {
+    "top_cells": [
+     "lvds_rx_x3"
+    ],
+    "dbu_um": 0.001,
+    "bbox_um": [
+     0.0,
+     0.0,
+     650.0,
+     194.2
+    ],
+    "recorded_fixed_bbox_um": [
+     0.0,
+     0.0,
+     650.0,
+     194.2
+    ],
+    "core_um": [
+     600.0,
+     144.2
+    ],
+    "spec_core_max_um": [
+     600,
+     150
+    ],
+    "ok": true
+   },
+   "ok": true
+  },
+  "klayout": {
+   "dbu": 0.001,
+   "dbu_ok": true,
+   "main": 0,
+   "main_rules": {},
+   "main_lyrdb_files": 1,
+   "antenna": 0,
+   "antenna_rules": {},
+   "antenna_lyrdb_files": 1,
+   "ok": true
+  },
+  "magic_drc": {
+   "total": 0,
+   "rules": [],
+   "allowed": 0,
+   "other": 0,
+   "effective": 0,
+   "ok": true
+  },
+  "via_arrays": {
+   "ok": true,
+   "script": "/foss/designs/scripts/check_via_arrays.py",
+   "sha256": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d",
+   "copies": {
+    "/foss/designs/scripts/check_via_arrays.py": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d",
+    "/foss/designs/.claude/worktrees/lvds-rx/scripts/check_via_arrays.py": "70795ef057119cfed9c735562bd9ac2048560161ec1c56cbb8e6b19060a4479d"
+   },
+   "copies_identical": true,
+   "exit_code": 0,
+   "violations": 0,
+   "layers": {
+    "Via1 design (SRAM IP excluded)": {
+     "cuts": 1588,
+     "clusters": 1588,
+     "big": 0,
+     "violations": 0
+    },
+    "Via1 incl. SRAM IP": {
+     "cuts": 1588,
+     "clusters": 1588,
+     "big": 0,
+     "violations": 0
+    },
+    "Via2 design (SRAM IP excluded)": {
+     "cuts": 2547,
+     "clusters": 2547,
+     "big": 0,
+     "violations": 0
+    },
+    "Via2 incl. SRAM IP": {
+     "cuts": 2547,
+     "clusters": 2547,
+     "big": 0,
+     "violations": 0
+    }
+   },
+   "not_present": [
+    "Via3",
+    "Via4",
+    "Via5"
+   ],
+   "control": {
+    "detected": true,
+    "exit_code": 1,
+    "violations": 2
+   }
+  },
+  "lvs_schem": {
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/audit2/work/lvs_schem.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    4,
+    4
+   ],
+   "nets": [
+    16,
+    16
+   ],
+   "counts_equal": true,
+   "clean": true,
+   "ok": true,
+   "schematic": "layout/macro/results/lvds_rx_x3.spice",
+   "schematic_sha256": "f60ba52f0c4b7d327bf6def078a85087d2a3e9b3747ed2cc5920affa23fe570a",
+   "extraction_warnings": [
+    "Warning: Calma reading is not undoable!  I hope that's OK.",
+    "lvds_lane: 12 warnings",
+    "lvds_bias: 10 warnings",
+    "Total of 22 warnings."
+   ]
+  },
+  "lvs_frozen": {
+   "out": "/foss/designs/.claude/worktrees/lvds-rx/analog/lvds_rx/.scratch/audit2/work/lvs_frozen.out",
+   "match_line": true,
+   "final_unique": true,
+   "property_errors": false,
+   "port_errors": false,
+   "pin_problems": [],
+   "devices": [
+    4,
+    4
+   ],
+   "nets": [
+    16,
+    16
+   ],
+   "counts_equal": true,
+   "clean": true,
+   "reference": "netlist/lvds_rx_lvs_ref.spice",
+   "sha256": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_sha256": "e87902ae5471274bb1c62f05e42fc5ebb865eaa982bf160ad5a97e9635c3dd99",
+   "frozen_ok": true,
+   "flattened_subcells": [
+    "lvds_esd2",
+    "lvds_hyst",
+    "lvds_out",
+    "lvds_pre"
+   ],
+   "dummies_removed_extraction": 68,
+   "dummies_by_subckt_extraction": {
+    "lvds_bias": 22,
+    "lvds_lane": 46
+   },
+   "dummy_models": [
+    "nfet_03v3",
+    "pfet_03v3",
+    "ppolyf_u_1k"
+   ],
+   "dummies_rule_on_schematic": 68,
+   "dummies_named_in_schematic": 68,
+   "rule_equals_names": true,
+   "dummies_by_subckt_schematic": {
+    "lvds_bias": 22,
+    "lvds_lane": 46
+   },
+   "dummies_rule_on_reference": 0,
+   "ok": true
+  },
+  "pex": {
+   "pex_c": {
+    "nets_fresh": 93,
+    "nets_delivered": 93,
+    "nets_only_one_side": [],
+    "total_fF": [
+     5685.176,
+     5685.176
+    ],
+    "max_abs_diff_fF": 0.0,
+    "worst_net": "VDD",
+    "ok": true
+   },
+   "pex_rc": {
+    "elements_fresh": {
+     "X": 1047,
+     "C": 5813,
+     "R": 10601,
+     "D": 12
+    },
+    "elements_delivered": {
+     "X": 1047,
+     "C": 5813,
+     "R": 10601,
+     "D": 12
+    },
+    "r_total_ohm": [
+     3453739.01,
+     3453739.01
+    ],
+    "rc_repair": {
+     "pairs": 475,
+     "scaled": 5775,
+     "added": 24,
+     "missing": [],
+     "max_rel_err": 4.230261599405019e-06,
+     "total_fF": {
+      "c_extraction": 2842.6,
+      "rc_before": 4285.7,
+      "rc_after": 2842.6
+     }
+    },
+    "ok": true
+   },
+   "ok": true,
+   "extract_s": [
+    2.2,
+    9.5
+   ]
+  }
+ },
+ "all_ok": true,
+ "verdict": "PASS",
+ "wall_s": 73.9
+}

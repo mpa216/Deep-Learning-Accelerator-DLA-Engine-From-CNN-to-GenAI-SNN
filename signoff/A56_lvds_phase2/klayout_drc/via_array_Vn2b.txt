@@ -1,0 +1,9 @@
+Via1 [design (SRAM IP excluded)]: cuts=109023 clusters=79722 big=0 VIOLATIONS=0
+Via1 [incl. SRAM IP]: cuts=317455 clusters=152522 big=0 VIOLATIONS=0
+Via2 [design (SRAM IP excluded)]: cuts=90365 clusters=61133 big=1 VIOLATIONS=0
+Via2 [incl. SRAM IP]: cuts=216757 clusters=107909 big=1 VIOLATIONS=0
+Via3 [design (SRAM IP excluded)]: cuts=42752 clusters=14584 big=0 VIOLATIONS=0
+Via3 [incl. SRAM IP]: cuts=42752 clusters=14584 big=0 VIOLATIONS=0
+Via4 [design (SRAM IP excluded)]: cuts=45860 clusters=41968 big=0 VIOLATIONS=0
+Via4 [incl. SRAM IP]: cuts=45860 clusters=41968 big=0 VIOLATIONS=0
+Via5: layer 82/0 not present
