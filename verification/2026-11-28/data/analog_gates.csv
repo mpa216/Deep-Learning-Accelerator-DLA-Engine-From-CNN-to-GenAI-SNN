@@ -1,0 +1,23 @@
+table,gate,title,phase,status,expected_runs,actual_runs,n_checks,checks_passed,least_margin,least_margin_metric,table_generated,table_green
+prelayout_full,ENV,"make check: tools, LUT load + self-test, harness tests, lint, OMP exports",env,PASS,,,10,10,,,2026-11-22 04:08:06,True
+prelayout_full,SELFTEST,"placeholder testbench: PDK resistor/MOS over the harness corner sets (proves resistor corners follow process, wnflag set)",env,PASS,94,94,6,6,48.15000000000009,r_ohm,2026-11-22 04:08:06,True
+prelayout_full,SIZE,"sizing script asserts, current tally, nf-not-m",prelayout,PASS,,,3,3,,,2026-11-22 04:08:06,True
+prelayout_full,TB0,analog pad: C_pad and pin leakage (built before T0),prelayout,PASS,,,3,3,,,2026-11-22 04:08:06,True
+prelayout_full,TB1,"operating point: headroom, LUT-vs-SPICE, stage-1 CM, currents, node range",prelayout,PASS,987,987,12,12,0.0,model_warnings,2026-11-22 04:08:06,True
+prelayout_full,TB2,"AC: stage-1 gain, bandwidth",prelayout,PASS,315,315,6,6,0.11952580973022109,f3db_stage_over_dr,2026-11-22 04:08:06,True
+prelayout_full,TB3_trip,"hysteresis by DC sweeps (up from -150 mV, down from +150 mV, continuation)",prelayout,PASS,270,270,3,3,0.0030999999999999934,vh_v,2026-11-22 04:08:06,True
+prelayout_full,TB3_off,"DC input-referred offset Monte Carlo, hysteresis off (N = 1000)",prelayout,PASS,15000,15000,2,2,0.05514359804580835,vos_v,2026-11-22 04:08:06,True
+prelayout_full,TB3_hmc,"transient hysteresis Monte Carlo: hysteresis spread, functional at VID = +-100 mV (N = 100)",prelayout,PASS,600,600,2,2,0.0,ok_pm100,2026-11-22 04:08:06,True
+prelayout_full,TB4,"propagation delay, pulse skew, DCD, output edge",prelayout,PASS,630,630,6,6,4.231685228227519e-10,tpd_s,2026-11-22 04:08:06,True
+prelayout_full,TB4b,delta tPD over VID 200-450 mV at fixed VIC (the VID set of TB4 cannot show it),prelayout,PASS,70,70,1,1,6.993757156346667e-10,tpd_s,2026-11-22 04:08:06,True
+prelayout_full,TB5,eye at 100 and 200 Mb/s through the full input network,prelayout,PASS,180,180,6,6,0.0,ber_errors,2026-11-22 04:08:06,True
+prelayout_full,TB6,"CM step, supply ripple, current spikes",prelayout,PASS,20,20,2,2,0.0,false_toggles,2026-11-22 04:08:06,True
+prelayout_full,TB7,"idle inputs: stable held state, no oscillation, no pulse < 2 ns (v0)",prelayout,PASS,945,945,5,5,0.0,osc_flag,2026-11-22 04:08:06,True
+prelayout_full,TB7_mc,idle inputs under mismatch (N = 100),prelayout,PASS,1500,1500,4,4,0.0,osc_flag,2026-11-22 04:08:06,True
+prelayout_full,TB8,EN and supply ramps,prelayout,PASS,360,360,9,9,9.999999999999606e-10,min_pulse_s,2026-11-22 04:08:06,True
+prelayout_full,TB9,input leakage and balance,prelayout,PASS,180,180,2,2,5.999999994600394e-06,iin_balance_a,2026-11-22 04:08:06,True
+prelayout_full,TB10,three lanes: skew and crosstalk,prelayout,PASS,10,10,3,3,3.2013379723424075e-10,skew_3sigma_s,2026-11-22 04:08:06,True
+prelayout_full,TB11,bias loop stability (only if a constant-gm loop exists),prelayout,NOT_APPLICABLE,,,0,0,,,2026-11-22 04:08:06,True
+prelayout_full,TB12,"package sweep L {1,5} nH x C {0.5,1.5} pF at the worst corners",prelayout,PASS,40,40,2,2,0.0,ber_errors,2026-11-22 04:08:06,True
+layout,LAYOUT,layout sign-off (PLAN_V2 6.4 steps 1-6); written by the layout flow to results/layout.json,layout,PASS,,,14,14,,,2026-11-22 10:31:58,True
+postlayout,TBL,"post-layout re-simulation: same metrics as TB1,TB2,TB3,TB4,TB5,TB7,TB8,TB10 on PEX netlists",postlayout,PASS,,,7,7,,,2026-11-22 09:52:37,True

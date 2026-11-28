@@ -1,0 +1,24 @@
+{
+ "/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_antenna/dla_engine_chip_antenna.lyrdb": {
+  "categories": 11,
+  "items_total": 0,
+  "items_by_category": {}
+ },
+ "/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_density/dla_engine_chip_density.lyrdb": {
+  "categories": 12,
+  "items_total": 6,
+  "items_by_category": {
+   "M1.4": 1,
+   "M2.4": 1,
+   "M3.4": 1,
+   "M4.4": 1,
+   "M5.4": 1,
+   "MT.3": 1
+  }
+ },
+ "/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_main/dla_engine_chip_main.lyrdb": {
+  "categories": 660,
+  "items_total": 0,
+  "items_by_category": {}
+ }
+}

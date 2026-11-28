@@ -1,0 +1,120 @@
+physical checks start 2026-11-28T15:57:43+01:00
+######## P1 provenance
+{
+ "committed": {
+  "gds/dla_engine_chip.gds": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977",
+  "verilog/dla_engine_chip.nl.v": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7",
+  "macros/lvds_rx_x3/gds/lvds_rx_x3.gds": "892add3ba9d5678886b7c95fd525a1ce2fd3bd1663b6679324fd69c7b6b96f89",
+  "info.yaml": "a445751880ae0c7fe6b37d1e79e16e164d0b2b8f83fd62723cbe2fb835ba1e51",
+  "lvs_config.json": "4b1487f883365b95301b8c2e978ee799409177abf8b21c0b5f2b19569a32913d"
+ },
+ "run_final": {
+  "final/gds/dla_engine_chip.gds": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977",
+  "final/nl/dla_engine_chip.nl.v": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+ },
+ "committed_gds_equals_run_final": true,
+ "committed_nl_equals_run_final": true,
+ "record_gds_sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977",
+ "record_nl_sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7",
+ "record_macro_gds_sha256_prefix": "892add3b"
+}
+62-magic-drc {'gds': '86be45306791b076', 'klayout_gds': '86be45306791b076', 'nl': '41c0435b4233d53b', 'pnl': '7786fe8959c902f3', 'odb': 'c71c98f9d9080f1a'}
+68-netgen-lvs {'gds': '86be45306791b076', 'klayout_gds': '86be45306791b076', 'nl': '41c0435b4233d53b', 'pnl': '7786fe8959c902f3', 'odb': 'c71c98f9d9080f1a', 'spice': 'eb8d8dd89f25492c'}
+60-klayout-xor {'gds': '86be45306791b076', 'klayout_gds': '86be45306791b076', 'nl': '41c0435b4233d53b', 'pnl': '7786fe8959c902f3', 'odb': 'c71c98f9d9080f1a'}
+66-magic-spiceextraction {'gds': '86be45306791b076', 'klayout_gds': '86be45306791b076', 'nl': '41c0435b4233d53b', 'pnl': '7786fe8959c902f3', 'odb': 'c71c98f9d9080f1a'}
+76-openroad-stapostpnr {'gds': '86be45306791b076', 'klayout_gds': '86be45306791b076', 'nl': '41c0435b4233d53b', 'pnl': '7786fe8959c902f3', 'odb': 'c71c98f9d9080f1a', 'spice': 'eb8d8dd89f25492c'}
+47-openroad-checkantennas-1 {'nl': '43f03f629baa5573', 'pnl': '18744fcc13d28aef', 'odb': 'c10b3e08e3480111'}
+/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_antenna/dla_engine_chip_antenna.lyrdb: 11 categories, 0 items 
+/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_density/dla_engine_chip_density.lyrdb: 12 categories, 6 items {'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_main/dla_engine_chip_main.lyrdb: 660 categories, 0 items 
+2026-11-28 15:57:52 +0100: Memory Usage (465068K) : GF180MCU Klayout DRC runset output at: /foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-28/work/physical/kdrc_main/dla_engine_chip_main.lyrdb
+2026-11-28 15:58:00 +0100: Memory Usage (480412K) : Total no. of polygons in the design is 5451358
+2026-11-28 15:58:34 +0100: Memory Usage (800200K) : Total area of the design is 1798200.0 um^2.
+2026-11-28 16:19:22 +0100: Memory Usage (1897536K) : main DRC Total Run time 1290.426114201 seconds
+28-Nov-2026 16:19:24 | INFO    | Klayout DRC run is clean. GDS has no DRC violations.
+P5 via-array Vn.2b exit 0 (11 s)
+Via1 [incl. SRAM IP]: cuts=315458 clusters=152259 big=0 VIOLATIONS=0
+Via2 [design (SRAM IP excluded)]: cuts=87574 clusters=60052 big=4 VIOLATIONS=0
+Via2 [incl. SRAM IP]: cuts=213966 clusters=106828 big=4 VIOLATIONS=0
+Via3 [design (SRAM IP excluded)]: cuts=40524 clusters=13968 big=0 VIOLATIONS=0
+Via3 [incl. SRAM IP]: cuts=40524 clusters=13968 big=0 VIOLATIONS=0
+Via4 [design (SRAM IP excluded)]: cuts=44088 clusters=40384 big=0 VIOLATIONS=0
+Via4 [incl. SRAM IP]: cuts=44088 clusters=40384 big=0 VIOLATIONS=0
+Via5: layer 82/0 not present
+P6 GDS facts exit 0 (2 s)
+{
+ "top_cells": [
+  "dla_engine_chip"
+ ],
+ "bbox_um": [
+  0.0,
+  0.0,
+  1620.0,
+  1110.0
+ ],
+ "size_um": [
+  1620.0,
+  1110.0
+ ],
+ "dbu_um": 0.001,
+ "top_children_by_count": {
+  "VIA_Via2_VH": 56789,
+  "VIA_Via1_VV": 39669,
+  "VIA_Via1_HV": 18404,
+  "gf180mcu_as_sc_mcu7t3v3__fill_2": 17340,
+  "gf180mcu_as_sc_mcu7t3v3__diode_2": 12705,
+  "gf180mcu_as_sc_mcu7t3v3__fill_1": 11749,
+  "VIA_Via3_HV": 7161,
+  "gf180mcu_as_sc_mcu7t3v3__fillcap_4": 7110,
+  "gf180mcu_as_sc_mcu7t3v3__tap_2": 6863,
+  "gf180mcu_as_sc_mcu7t3v3__fillcap_8": 4401,
+  "gf180mcu_as_sc_mcu7t3v3__fillcap_16": 3134,
+  "VIA_via3_4_10000_1200_1_9_1040_1040": 3042
+ },
+ "sram_instances": 8,
+ "lvds_instances": 1,
+ "label_layers": {
+  "36/10": 83
+ },
+ "info_yaml_pin_count": 18,
+ "info_yaml_pins_missing_in_gds_labels": [
+  "SCLK",
+  "MOSI",
+  "CS_N",
+  "MISO",
+  "busy",
+  "done",
+  "wb_done"
+ ],
+ "template_pin_count": 73,
+ "template_pins_missing_in_gds_labels": [],
+ "gds_labels_not_in_template": [],
+ "lvds_macro_top": "lvds_rx_x3",
+ "lvds_xor_total": 0,
+ "lvds_cell_bbox_um": [
+  0.0,
+  0.0,
+  650.0,
+  194.2
+ ],
+ "lvds_macro_bbox_um": [
+  0.0,
+  0.0,
+  650.0,
+  194.2
+ ]
+}
+P7 integration checks exit 0 (8 s)
+[PASS] macro_placed
+[PASS] template_pins
+[PASS] analog_nets_clean
+[PASS] macro_power
+[PASS] cut_respected
+[PASS] macro_outputs_buffered
+[PASS] lvds_routes
+[PASS] over_macro_routing
+[PASS] official_template
+[PASS] footprint
+INTEGRATION_CHECKS PASS (0 failed)
+physical checks end 2026-11-28T16:29:23+01:00
+PHYSICAL_EXIT 0

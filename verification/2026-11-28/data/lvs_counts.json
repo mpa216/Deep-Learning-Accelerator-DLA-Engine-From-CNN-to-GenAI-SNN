@@ -1,0 +1,24 @@
+{
+ "lvds": {
+  "devices": [
+   "26757",
+   "26757"
+  ],
+  "nets": [
+   "14121",
+   "14121"
+  ],
+  "match_uniquely": true
+ },
+ "alldigital": {
+  "devices": [
+   "25342",
+   "25342"
+  ],
+  "nets": [
+   "14058",
+   "14058"
+  ],
+  "match_uniquely": true
+ }
+}

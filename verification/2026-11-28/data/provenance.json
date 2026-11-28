@@ -1,0 +1,152 @@
+{
+ "committed": {
+  "gds/dla_engine_chip.gds": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977",
+  "verilog/dla_engine_chip.nl.v": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7",
+  "macros/lvds_rx_x3/gds/lvds_rx_x3.gds": "892add3ba9d5678886b7c95fd525a1ce2fd3bd1663b6679324fd69c7b6b96f89",
+  "info.yaml": "a445751880ae0c7fe6b37d1e79e16e164d0b2b8f83fd62723cbe2fb835ba1e51",
+  "lvs_config.json": "4b1487f883365b95301b8c2e978ee799409177abf8b21c0b5f2b19569a32913d"
+ },
+ "run_final": {
+  "final/gds/dla_engine_chip.gds": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977",
+  "final/nl/dla_engine_chip.nl.v": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+ },
+ "signoff_step_inputs": {
+  "62-magic-drc": {
+   "gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "klayout_gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.klayout.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "nl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.nl.v",
+    "sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+   },
+   "pnl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.pnl.v",
+    "sha256": "7786fe8959c902f390497ccae61cb03b00d5429f617505c994bbb8e8964d06de"
+   },
+   "odb": {
+    "path": "<run>/_connected.odb",
+    "sha256": "c71c98f9d9080f1a70300747ef5b03b9b5469ea1e65512f8e236c07d0b9b1a26"
+   }
+  },
+  "68-netgen-lvs": {
+   "gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "klayout_gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.klayout.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "nl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.nl.v",
+    "sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+   },
+   "pnl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.pnl.v",
+    "sha256": "7786fe8959c902f390497ccae61cb03b00d5429f617505c994bbb8e8964d06de"
+   },
+   "odb": {
+    "path": "<run>/_connected.odb",
+    "sha256": "c71c98f9d9080f1a70300747ef5b03b9b5469ea1e65512f8e236c07d0b9b1a26"
+   },
+   "spice": {
+    "path": "<run>/66-magic-spiceextraction/dla_engine_chip.spice",
+    "sha256": "eb8d8dd89f25492cc9e6816abebc9ce52e50da3fabeafa63abb20d903e9421e8"
+   }
+  },
+  "60-klayout-xor": {
+   "gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "klayout_gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.klayout.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "nl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.nl.v",
+    "sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+   },
+   "pnl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.pnl.v",
+    "sha256": "7786fe8959c902f390497ccae61cb03b00d5429f617505c994bbb8e8964d06de"
+   },
+   "odb": {
+    "path": "<run>/_connected.odb",
+    "sha256": "c71c98f9d9080f1a70300747ef5b03b9b5469ea1e65512f8e236c07d0b9b1a26"
+   }
+  },
+  "66-magic-spiceextraction": {
+   "gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "klayout_gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.klayout.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "nl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.nl.v",
+    "sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+   },
+   "pnl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.pnl.v",
+    "sha256": "7786fe8959c902f390497ccae61cb03b00d5429f617505c994bbb8e8964d06de"
+   },
+   "odb": {
+    "path": "<run>/_connected.odb",
+    "sha256": "c71c98f9d9080f1a70300747ef5b03b9b5469ea1e65512f8e236c07d0b9b1a26"
+   }
+  },
+  "76-openroad-stapostpnr": {
+   "gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "klayout_gds": {
+    "path": "<run>/56-klayout-streamout/dla_engine_chip.klayout.gds",
+    "sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977"
+   },
+   "nl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.nl.v",
+    "sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7"
+   },
+   "pnl": {
+    "path": "<run>/53-openroad-fillinsertion/dla_engine_chip.pnl.v",
+    "sha256": "7786fe8959c902f390497ccae61cb03b00d5429f617505c994bbb8e8964d06de"
+   },
+   "odb": {
+    "path": "<run>/_connected.odb",
+    "sha256": "c71c98f9d9080f1a70300747ef5b03b9b5469ea1e65512f8e236c07d0b9b1a26"
+   },
+   "spice": {
+    "path": "<run>/66-magic-spiceextraction/dla_engine_chip.spice",
+    "sha256": "eb8d8dd89f25492cc9e6816abebc9ce52e50da3fabeafa63abb20d903e9421e8"
+   }
+  },
+  "47-openroad-checkantennas-1": {
+   "nl": {
+    "path": "<run>/45-openroad-detailedrouting/dla_engine_chip.nl.v",
+    "sha256": "43f03f629baa5573a41d9bcf38fbba86842a0dbcf9674d0dada80ba129c6dedd"
+   },
+   "pnl": {
+    "path": "<run>/45-openroad-detailedrouting/dla_engine_chip.pnl.v",
+    "sha256": "18744fcc13d28aef5e387ff1afe0f1c39b241e216a3680e1af239d0c58a0595d"
+   },
+   "odb": {
+    "path": "<run>/46-odb-removeroutingobstructions/dla_engine_chip.odb",
+    "sha256": "c10b3e08e3480111473c8acf45bad6c8a11873afbb669954bedef3f1861aa784"
+   }
+  }
+ },
+ "committed_gds_equals_run_final": true,
+ "committed_nl_equals_run_final": true,
+ "record_gds_sha256": "86be45306791b07603e1ee404c52a8a3d2bb99a89cd7f1a53edd4fb294b36977",
+ "record_nl_sha256": "41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7",
+ "record_macro_gds_sha256_prefix": "892add3b"
+}

@@ -1,0 +1,25 @@
+id	check	level	expected	actual	verdict	wall_s
+L1	iverilog compile dla_engine_chip (simulation branch)	RTL	compiles	0 message lines	PASS	0
+L2	iverilog compile dla_engine_chip (SYNTHESIS branch, macros black-boxed)	RTL	compiles	0 message lines	PASS	0
+L3	Verilator -Wall, whole chip (SYNTHESIS)	RTL	0 errors; 0 warnings in the new files (record: 20 warnings, all in unchanged core/SRAM files and the macro stub)	0 errors, 20 warnings, 0 in new files	PASS	0
+L4	Verilator -Wall, dla_link_sel alone	RTL	clean	0 messages	PASS	0
+R1	dla_engine_top_d3004_tb	RTL	single lane N=1/K=256: -34139	PASS: output -34139 matches expected [finish at 7885 ns]	PASS	0
+R2	dla_engine_top_d3004n4_tb	RTL	4x4 tile: -34139 / 59877 / -36996 / -23021	PASS: all 4 rows match expected [finish at 15865 ns]	PASS	1
+R3	dla_engine_top_g3005_tb	RTL	one GAN layer row: -1552	PASS: output -1552 matches expected [finish at 7885 ns]	PASS	0
+R4	g300_pipeline_tb	RTL	full 784-px image (parallel port), bit-exact vs Python golden	PASS: output matches expected [finish at 4305405 ns]	PASS	29
+R5	chip_core_dla_tb	RTL	4 rows via the serial bridge (Stage-2 chip_core)	PASS: all 4 rows match expected via serial bridge [finish at 1664075 ns]	PASS	4
+R6	dla_engine_chip_tb	RTL	pad-level, CMOS link: 4 rows; finish at 1,664,076 ns (cycle-identical to the all-digital chip)	PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge) [finish at 1664076 ns]	PASS	4
+R7	dla_engine_chip_lvds_tb	RTL	CMOS -> LVDS -> CMOS on one chip: 12/12 rows; EN 2 clk, switch 64 clk	PASS: d3004n4 bit-exact over CMOS, LVDS and CMOS again; EN, wake time, switch-over and pad pulls as specified [finish at 4992956 ns]	PASS	12
+R8	dla_apb_tb	RTL	16 C values over APB3, wait states, PSLVERR	PASS: all 16 C values match golden over APB3; C reads wait-stated (16); PSLVERR ok [finish at 64980 ns]	PASS	0
+R9	dla_xprop_tb	RTL	uninitialised SRAM -> X reaches C; after init C = 256 exact	PASS: X-prop demonstrated (uninit->X) and cured by init (C=256 exact) [finish at 47595 ns]	PASS	1
+G1	dla_engine_chip_tb	GLS	pad-level CMOS: 4 rows; finish at 1,664,076 ns (= RTL)	PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge) [finish at 1664076 ns]	PASS	200
+G2	dla_engine_chip_lvds_tb	GLS	CMOS -> LVDS -> CMOS: 12/12 rows	PASS: d3004n4 bit-exact over CMOS, LVDS and CMOS again; EN, wake time, switch-over and pad pulls as specified [finish at 4992996 ns]	PASS	672
+F1	formal dla_controller prove (k-induction)	formal	proof passes with real properties (record: 6)	PASS (k-induction); 5 assert + 1 assume properties in the proof model (Yosys $check cells)	PASS	2
+F2	formal dla_serial_bridge prove	formal	record (LVDS_INTEGRATION.md s6): VACUOUS, Yosys drops the SystemVerilog bind -> 0 properties	sby reports PASS, but the proof model holds 0 assert / 0 assume / 0 cover properties: it proves nothing (confirmed)	VACUOUS	1
+F3	formal dla_link_sel prove (k-induction, depth 70)	formal	passes, non-vacuous (record: 6 asserts + 1 assume)	PASS; 6 assert + 1 assume + 2 cover properties in the proof model	PASS	3
+F4	formal dla_link_sel cover (depth 80)	formal	both covers reached (record: step 67 LVDS on, step 68 off again)	PASS; c_active reached at step 67, c_back_off at step 68	PASS	3
+F5	formal mutant early_switch (switch one clock early)	formal	proof FAILS (mutant killed)	proof failed: Assert failed in dla_link_sel_props: a_wake_respected	PASS	3
+F6	formal mutant ungated_select (select not gated by the strap)	formal	proof FAILS (mutant killed)	proof failed: Assert failed in dla_link_sel_props: a_active_needs_en	PASS	3
+F7	formal mutant one_ff_sync (one-flop synchroniser)	formal	proof FAILS (mutant killed)	proof failed: Assert failed in dla_link_sel_props: a_active_needs_en	PASS	4
+U1	pyuvm/cocotb UVM env on dla_engine_top	RTL	all transactions pass, functional coverage closed	1 test, 23 transactions (7 directed + 16 random), 16/16 C values each; coverage op_kind 2/2, a_corner 4/4, b_corner 4/4, sign_cross 4/4, c_sign 3/3	PASS	24
+S1	hand-written SDC (constraints/dla_engine_chip.sdc) on the committed LVDS netlist, tt, no parasitics	STA	real 40 ns clock; every input and output constrained	real 40 ns clock; setup +26.746 ns, hold +0.076 ns, 0 violations; BUT lvds_rx_x3 black-boxed (no Liberty loaded by validate_sdc.tcl) and LINK_SEL / LVDS_* absent from the SDC (unconstrained)	GAP	2

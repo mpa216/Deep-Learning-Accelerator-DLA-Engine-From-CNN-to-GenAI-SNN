@@ -1,0 +1,6 @@
+test      : full GAN image, gate level, link=cmos
+netlist   : verilog/dla_engine_chip.nl.v sha256 41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7
+expected  : tb/data/g300_int8/g300_int8_expected.memh sha256 ff462dabdd123a7b16c1473b42615170e8e5e33c133ba28e4094dcc990215126
+iverilog  : Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+start     : 2026-11-28T15:52:57+01:00
+compile   : OK (0 warning lines)

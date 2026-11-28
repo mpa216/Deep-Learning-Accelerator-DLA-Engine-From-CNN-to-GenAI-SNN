@@ -1,0 +1,169 @@
+{
+ "top_cells": [
+  "dla_engine_chip"
+ ],
+ "bbox_um": [
+  0.0,
+  0.0,
+  1620.0,
+  1110.0
+ ],
+ "size_um": [
+  1620.0,
+  1110.0
+ ],
+ "dbu_um": 0.001,
+ "top_children_by_count": {
+  "VIA_Via2_VH": 56789,
+  "VIA_Via1_VV": 39669,
+  "VIA_Via1_HV": 18404,
+  "gf180mcu_as_sc_mcu7t3v3__fill_2": 17340,
+  "gf180mcu_as_sc_mcu7t3v3__diode_2": 12705,
+  "gf180mcu_as_sc_mcu7t3v3__fill_1": 11749,
+  "VIA_Via3_HV": 7161,
+  "gf180mcu_as_sc_mcu7t3v3__fillcap_4": 7110,
+  "gf180mcu_as_sc_mcu7t3v3__tap_2": 6863,
+  "gf180mcu_as_sc_mcu7t3v3__fillcap_8": 4401,
+  "gf180mcu_as_sc_mcu7t3v3__fillcap_16": 3134,
+  "VIA_via3_4_10000_1200_1_9_1040_1040": 3042
+ },
+ "sram_instances": 8,
+ "lvds_instances": 1,
+ "label_layers": {
+  "36/10": 83
+ },
+ "info_yaml_pins": [
+  "clk",
+  "rst_n",
+  "SCLK",
+  "MOSI",
+  "CS_N",
+  "MISO",
+  "busy",
+  "done",
+  "wb_done",
+  "DVDD",
+  "DVSS",
+  "LINK_SEL",
+  "LVDS_SCLK_P",
+  "LVDS_SCLK_N",
+  "LVDS_MOSI_P",
+  "LVDS_MOSI_N",
+  "LVDS_CSN_P",
+  "LVDS_CSN_N"
+ ],
+ "info_yaml_pin_count": 18,
+ "info_yaml_pins_missing_in_gds_labels": [
+  "SCLK",
+  "MOSI",
+  "CS_N",
+  "MISO",
+  "busy",
+  "done",
+  "wb_done"
+ ],
+ "template_pin_count": 73,
+ "template_pins_missing_in_gds_labels": [],
+ "gds_labels_not_in_template": [],
+ "lvds_macro_top": "lvds_rx_x3",
+ "lvds_xor_total": 0,
+ "lvds_xor_layers": {
+  "0/0": {
+   "chip_polys": 1,
+   "macro_polys": 1,
+   "xor_polys": 0
+  },
+  "21/0": {
+   "chip_polys": 46,
+   "macro_polys": 46,
+   "xor_polys": 0
+  },
+  "22/0": {
+   "chip_polys": 204,
+   "macro_polys": 204,
+   "xor_polys": 0
+  },
+  "30/0": {
+   "chip_polys": 1047,
+   "macro_polys": 1047,
+   "xor_polys": 0
+  },
+  "31/0": {
+   "chip_polys": 208,
+   "macro_polys": 208,
+   "xor_polys": 0
+  },
+  "32/0": {
+   "chip_polys": 98,
+   "macro_polys": 98,
+   "xor_polys": 0
+  },
+  "33/0": {
+   "chip_polys": 23077,
+   "macro_polys": 23077,
+   "xor_polys": 0
+  },
+  "34/0": {
+   "chip_polys": 1240,
+   "macro_polys": 1240,
+   "xor_polys": 0
+  },
+  "35/0": {
+   "chip_polys": 1588,
+   "macro_polys": 1588,
+   "xor_polys": 0
+  },
+  "36/0": {
+   "chip_polys": 1935,
+   "macro_polys": 1935,
+   "xor_polys": 0
+  },
+  "38/0": {
+   "chip_polys": 2547,
+   "macro_polys": 2547,
+   "xor_polys": 0
+  },
+  "42/0": {
+   "chip_polys": 560,
+   "macro_polys": 560,
+   "xor_polys": 0
+  },
+  "49/0": {
+   "chip_polys": 54,
+   "macro_polys": 54,
+   "xor_polys": 0
+  },
+  "62/0": {
+   "chip_polys": 48,
+   "macro_polys": 48,
+   "xor_polys": 0
+  },
+  "110/5": {
+   "chip_polys": 54,
+   "macro_polys": 54,
+   "xor_polys": 0
+  },
+  "115/5": {
+   "chip_polys": 12,
+   "macro_polys": 12,
+   "xor_polys": 0
+  },
+  "204/0": {
+   "chip_polys": 66,
+   "macro_polys": 66,
+   "xor_polys": 0
+  }
+ },
+ "lvds_cell_bbox_um": [
+  0.0,
+  0.0,
+  650.0,
+  194.2
+ ],
+ "lvds_macro_bbox_um": [
+  0.0,
+  0.0,
+  650.0,
+  194.2
+ ]
+}

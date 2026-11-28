@@ -1,0 +1,149 @@
+digital suite start 2026-11-28T15:58:44+01:00 on ?
+netlist verilog/dla_engine_chip.nl.v sha256 41c0435b4233d53ba3b3cd056e8e751e7ad03e7755256d0907d968231c37bcf7
+######## L1-L4 lint
+verilator rc=1 warnings=20 errors=0 (in new files: 0)
+      6 UNUSEDSIGNAL rtl/gf180_sram_1rw_256x8.v
+      3 UNDRIVEN rtl/lvds_rx_x3.v
+      2 WIDTHTRUNC rtl/dla_b_buffer_bank.v
+      2 WIDTHTRUNC rtl/dla_a_buffer_bank.v
+      2 WIDTHEXPAND rtl/dla_controller.v
+      1 WIDTHTRUNC rtl/dla_engine_top.v
+      1 WIDTHEXPAND rtl/dla_engine_top.v
+      1 UNUSEDSIGNAL rtl/lvds_rx_x3.v
+      1 UNUSEDSIGNAL rtl/dla_c_buffer_bank.v
+      1 UNDRIVEN rtl/gf180_sram_1rw_256x8.v
+######## R1 dla_engine_top_d3004_tb (RTL)
+PASS: output -34139 matches expected
+tb/dla_engine_top_d3004_tb.sv:192: $finish called at 7885000 (1ps)
+>> R1 rc=0 wall=0s verdict=PASS
+######## R2 dla_engine_top_d3004n4_tb (RTL)
+row 0: got -34139 matches expected
+row 1: got 59877 matches expected
+row 2: got -36996 matches expected
+row 3: got -23021 matches expected
+PASS: all 4 rows match expected
+tb/dla_engine_top_d3004n4_tb.sv:191: $finish called at 15865000 (1ps)
+>> R2 rc=0 wall=1s verdict=PASS
+######## R3 dla_engine_top_g3005_tb (RTL)
+PASS: output -1552 matches expected
+tb/dla_engine_top_g3005_tb.sv:194: $finish called at 7885000 (1ps)
+>> R3 rc=0 wall=0s verdict=PASS
+######## R4 g300_pipeline_tb (RTL)
+PASS: output matches expected
+tb/g300_pipeline_tb.sv:116: $finish called at 4305405000 (1ps)
+>> R4 rc=0 wall=29s verdict=PASS
+290271 verification/2026-11-28/work/digital/R1.vcd
+1102352 verification/2026-11-28/work/digital/R2.vcd
+286022 verification/2026-11-28/work/digital/R3.vcd
+283675575 verification/2026-11-28/work/digital/R4.vcd
+######## R5 chip_core_dla_tb (RTL)
+row 0: got -34139 matches expected (via serial bridge)
+row 1: got 59877 matches expected (via serial bridge)
+row 2: got -36996 matches expected (via serial bridge)
+row 3: got -23021 matches expected (via serial bridge)
+PASS: all 4 rows match expected via serial bridge
+tb/chip_core_dla_tb.sv:212: $finish called at 1664075000 (1ps)
+>> R5 rc=0 wall=4s verdict=PASS
+######## R6 dla_engine_chip_tb (RTL)
+row 0: got -34139 matches expected (ACV chip top)
+row 1: got 59877 matches expected (ACV chip top)
+row 2: got -36996 matches expected (ACV chip top)
+row 3: got -23021 matches expected (ACV chip top)
+PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge)
+tb/dla_engine_chip_tb.sv:210: $finish called at 1664076000 (1ps)
+>> R6 rc=0 wall=4s verdict=PASS
+######## R7 dla_engine_chip_lvds_tb (RTL)
+  phase 1 CMOS (LVDS lanes = garbage) row 0: got -34139 = expected -34139
+  phase 1 CMOS (LVDS lanes = garbage) row 1: got 59877 = expected 59877
+  phase 1 CMOS (LVDS lanes = garbage) row 2: got -36996 = expected -36996
+  phase 1 CMOS (LVDS lanes = garbage) row 3: got -23021 = expected -23021
+phase 1 CMOS (LVDS lanes = garbage): PASS (4 rows bit-exact)
+  phase 2 LVDS (CMOS pins = garbage) row 0: got 59877 = expected 59877
+  phase 2 LVDS (CMOS pins = garbage) row 1: got -36996 = expected -36996
+  phase 2 LVDS (CMOS pins = garbage) row 2: got -23021 = expected -23021
+  phase 2 LVDS (CMOS pins = garbage) row 3: got -34139 = expected -34139
+phase 2 LVDS (CMOS pins = garbage): PASS (4 rows bit-exact)
+  phase 3 CMOS (LVDS lanes floating) row 0: got -36996 = expected -36996
+  phase 3 CMOS (LVDS lanes floating) row 1: got -23021 = expected -23021
+  phase 3 CMOS (LVDS lanes floating) row 2: got -34139 = expected -34139
+  phase 3 CMOS (LVDS lanes floating) row 3: got 59877 = expected 59877
+phase 3 CMOS (LVDS lanes floating): PASS (4 rows bit-exact)
+PASS: d3004n4 bit-exact over CMOS, LVDS and CMOS again; EN, wake time, switch-over and pad pulls as specified
+tb/dla_engine_chip_lvds_tb.sv:327: $finish called at 4992956000 (1ps)
+>> R7 rc=0 wall=12s verdict=PASS
+######## R8 dla_apb_tb (RTL)
+PASS: all 16 C values match golden over APB3; C reads wait-stated (16); PSLVERR ok
+tb/dla_apb_tb.sv:126: $finish called at 64980000 (1ps)
+>> R8 rc=0 wall=0s verdict=PASS
+######## R9 dla_xprop_tb (RTL)
+PASS: X-prop demonstrated (uninit->X) and cured by init (C=256 exact)
+tb/dla_xprop_tb.sv:112: $finish called at 47595000 (1ps)
+>> R9 rc=0 wall=1s verdict=PASS
+######## G1 dla_engine_chip_tb (GLS)
+row 0: got -34139 matches expected (ACV chip top)
+row 1: got 59877 matches expected (ACV chip top)
+row 2: got -36996 matches expected (ACV chip top)
+row 3: got -23021 matches expected (ACV chip top)
+PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge)
+tb/dla_engine_chip_tb.sv:210: $finish called at 1664076000 (1ps)
+>> G1 rc=0 wall=200s verdict=PASS
+######## G2 dla_engine_chip_lvds_tb (GLS)
+  phase 1 CMOS (LVDS lanes = garbage) row 0: got -34139 = expected -34139
+  phase 1 CMOS (LVDS lanes = garbage) row 1: got 59877 = expected 59877
+  phase 1 CMOS (LVDS lanes = garbage) row 2: got -36996 = expected -36996
+  phase 1 CMOS (LVDS lanes = garbage) row 3: got -23021 = expected -23021
+phase 1 CMOS (LVDS lanes = garbage): PASS (4 rows bit-exact)
+  phase 2 LVDS (CMOS pins = garbage) row 0: got 59877 = expected 59877
+  phase 2 LVDS (CMOS pins = garbage) row 1: got -36996 = expected -36996
+  phase 2 LVDS (CMOS pins = garbage) row 2: got -23021 = expected -23021
+  phase 2 LVDS (CMOS pins = garbage) row 3: got -34139 = expected -34139
+phase 2 LVDS (CMOS pins = garbage): PASS (4 rows bit-exact)
+  phase 3 CMOS (LVDS lanes floating) row 0: got -36996 = expected -36996
+  phase 3 CMOS (LVDS lanes floating) row 1: got -23021 = expected -23021
+  phase 3 CMOS (LVDS lanes floating) row 2: got -34139 = expected -34139
+  phase 3 CMOS (LVDS lanes floating) row 3: got 59877 = expected 59877
+phase 3 CMOS (LVDS lanes floating): PASS (4 rows bit-exact)
+PASS: d3004n4 bit-exact over CMOS, LVDS and CMOS again; EN, wake time, switch-over and pad pulls as specified
+tb/dla_engine_chip_lvds_tb.sv:327: $finish called at 4992996000 (1ps)
+>> G2 rc=0 wall=672s verdict=PASS
+######## F formal (sby, yices)
+>> F1 dla_controller  rc=0 DONE (PASS, rc=0) asserts=0 covers=0
+>> F2 dla_serial_bridge  rc=0 DONE (PASS, rc=0) asserts=0 covers=0
+>> F3 dla_link_sel prove rc=0 DONE (PASS, rc=0) asserts=0 covers=0
+>> F4 dla_link_sel cover rc=0 DONE (PASS, rc=0) asserts=0 covers=0
+>> F5 mutant early_switch rc=2
+>> F6 mutant ungated_select rc=2
+>> F7 mutant one_ff_sync rc=2
+######## U1 UVM
+>> U1 rc=0 TESTS=1 PASS=1 FAIL=0 SKIP=0 545080.00ns INFO     ..work/digital/uvm/dla_uvm.py(419) [uvm_test_top]: ---- functional coverage ---- 545080.00ns INFO     ..work/digital/uvm/dla_uvm.py(345) [u
+######## S1 SDC validation (constraints/dla_engine_chip.sdc on the committed netlist, tt)
+Warning 198: verilog/dla_engine_chip.nl.v line 70651, module gf180mcu_as_sc_mcu7t3v3__tap_2 not found. Creating black box for PHY_EDGE_ROW_0_Left_52.
+Warning 198: verilog/dla_engine_chip.nl.v line 123523, module lvds_rx_x3 not found. Creating black box for u_lvds.
+  clock clk  period=40.000000 ns
+Warning 503: validate_sdc.tcl line 1, report_checks -group_count is deprecated. Use -group_path_count instead.
+   0.000    0.000   clock clk (rise edge)
+   0.746    0.746   clock network delay (propagated)
+  40.000   40.000   clock clk (rise edge)
+   0.730   40.730   clock network delay (propagated)
+  -0.250   40.480   clock uncertainty
+   0.000   40.480   clock reconvergence pessimism
+           26.746   slack (MET)
+Warning 503: validate_sdc.tcl line 1, report_checks -group_count is deprecated. Use -group_path_count instead.
+   0.000    0.000   clock clk (rise edge)
+   0.730    0.730   clock network delay (propagated)
+   0.000    0.000   clock clk (rise edge)
+   0.746    0.746   clock network delay (propagated)
+   0.100    0.846   clock uncertainty
+   0.000    0.846   clock reconvergence pessimism
+            0.076   slack (MET)
+worst slack max 26.75
+worst slack min 0.08
+   0.000    0.000   clock clk (rise edge)
+   0.746    0.746   clock network delay (propagated)
+  40.000   40.000   clock clk (rise edge)
+   0.730   40.730   clock network delay (propagated)
+  -0.250   40.480   clock uncertainty
+   0.000   40.480   clock reconvergence pessimism
+           26.746   slack (MET)
+digital suite end 2026-11-28T16:14:52+01:00
+DIGITAL_SUITE_EXIT 0

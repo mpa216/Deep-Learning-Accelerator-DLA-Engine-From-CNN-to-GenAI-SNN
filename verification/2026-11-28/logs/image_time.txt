@@ -1,0 +1,10 @@
+######## cmos6
+link: CMOS serial pins (LINK_SEL low, LVDS lanes floating)
+layer 0 done (t=85689696000)
+layer 1 done (t=171379296000)
+layer 2 done (t=433122576000)
+PASS: all 784 pixels match expected -- full GAN image generated through the serial bridge on dla_engine_chip
+tb/dla_engine_chip_gan_tb.sv:390: $finish called at 433122576000 (1ps)
+PROBE cycles_after_reset=43312253 busy_cycles=88452 starts=324 byte_writes=332544 c_reads=1296 sclk_rising_edges=6701424 first_start_cycle=165202 last_busy_cycle=43311327 sim_end_ps=433122576000
+>> cmos6 rc=0 wall=1320s pixels_sha256=ff462dabdd123a7b
+######## lvds6
