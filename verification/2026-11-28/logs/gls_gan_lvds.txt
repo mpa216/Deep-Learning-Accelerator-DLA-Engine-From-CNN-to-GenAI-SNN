@@ -4,3 +4,38 @@ expected  : tb/data/g300_int8/g300_int8_expected.memh sha256 ff462dabdd123a7b16c
 iverilog  : Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
 start     : 2026-11-28T15:52:56+01:00
 compile   : OK (0 warning lines)
+---- simulator output (tail) ----
+link: LVDS lanes (receiver EN = 1); CMOS serial pins now carry garbage
+=== Full MNIST-GAN through the serial bridge on dla_engine_chip ===
+  [layer 0] tile 0 / 64  (t=1664816000)
+  [layer 0] tile 16 / 64  (t=23004656000)
+  [layer 0] tile 32 / 64  (t=44344496000)
+  [layer 0] tile 48 / 64  (t=65684336000)
+layer 0 done (t=85690436000)
+  [layer 1] tile 0 / 64  (t=87354416000)
+  [layer 1] tile 16 / 64  (t=108694256000)
+  [layer 1] tile 32 / 64  (t=130034096000)
+  [layer 1] tile 48 / 64  (t=151373936000)
+layer 1 done (t=171380036000)
+  [layer 2] tile 0 / 196  (t=173044016000)
+  [layer 2] tile 16 / 196  (t=194383856000)
+  [layer 2] tile 32 / 196  (t=215723696000)
+  [layer 2] tile 48 / 196  (t=237063536000)
+  [layer 2] tile 64 / 196  (t=258403376000)
+  [layer 2] tile 80 / 196  (t=279743216000)
+  [layer 2] tile 96 / 196  (t=301083056000)
+  [layer 2] tile 112 / 196  (t=322422896000)
+  [layer 2] tile 128 / 196  (t=343762736000)
+  [layer 2] tile 144 / 196  (t=365102576000)
+  [layer 2] tile 160 / 196  (t=386442416000)
+  [layer 2] tile 176 / 196  (t=407782256000)
+  [layer 2] tile 192 / 196  (t=429122096000)
+layer 2 done (t=433123316000)
+PASS: all 784 pixels match expected -- full GAN image generated through the serial bridge on dla_engine_chip
+tb/dla_engine_chip_gan_tb.sv:390: $finish called at 433123316000 (1ps)
+---------------------------------
+vvp rc    : 0
+wall      : 35551 s
+end       : 2026-11-29T01:45:31+01:00
+pixels    : 784 lines, sha256 ff462dabdd123a7b16c1473b42615170e8e5e33c133ba28e4094dcc990215126
+GLS_GAN_lvds_EXIT 0
