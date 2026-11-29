@@ -1,0 +1,30 @@
+{
+ "description": "post-layout TB6 (pex): tb6_cm_supply with core = sim/tbl/core_pexrc.spice, cases 1-2 at worst5",
+ "limits": {
+  "false_toggles": {
+   "max": 0
+  },
+  "added_jitter_ui": {
+   "max": 0.1,
+   "scale": 100,
+   "unit": "% UI"
+  }
+ },
+ "name": "tbl_supply_pex",
+ "deck": "tbl_supply.spice",
+ "corners": "worst5",
+ "grid": {
+  "case": [
+   1,
+   2
+  ]
+ },
+ "jobs": 3,
+ "vars": {
+  "tstop": 1.02e-06,
+  "core": "sim/tbl/core_pexrc.spice"
+ },
+ "timeout": 9000,
+ "prep": "../tb6_cm_supply/hooks.py:prep",
+ "post": "../tb6_cm_supply/hooks.py:post"
+}
