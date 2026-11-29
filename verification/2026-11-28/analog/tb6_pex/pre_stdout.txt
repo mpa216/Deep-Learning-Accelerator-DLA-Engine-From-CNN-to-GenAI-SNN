@@ -1,0 +1,4 @@
+[harness] 10 runs, ngspice 46, jobs=3
+[harness] 10/10 done (299 s)
+summary: /foss/designs/.claude/worktrees/lvds-main-review/analog/lvds_rx/sim/tbl_supply/results/tbl_supply_pre/summary.md
+**Overall: PASS**
