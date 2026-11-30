@@ -1,0 +1,19 @@
+=== MNIST GAN, batch 4, CMOS 4-wire bridge, SCLK = clk/6, core clock 25 MHz ===
+  [layer 0] tile 0 / 64  (t=10730061000)
+  [layer 0] tile 32 / 64  (t=184996941000)
+  [layer 1] tile 0 / 64  (t=364547661000)
+  [layer 1] tile 32 / 64  (t=538814541000)
+  [layer 2] tile 0 / 196  (t=718365261000)
+  [layer 2] tile 32 / 196  (t=892632141000)
+  [layer 2] tile 64 / 196  (t=1066899021000)
+  [layer 2] tile 96 / 196  (t=1241165901000)
+  [layer 2] tile 128 / 196  (t=1415432781000)
+  [layer 2] tile 160 / 196  (t=1589699661000)
+  [layer 2] tile 192 / 196  (t=1763966541000)
+image 0: 784 / 784 pixels match the golden
+image 1: 784 / 784 pixels match the golden
+image 2: 784 / 784 pixels match the golden
+image 3: 784 / 784 pixels match the golden
+batch time: 1780303.680 us simulated = 44507592 core clocks; per image 445075.920 us (0.4451 s)
+PASS: 4 image(s), 3136 pixels bit-exact (batch 4, CMOS 4-wire bridge, SCLK = clk/6)
+>> gan_b4_cmos rc=0 wall=1512s

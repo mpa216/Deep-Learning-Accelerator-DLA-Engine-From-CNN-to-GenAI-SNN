@@ -143,6 +143,7 @@ module dla_engine_top #(
         .wr_addr(wr_addr),
         .wr_data(wr_data),
         .rd_col(k_idx),
+        .rd_en(en_pe),        // SRAM read on every COMPUTE cycle only (CEN gating, DIG-3)
         .row_vector(a_row_vector)
     );
 
@@ -159,6 +160,7 @@ module dla_engine_top #(
         .wr_addr(wr_addr),
         .wr_data(wr_data),
         .rd_row(k_idx),
+        .rd_en(en_pe),
         .col_vector(b_col_vector)
     );
 

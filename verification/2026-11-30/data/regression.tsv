@@ -1,0 +1,23 @@
+id	check	expected	actual	verdict	wall_s
+L1	iverilog compile, chip (simulation branch)	compiles	0 message lines	PASS	0
+L2	iverilog compile, chip (SYNTHESIS branch)	compiles	0 message lines	PASS	0
+L3	Verilator -Wall, chip (SYNTHESIS)	0 errors, 0 warnings in hs_*.v / dla_engine_chip.sv (record: 20 old warnings, core + stubs)	0 errors, 20 warnings, 0 in link files	PASS	0
+R1	dla_engine_top_d3004_tb	single lane: -34139	PASS: output -34139 matches expected [finish at 7885 ns]	PASS	1
+R2	dla_engine_top_d3004n4_tb	4x4 tile: -34139 / 59877 / -36996 / -23021	PASS: all 4 rows match expected [finish at 15865 ns]	PASS	0
+R3	dla_engine_top_g3005_tb	one GAN layer row: -1552	PASS: output -1552 matches expected [finish at 7885 ns]	PASS	0
+R4	g300_pipeline_tb	full 784-px image (parallel port) bit-exact	PASS: output matches expected [finish at 4305405 ns]	PASS	21
+R5	chip_core_dla_tb	4 rows via the serial bridge (Stage-2 chip_core)	PASS: all 4 rows match expected via serial bridge [finish at 1664075 ns]	PASS	3
+R6	dla_engine_chip_tb	pad-level CMOS: 4 rows; finish at 1,664,076 ns as before	PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge) [finish at 1664076 ns]	PASS	3
+R8	dla_apb_tb	16 C values over APB3	PASS: all 16 C values match golden over APB3; C reads wait-stated (16); PSLVERR ok [finish at 64980 ns]	PASS	1
+R9	dla_xprop_tb	uninitialised SRAM -> X reaches C; after init C = 256	PASS: X-prop demonstrated (uninit->X) and cured by init (C=256 exact) [finish at 47595 ns]	PASS	0
+M1	dla_engine_chip_modeb_tb	Mode B T1-T10, 29 checks	PASS: Mode B link, all checks (T1-T10) [finish at 7421711 ns]	PASS	7
+M2	hs_async_fifo_tb	15000 words, 5 clock pairs, scoreboard	PASS: hs_async_fifo, 15000 words through 5 clock pairs, no loss / duplication / reorder [finish at 782575 ns]	PASS	1
+F1	formal dla_controller 	k-induction passes (unchanged)	DONE (PASS, rc=0); 5 assert cells	PASS	0
+F3	formal dla_link_sel prove	k-induction depth 70 passes (unchanged)	DONE (PASS, rc=0); 6 assert cells	PASS	1
+F8	formal hs_ctrl prove	k-induction: 10 properties incl. START only after a matching CRC	DONE (PASS, rc=0); 10 assert cells	PASS	2
+F9	formal hs_ctrl cover	write / START / C read / response byte reachable	DONE (PASS, rc=0); 10 assert cells	PASS	1
+F10	formal hs_async_fifo prove	unbounded (PDR): occupancy, flags, data integrity, any clock interleaving	DONE (PASS, rc=0); 4 assert cells	PASS	301
+F11	mutant: controller writes while the core is busy	proof FAILS (mutant killed)	killed: Assert failed in hs_ctrl_props: a_no_wr_busy	PASS	1
+F12	mutant: controller ignores a bad CRC	proof FAILS (mutant killed)	killed: Assert failed in hs_ctrl_props: a_start_needs_crc	PASS	1
+F13	mutant: FIFO never reports empty	proof FAILS (mutant killed)	killed: Assert failed in hs_async_fifo_props: a_nonempty_ok	PASS	0
+U1	pyuvm/cocotb UVM on dla_engine_top	1 test passes (record 2026-11-28: 1 test, 23 transactions)	TESTS=1 PASS=1 FAIL=0; 23 transactions, each 16/16 C values	PASS	12

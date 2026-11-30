@@ -1,0 +1,20 @@
+=== MNIST GAN, batch 4, Mode B LVDS, LCLK 20 ns (100 Mb/s per lane), core clock 25 MHz ===
+  [layer 0] tile 0 / 64  (t=189872000)
+  [layer 0] tile 32 / 64  (t=3511472000)
+  [layer 1] tile 0 / 64  (t=6915512000)
+  [layer 1] tile 32 / 64  (t=10237112000)
+  [layer 2] tile 0 / 196  (t=13641152000)
+  [layer 2] tile 32 / 196  (t=16962752000)
+  [layer 2] tile 64 / 196  (t=20284352000)
+  [layer 2] tile 96 / 196  (t=23605952000)
+  [layer 2] tile 128 / 196  (t=26927552000)
+  [layer 2] tile 160 / 196  (t=30249152000)
+  [layer 2] tile 192 / 196  (t=33570752000)
+image 0: 784 / 784 pixels match the golden
+image 1: 784 / 784 pixels match the golden
+image 2: 784 / 784 pixels match the golden
+image 3: 784 / 784 pixels match the golden
+batch time: 33878.500 us simulated = 846962 core clocks; per image 8469.625 us (0.0085 s)
+link: 975 frames, 2717784 payload bits sent, 0 bad responses
+PASS: 4 image(s), 3136 pixels bit-exact (batch 4, Mode B LVDS, LCLK 20 ns (100 Mb/s per lane))
+>> gan_b4_modeb100 rc=0 wall=84s

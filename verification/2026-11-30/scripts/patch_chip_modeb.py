@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""One-off patch (2026-11-30): rtl/dla_engine_chip.sv from Mode A to Mode B + pad options.
+Every edit is an exact, counted substitution (run from the worktree root)."""
+fn = "rtl/dla_engine_chip.sv"
+s = open(fn).read()
+
+
+def rep(old, new, n=1):
+    global s
+    c = s.count(old)
+    assert c == n, (c, old[:80])
+    s = s.replace(old, new)
+
+
+rep("""// LVDS integration (branch lvds-integration), appended after DVSS on the free
+// north slots of the same frame (librelane/A56_ACV_lvds.def):
+//   N01 LINK_SEL (in_c): serial-link source strap, pad pull-down = CMOS pins
+//   N02/N03 LVDS_SCLK_P/N   N04/N05 LVDS_MOSI_P/N   N06/N07 LVDS_CSN_P/N
+//   (asig_5p0 analog pads -> the lvds_rx_x3 hard macro u_lvds, lanes 0/1/2)
+""", """// LVDS integration, appended after DVSS on the free north slots of the same
+// frame (librelane/A56_ACV_lvds.def).  Pin NAMES are unchanged since the Mode A
+// version (the organizers' template pins them by name); their use is Mode B:
+//   N01 LINK_SEL (in_c): link strap, pad pull-down = the CMOS bridge
+//   N02/N03 LVDS_SCLK_P/N = LCLK, the forwarded clock lane (50-100 MHz)
+//   N04/N05 LVDS_MOSI_P/N = DATA, DDR (one bit per LCLK edge, 100-200 Mb/s)
+//   N06/N07 LVDS_CSN_P/N  = FRAME_N, LOW for every bit of a frame
+//   (asig_5p0 analog pads -> the lvds_rx_x3 hard macro u_lvds, lanes 0/1/2)
+//
+// Two host links, selected by LINK_SEL (host rule: change it only while idle):
+//   LINK_SEL = 0  the 4-wire CMOS bridge (SCLK/MOSI/CS_N/MISO), unchanged, about
+//                 4 Mb/s; the receiver is off.  An unbonded strap reads 0.
+//   LINK_SEL = 1  Mode B (rtl/hs_link.v): frames on the LVDS lanes at
+//                 100-200 Mb/s, burst writes up to the core's one byte per clk,
+//                 START, burst C reads returned on MISO at the LCLK rate.  The
+//                 CMOS SCLK/MOSI/CS_N pins are ignored (the bridge sees CS_N high).
+// Mode A (LVDS lanes into the bridge at the bridge's speed) is gone: it gave the
+// same 1.73 s per image as the CMOS pins.
+""")
+rep("""// SCLK/MOSI/CS_N are host->chip inputs   -> OE=0, IE=1.
+// MISO/busy/done/wb_done are chip->host  -> OE=1, IE=0.
+// CS/SL/PU/PD are all tied 0 (CMOS threshold, fast slew, no pad pulls): the
+// external 3.3 V host drives every line.
+""", """// SCLK/MOSI/CS_N are host->chip inputs   -> OE=0, IE=1.
+// MISO/busy/done/wb_done are chip->host  -> OE=1, IE=0.
+// Pad options (2026-11-30, review findings DIG-8 / LVD-7 and "noisiest settings"):
+//   SCLK/MOSI/CS_N    CS=1 Schmitt input (the bridge counts SCLK edges)
+//   CS_N              PU=1 pull-up: an undriven chip-select reads "deselected"
+//   rst_n             PD=1 pull-down: an undriven reset holds the chip in reset
+//   busy/done/wb_done SL=1 slow slew (they toggle at most once per tile)
+//   MISO              SL=0 fast slew: Mode B sends 50-100 Mb/s on it
+// Everything else 0 (no other pulls); the external 3.3 V host drives every line.
+""")
+rep("""    assign rst_n_PU = 1'b0;  assign rst_n_PD = 1'b0;
+""", """    assign rst_n_PU = 1'b0;  assign rst_n_PD = 1'b1;   // undriven reset = held in reset
+""")
+rep("""    assign SCLK_CS  = 1'b0; assign SCLK_SL = 1'b0; assign SCLK_PU = 1'b0; assign SCLK_PD = 1'b0;
+""", """    assign SCLK_CS  = 1'b1; assign SCLK_SL = 1'b0; assign SCLK_PU = 1'b0; assign SCLK_PD = 1'b0;
+""")
+rep("""    assign MOSI_CS  = 1'b0; assign MOSI_SL = 1'b0; assign MOSI_PU = 1'b0; assign MOSI_PD = 1'b0;
+""", """    assign MOSI_CS  = 1'b1; assign MOSI_SL = 1'b0; assign MOSI_PU = 1'b0; assign MOSI_PD = 1'b0;
+""")
+rep("""    assign CS_N_CS  = 1'b0; assign CS_N_SL = 1'b0; assign CS_N_PU = 1'b0; assign CS_N_PD = 1'b0;
+""", """    assign CS_N_CS  = 1'b1; assign CS_N_SL = 1'b0; assign CS_N_PU = 1'b1; assign CS_N_PD = 1'b0;
+""")
+
+start = s.index("    // ---- LVDS link (Mode A): three receiver lanes in front of the bridge ----")
+end = s.index("    // ---- chip -> host output pads: drive A, output driver on, receiver off ----")
+new_mid = """    // ---- LVDS link (Mode B) ----
+    // LINK_SEL pad: weak pull-down on, so an unbonded / undriven strap = CMOS.
+    assign LINK_SEL_PU = 1'b0;
+    assign LINK_SEL_PD = 1'b1;
+
+    wire rx_lclk, rx_data, rx_frm_n;    // receiver outputs: LCLK is a clock, the others are LCLK-synchronous
+    wire lvds_en, lvds_active;
+
+    // Hard macro (LEF/GDS in macros/lvds_rx_x3/; SYNTHESIS = blackbox).  Its
+    // VDD/VSS pins are tied to DVDD/DVSS by the PDN (PDN_MACRO_CONNECTIONS),
+    // never in RTL.  Lane 0 = LCLK, lane 1 = DATA, lane 2 = FRAME_N
+    // (RXk_O = 1 when P > N).  EN = 0 forces every output LOW: no LCLK edges.
+    lvds_rx_x3 u_lvds (
+        .RX0_P (LVDS_SCLK_P), .RX0_N (LVDS_SCLK_N),
+        .RX1_P (LVDS_MOSI_P), .RX1_N (LVDS_MOSI_N),
+        .RX2_P (LVDS_CSN_P),  .RX2_N (LVDS_CSN_N),
+        .EN    (lvds_en),
+        .RX0_O (rx_lclk),
+        .RX1_O (rx_data),
+        .RX2_O (rx_frm_n)
+    );
+
+    // Synchronise the strap, enable the receiver, switch after its wake time.
+    dla_link_sel #(.WAKE_CLKS(64)) u_link_sel (
+        .clk          (clk),
+        .rst_n        (rst_n),
+        .link_sel_pad (LINK_SEL),
+        .lvds_en      (lvds_en),
+        .lvds_active  (lvds_active)
+    );
+
+    // ---- core <-> link nets ----
+    wire        dla_start, dla_wr_en, dla_wr_sel, dla_rd_en;
+    wire [9:0]  dla_wr_addr;
+    wire signed [7:0]  dla_wr_data;
+    wire [3:0]  dla_rd_addr;
+    wire signed [23:0] dla_rd_data;
+    wire        dla_wb_done, dla_done, dla_busy;
+
+    // ---- legacy 4-wire CMOS bridge (LINK_SEL = 0), RTL unchanged ----
+    // In Mode B it sees CS_N high, so CMOS-pin noise can never start a frame.
+    wire        br_start, br_wr_en, br_wr_sel, br_rd_en, br_miso;
+    wire [9:0]  br_wr_addr;
+    wire signed [7:0] br_wr_data;
+    wire [3:0]  br_rd_addr;
+    wire        br_cs_n = lvds_active | CS_N_IN;
+
+    dla_serial_bridge #(
+        .AB_ADDR_W (10),
+        .C_ADDR_W  (4),
+        .DATA_W    (8),
+        .ACC_W     (24)
+    ) u_bridge (
+        .clk      (clk),
+        .rst_n    (rst_n),
+        .sclk_pad (SCLK_IN),
+        .mosi_pad (MOSI_IN),
+        .cs_n_pad (br_cs_n),
+        .miso_pad (br_miso),
+        .start    (br_start),
+        .wr_en    (br_wr_en),
+        .wr_sel   (br_wr_sel),
+        .wr_addr  (br_wr_addr),
+        .wr_data  (br_wr_data),
+        .rd_en    (br_rd_en),
+        .rd_addr  (br_rd_addr),
+        .rd_data  (dla_rd_data)
+    );
+
+    // ---- Mode B link (LINK_SEL = 1, after the receiver wake time) ----
+    wire        hs_start, hs_wr_en, hs_wr_sel, hs_rd_en, hs_miso;
+    wire [9:0]  hs_wr_addr;
+    wire [7:0]  hs_wr_data;
+    wire [3:0]  hs_rd_addr;
+
+    hs_link u_hs (
+        .clk     (clk),
+        .rst_n   (rst_n),
+        .enable  (lvds_active),
+        .lclk    (rx_lclk),
+        .din     (rx_data),
+        .frm_n   (rx_frm_n),
+        .miso    (hs_miso),
+        .wr_en   (hs_wr_en),
+        .wr_sel  (hs_wr_sel),
+        .wr_addr (hs_wr_addr),
+        .wr_data (hs_wr_data),
+        .start   (hs_start),
+        .rd_en   (hs_rd_en),
+        .rd_addr (hs_rd_addr),
+        .rd_data (dla_rd_data),
+        // busy | done closes busy's one-clock notch between the MAC and the write-back
+        .busy    (dla_busy | dla_done)
+    );
+
+    // ---- core port: whichever link is selected ----
+    assign dla_start   = lvds_active ? hs_start   : br_start;
+    assign dla_wr_en   = lvds_active ? hs_wr_en   : br_wr_en;
+    assign dla_wr_sel  = lvds_active ? hs_wr_sel  : br_wr_sel;
+    assign dla_wr_addr = lvds_active ? hs_wr_addr : br_wr_addr;
+    assign dla_wr_data = lvds_active ? hs_wr_data : br_wr_data;
+    assign dla_rd_en   = lvds_active ? hs_rd_en   : br_rd_en;
+    assign dla_rd_addr = lvds_active ? hs_rd_addr : br_rd_addr;
+    wire   miso        = lvds_active ? hs_miso    : br_miso;
+
+    // Bare instantiation -- matches dla_engine_top's N=4/K=256/DATA_W=8/ACC_W=24
+    // defaults, i.e. the exact configuration of the signed-off longtin core.
+    dla_engine_top u_dla (
+        .clk     (clk),
+        .rst_n   (rst_n),
+        .start   (dla_start),
+        .wr_en   (dla_wr_en),
+        .wr_sel  (dla_wr_sel),
+        .wr_addr (dla_wr_addr),
+        .wr_data (dla_wr_data),
+        .rd_en   (dla_rd_en),
+        .rd_addr (dla_rd_addr),
+        .rd_data (dla_rd_data),
+        .wb_done (dla_wb_done),
+        .done    (dla_done),
+        .busy    (dla_busy)
+    );
+
+"""
+s = s[:start] + new_mid + s[end:]
+rep("""    assign busy_CS     = 1'b0; assign busy_SL     = 1'b0; assign busy_PU     = 1'b0; assign busy_PD     = 1'b0;
+""", """    assign busy_CS     = 1'b0; assign busy_SL     = 1'b1; assign busy_PU     = 1'b0; assign busy_PD     = 1'b0;
+""")
+rep("""    assign done_CS     = 1'b0; assign done_SL     = 1'b0; assign done_PU     = 1'b0; assign done_PD     = 1'b0;
+""", """    assign done_CS     = 1'b0; assign done_SL     = 1'b1; assign done_PU     = 1'b0; assign done_PD     = 1'b0;
+""")
+rep("""    assign wb_done_CS  = 1'b0; assign wb_done_SL  = 1'b0; assign wb_done_PU  = 1'b0; assign wb_done_PD  = 1'b0;
+""", """    assign wb_done_CS  = 1'b0; assign wb_done_SL  = 1'b1; assign wb_done_PU  = 1'b0; assign wb_done_PD  = 1'b0;
+""")
+rep("""// macros, flip-flop C buffer) with the 4-wire serial bridge
+// (dla_serial_bridge) and exposes ONLY the user pins of the ACV padframe (11 signed-off + 7 LVDS),""",
+    """// macros, flip-flop C buffer) with the 4-wire serial bridge
+// (dla_serial_bridge) and the Mode B LVDS link (hs_link), and exposes ONLY the
+// user pins of the ACV padframe (11 signed-off + 7 LVDS),""")
+open(fn, "w").write(s)
+print("patched", fn)

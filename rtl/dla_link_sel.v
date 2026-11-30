@@ -2,9 +2,12 @@
 `default_nettype none
 
 // ============================================================================
-// dla_link_sel -- serial-link source select for the LVDS receiver integration
-// (handoff "Mode A": the three bridge inputs SCLK / MOSI / CS_N can come either
-// from the legacy CMOS pads or from the three lanes of the lvds_rx_x3 macro).
+// dla_link_sel -- host-link select for the LVDS receiver integration.
+// Since 2026-11-30 (Mode B): LINK_SEL = 0 selects the legacy CMOS 4-wire bridge,
+// LINK_SEL = 1 the Mode B LVDS link (rtl/hs_link.v), which lvds_active enables;
+// in Mode B the bridge sees CS_N high.  (Until then, "Mode A": the three bridge
+// inputs SCLK / MOSI / CS_N came from the receiver lanes.)  Logic unchanged, so
+// formal/dla_link_sel.sby still applies.
 //
 // LINK_SEL is a static strap from an input_cmos pad whose weak pull-down is
 // enabled, so an unbonded or undriven pad reads 0 = legacy CMOS pins.  It is

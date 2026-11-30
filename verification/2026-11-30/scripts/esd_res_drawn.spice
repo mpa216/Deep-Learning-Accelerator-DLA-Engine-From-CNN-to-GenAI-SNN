@@ -1,0 +1,14 @@
+* drawn resistor of secondary_ESD_m2.gds (ppolyf_u W 40 x L 10 um) vs schematic (W 16 x L 4)
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+Vd vdd 0 3.3
+Xl a 0 vdd ppolyf_u r_width=40u r_length=10u
+Xs b 0 vdd ppolyf_u r_width=16u r_length=4u
+Ia 0 a 1m
+Ib 0 b 1m
+.control
+op
+print v(a)*1000 v(b)*1000
+.endc
+.end

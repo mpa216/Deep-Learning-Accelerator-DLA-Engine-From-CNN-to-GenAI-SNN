@@ -1,0 +1,387 @@
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_as_sc_mcu7t3v3__dfsrtp_2".
+      763  6.2E+04   gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+        1    59.27   gf180mcu_as_sc_mcu7t3v3__dfxtn_2
+      635 3.76E+04   gf180mcu_as_sc_mcu7t3v3__dfxtp_2
+   Chip area for module '\dla_engine_chip': 386991.808000
+OpenSTA 3.1.0 defec0bda3 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+==== clocks
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                      40.00        0.00     20.00
+lclk                     10.00        0.00      5.00
+==== check_setup (unconstrained / unclocked / loops)
+Warning: There are 9 unconstrained endpoints.
+  LVDS_CSN_N
+  LVDS_CSN_P
+  LVDS_MOSI_N
+  LVDS_MOSI_P
+  LVDS_SCLK_N
+  LVDS_SCLK_P
+  u_bridge.mosi_sync[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D
+  u_bridge.sclk_sync[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D
+  u_link_sel.sync[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D
+==== worst SETUP clk -> clk
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+u_dla.c_bus[263]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)   39.32   25.67   13.65 (MET)
+
+==== worst HOLD  clk -> clk
+min_delay/hold group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[1].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    3.06    1.09   -1.98 (VIOLATED)
+
+==== worst SETUP lclk -> lclk
+max_delay/setup group lclk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+u_hs.u_rx.f_r\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.09    8.50    0.59 (MET)
+
+==== worst HOLD  lclk -> lclk
+min_delay/hold group lclk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+u_hs.lrst_n\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    0.21    0.55    0.34 (MET)
+
+==== worst SETUP lclk -> clk
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+MISO_OUT (output)                       2.00    1.06    0.94 (MET)
+
+==== worst HOLD  lclk -> clk
+No paths found.
+
+==== worst SETUP clk -> lclk
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+MISO_OUT (output)                       5.00    3.45    1.55 (MET)
+
+==== worst HOLD  clk -> lclk
+No paths found.
+
+==== worst lclk paths, full
+Startpoint: u_lvds/RX2_O (internal path startpoint clocked by lclk)
+Endpoint: u_hs.u_rx.f_r\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+          (rising edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          5.00    5.00   clock lclk (fall edge)
+                          0.00    5.00   clock network delay (propagated)
+                          3.50    8.50 ^ input external delay
+     1    0.01    0.00    0.00    8.50 ^ u_lvds/RX2_O (lvds_rx_x3)
+                  0.00    0.00    8.50 ^ u_hs.u_rx.f_r\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+                                  8.50   data arrival time
+
+                         10.00   10.00   clock lclk (rise edge)
+                          0.00   10.00   clock network delay (propagated)
+                         -0.50    9.50   clock uncertainty
+                          0.00    9.50   clock reconvergence pessimism
+                                  9.50 ^ u_hs.u_rx.f_r\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/CLK (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)
+                         -0.41    9.09   library setup time
+                                  9.09   data required time
+-----------------------------------------------------------------------------
+                                  9.09   data required time
+                                 -8.50   data arrival time
+-----------------------------------------------------------------------------
+                                  0.59   slack (MET)
+
+
+==== DDR capture from the receiver pins (setup and hold)
+Startpoint: u_lvds/RX1_O (internal path startpoint clocked by lclk)
+Endpoint: u_hs.u_rx.d_f\\gf180mcu_as_sc_mcu7t3v3__dfxtn_2
+          (falling edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock lclk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   3.50    3.50 v input external delay
+   0.00    3.50 v u_lvds/RX1_O (lvds_rx_x3)
+   0.00    3.50 v u_hs.u_rx.d_f\\gf180mcu_as_sc_mcu7t3v3__dfxtn_2/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)
+           3.50   data arrival time
+
+   5.00    5.00   clock lclk (fall edge)
+   0.00    5.00   clock network delay (propagated)
+  -0.50    4.50   clock uncertainty
+   0.00    4.50   clock reconvergence pessimism
+           4.50 v u_hs.u_rx.d_f\\gf180mcu_as_sc_mcu7t3v3__dfxtn_2/CLK (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)
+  -0.26    4.24   library setup time
+           4.24   data required time
+---------------------------------------------------------
+           4.24   data required time
+          -3.50   data arrival time
+---------------------------------------------------------
+           0.74   slack (MET)
+
+
+Startpoint: u_lvds/RX1_O (internal path startpoint clocked by lclk)
+Endpoint: u_hs.u_rx.d_r\\gf180mcu_as_sc_mcu7t3v3__dfxtp_2
+          (rising edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   5.00    5.00   clock lclk (fall edge)
+   0.00    5.00   clock network delay (propagated)
+   3.50    8.50 ^ input external delay
+   0.00    8.50 ^ u_lvds/RX1_O (lvds_rx_x3)
+   0.00    8.50 ^ u_hs.u_rx.d_r\\gf180mcu_as_sc_mcu7t3v3__dfxtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)
+           8.50   data arrival time
+
+  10.00   10.00   clock lclk (rise edge)
+   0.00   10.00   clock network delay (propagated)
+  -0.50    9.50   clock uncertainty
+   0.00    9.50   clock reconvergence pessimism
+           9.50 ^ u_hs.u_rx.d_r\\gf180mcu_as_sc_mcu7t3v3__dfxtp_2/CLK (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)
+  -0.25    9.25   library setup time
+           9.25   data required time
+---------------------------------------------------------
+           9.25   data required time
+          -8.50   data arrival time
+---------------------------------------------------------
+           0.75   slack (MET)
+
+
+Startpoint: u_lvds/RX1_O (internal path startpoint clocked by lclk)
+Endpoint: u_hs.u_rx.d_f\\gf180mcu_as_sc_mcu7t3v3__dfxtn_2
+          (falling edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   5.00    5.00   clock lclk (fall edge)
+   0.00    5.00   clock network delay (propagated)
+   1.50    6.50 v input external delay
+   0.00    6.50 v u_lvds/RX1_O (lvds_rx_x3)
+   0.00    6.50 v u_hs.u_rx.d_f\\gf180mcu_as_sc_mcu7t3v3__dfxtn_2/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)
+           6.50   data arrival time
+
+   5.00    5.00   clock lclk (fall edge)
+   0.00    5.00   clock network delay (propagated)
+   0.20    5.20   clock uncertainty
+   0.00    5.20   clock reconvergence pessimism
+           5.20 v u_hs.u_rx.d_f\\gf180mcu_as_sc_mcu7t3v3__dfxtn_2/CLK (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)
+   0.17    5.37   library hold time
+           5.37   data required time
+---------------------------------------------------------
+           5.37   data required time
+          -6.50   data arrival time
+---------------------------------------------------------
+           1.13   slack (MET)
+
+
+Startpoint: u_lvds/RX1_O (internal path startpoint clocked by lclk)
+Endpoint: u_hs.u_rx.d_r\\gf180mcu_as_sc_mcu7t3v3__dfxtp_2
+          (rising edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock lclk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.50    1.50 ^ input external delay
+   0.00    1.50 ^ u_lvds/RX1_O (lvds_rx_x3)
+   0.00    1.50 ^ u_hs.u_rx.d_r\\gf180mcu_as_sc_mcu7t3v3__dfxtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)
+           1.50   data arrival time
+
+   0.00    0.00   clock lclk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+           0.20 ^ u_hs.u_rx.d_r\\gf180mcu_as_sc_mcu7t3v3__dfxtp_2/CLK (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)
+   0.10    0.30   library hold time
+           0.30   data required time
+---------------------------------------------------------
+           0.30   data required time
+          -1.50   data arrival time
+---------------------------------------------------------
+           1.20   slack (MET)
+
+
+==== CDC endpoints lclk -> clk
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+MISO_OUT (output)                       2.00    1.06    0.94 (MET)
+u_hs.u_ctrl.frame_cnt[15]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    7.70    1.87 (MET)
+u_hs.u_ctrl.frame_cnt[14]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    7.64    1.94 (MET)
+u_hs.u_ctrl.frame_cnt[13]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    7.59    1.97 (MET)
+u_hs.u_ctrl.frame_cnt[12]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    7.35    2.21 (MET)
+u_hs.u_ctrl.frame_cnt[11]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    7.10    2.46 (MET)
+u_hs.u_ctrl.frame_cnt[10]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    6.87    2.69 (MET)
+u_hs.u_ctrl.frame_cnt[9]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    6.63    2.93 (MET)
+u_hs.u_ctrl.frame_cnt[8]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    6.40    3.16 (MET)
+u_hs.u_ctrl.frame_cnt[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    6.16    3.40 (MET)
+u_hs.u_ctrl.frame_cnt[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    5.93    3.64 (MET)
+u_hs.u_ctrl.frame_cnt[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    5.56    4.01 (MET)
+u_hs.u_ctrl.frame_cnt[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    5.45    4.11 (MET)
+u_hs.u_ctrl.len[10]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[11]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[12]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[13]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[14]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[15]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[8]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.len[9]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.30    4.27 (MET)
+u_hs.u_ctrl.frame_cnt[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    5.22    4.34 (MET)
+u_hs.u_ctrl.state[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.09    4.49 (MET)
+u_hs.u_ctrl.state[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.09    4.49 (MET)
+u_hs.u_ctrl.state[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    5.05    4.53 (MET)
+u_hs.u_ctrl.frame_cnt[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    4.99    4.58 (MET)
+u_hs.u_ctrl.state[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.96    4.62 (MET)
+u_hs.u_ctrl.crc[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.crc[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.95    4.63 (MET)
+u_hs.u_ctrl.frame_cnt[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    4.93    4.64 (MET)
+hs_rd_addr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.92    4.66 (MET)
+hs_rd_addr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.92    4.66 (MET)
+hs_rd_addr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.92    4.66 (MET)
+hs_rd_addr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.92    4.66 (MET)
+u_hs.u_ctrl.addr[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.90    4.68 (MET)
+u_hs.u_ctrl.addr[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.90    4.68 (MET)
+u_hs.u_ctrl.frame_cnt[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.56    4.77    4.79 (MET)
+u_hs.u_ctrl.crc_err_cnt[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.77    4.81 (MET)
+u_hs.u_ctrl.crc_err_cnt[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    4.89    4.81 (MET)
+u_hs.u_ctrl.tcrc[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.tcrc[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[8]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_addr[9]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_data[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+hs_wr_sel\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.75    4.83 (MET)
+u_hs.u_ctrl.crc_err_cnt[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.84    4.86 (MET)
+u_hs.u_ctrl.crc_err_cnt[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.83    4.87 (MET)
+u_hs.u_ctrl.crc_err_cnt[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.83    4.87 (MET)
+u_hs.u_ctrl.crc_err_cnt[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.83    4.87 (MET)
+u_hs.u_ctrl.crc_err_cnt[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.83    4.87 (MET)
+u_hs.u_ctrl.crc_err_cnt[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    4.68    4.90 (MET)
+u_hs.u_ctrl.addr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.67    4.91 (MET)
+u_hs.u_ctrl.addr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.67    4.91 (MET)
+u_hs.u_ctrl.addr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.67    4.91 (MET)
+u_hs.u_ctrl.addr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.67    4.91 (MET)
+u_hs.u_ctrl.addr[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.67    4.91 (MET)
+u_hs.u_ctrl.addr[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.67    4.91 (MET)
+u_hs.u_ctrl.st_crc\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    4.65    4.92 (MET)
+u_hs.u_ctrl.widx[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.63    4.95 (MET)
+u_hs.u_ctrl.widx[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.63    4.95 (MET)
+u_hs.u_ctrl.len[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.62    4.95 (MET)
+u_hs.u_ctrl.len[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.62    4.95 (MET)
+u_hs.u_ctrl.len[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.62    4.95 (MET)
+u_hs.u_ctrl.len[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    4.62    4.95 (MET)
+u_hs.u_ctrl.rd_status\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.69    5.00 (MET)
+u_hs.u_ctrl.len[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.60    5.09 (MET)
+u_hs.u_ctrl.len[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.60    5.09 (MET)
+u_hs.u_ctrl.len[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.60    5.09 (MET)
+u_hs.u_ctrl.len[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.60    5.09 (MET)
+hs_wr_en\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.61    4.36    5.25 (MET)
+u_hs.u_ctrl.st_fmt\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.43    5.27 (MET)
+u_hs.u_ctrl.st_busy\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    4.12    5.45 (MET)
+u_hs.u_ctrl.bidx[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.17    5.53 (MET)
+u_hs.u_ctrl.bidx[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    4.17    5.53 (MET)
+u_hs.u_ctrl.addr[8]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    4.03    5.54 (MET)
+u_hs.u_ctrl.addr[9]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    3.91    5.79 (MET)
+hs_start\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    3.60    6.09 (MET)
+u_hs.u_ctrl.cmd[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    3.30    6.28 (MET)
+u_hs.u_ctrl.cmd[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    3.30    6.28 (MET)
+u_hs.u_ctrl.cmd[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    3.30    6.28 (MET)
+u_hs.u_ctrl.cmd[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    3.30    6.28 (MET)
+u_hs.u_ctrl.stride4\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    3.30    6.28 (MET)
+u_hs.u_tx_fifo.wq1_rptr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    0.66    8.90 (MET)
+u_hs.u_rx_fifo.rq1_wptr[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    0.59    8.98 (MET)
+u_hs.ovf_sync[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.57    9.01 (MET)
+u_hs.u_rx_fifo.rq1_wptr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_rx_fifo.rq1_wptr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_rx_fifo.rq1_wptr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_rx_fifo.rq1_wptr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_tx_fifo.wq1_rptr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_tx_fifo.wq1_rptr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_tx_fifo.wq1_rptr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+
+==== CDC endpoints clk -> lclk
+max_delay/setup group path delay
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+MISO_OUT (output)                       5.00    3.45    1.55 (MET)
+u_hs.u_tx.sh[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.69    1.90    7.80 (MET)
+u_hs.u_tx.sh[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx.sh[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx.sh[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx.sh[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx.sh[5]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx.sh[6]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx.sh[7]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.70    1.84    7.85 (MET)
+u_hs.u_tx_fifo.rq1_wptr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    0.66    8.90 (MET)
+u_hs.u_rx_fifo.wq1_rptr[4]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.57    0.66    8.91 (MET)
+u_hs.u_rx_fifo.wq1_rptr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_rx_fifo.wq1_rptr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_rx_fifo.wq1_rptr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_rx_fifo.wq1_rptr[3]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_tx_fifo.rq1_wptr[0]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_tx_fifo.rq1_wptr[1]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+u_hs.u_tx_fifo.rq1_wptr[2]\\gf180mcu_as_sc_mcu7t3v3__dfsrtp_2/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.58    0.55    9.03 (MET)
+
+==== WNS / TNS
+wns max 0.00
+tns max 0.00
+worst slack min -1.98
+SYNTH_STA_EXIT 0

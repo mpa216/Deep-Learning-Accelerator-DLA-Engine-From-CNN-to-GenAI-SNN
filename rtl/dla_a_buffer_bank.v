@@ -14,6 +14,7 @@ module dla_a_buffer_bank #(
     input [ADDR_W-1:0]                 wr_addr,
     input signed [DATA_W-1:0]          wr_data,
     input [K_IDX_W-1:0]                rd_col,
+    input                              rd_en,     // read strobe: CEN low only when accessed (DIG-3)
     output reg signed [(N*DATA_W)-1:0] row_vector
 );
 
@@ -46,6 +47,7 @@ module dla_a_buffer_bank #(
                 dla_sram_1rw_256x8 u_sram (
                     .clk(clk),
                     .we(row_we),
+                    .re(rd_en),
                     .addr(sram_addr),
                     .wdata(wr_data[7:0]),
                     .rdata(sram_q_raw)

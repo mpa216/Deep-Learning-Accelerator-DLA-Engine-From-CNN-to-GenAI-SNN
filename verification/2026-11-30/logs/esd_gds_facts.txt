@@ -1,0 +1,65 @@
+====================================================================================================
+FILE /foss/designs/sscs-chipathon-2026-main/resources/Analog/secondary_ESD_m2.gds dbu 0.005
+TOP CELLS ['io_secondary_5p0']
+ALL CELLS ['diode_nd2ps_06v0_MV3SZ3$1$1', 'diode_pd2nw_06v0_5DG9HC$1$1', 'io_secondary_5p0', 'ppolyf_u_9H3LNU$1$1', 'via_dev$2$1$1']
+TOP io_secondary_5p0 bbox um: (-41.685, 0.000) - (37.810, 75.650)  size 79.495 x 75.650
+  layer  34/0    polys    56  merged area     2096.2 um2  
+  layer  36/0    polys    16  merged area     3211.7 um2  
+  layer  35/0    polys  1502  merged area      101.5 um2  
+  layer  33/0    polys  4218  merged area      204.2 um2  
+  layer  22/0    polys    30  merged area      984.7 um2  
+  layer  31/0    polys    30  merged area     1021.7 um2  
+  layer  32/0    polys    15  merged area      573.3 um2  
+  layer   0/0    polys     3  merged area      770.1 um2  
+  layer  21/0    polys     2  merged area     1084.9 um2  
+  layer  30/0    polys     1  merged area      440.8 um2  
+  layer  49/0    polys     1  merged area      405.6 um2  
+  layer 110/5    polys     1  merged area      400.0 um2  
+  layer  55/0    polys     2  merged area     1187.6 um2  
+  layer 204/0    polys     5  merged area      635.0 um2  
+  layer 115/5    polys     8  merged area      800.0 um2  
+  layer  36/10   polys     0  merged area        0.0 um2  TEXT VDD@(32.60,50.43) VSS@(-39.98,50.91) ASIG5V@(-3.77,0.97) to_gate@(-3.54,74.81)
+====================================================================================================
+FILE /foss/designs/sscs-chipathon-2026-main/resources/Analog/secondary_ESD_m3.gds dbu 0.005
+TOP CELLS ['io_secondary_5p0$1$2']
+ALL CELLS ['diode_nd2ps_06v0_MV3SZ3$1', 'diode_pd2nw_06v0_5DG9HC$1', 'io_secondary_5p0$1$2', 'ppolyf_u_9H3LNU$1']
+TOP io_secondary_5p0$1$2 bbox um: (-37.690, -19.570) - (53.040, 61.200)  size 90.730 x 80.770
+  layer  34/0    polys    70  merged area     1898.8 um2  
+  layer  33/0    polys  4218  merged area      204.2 um2  
+  layer  22/0    polys    30  merged area      984.7 um2  
+  layer  31/0    polys    30  merged area     1021.7 um2  
+  layer  32/0    polys    15  merged area      573.3 um2  
+  layer  55/0    polys     2  merged area     1187.6 um2  
+  layer 204/0    polys     5  merged area      635.0 um2  
+  layer   0/0    polys     3  merged area      770.1 um2  
+  layer 115/5    polys     8  merged area      800.0 um2  
+  layer  21/0    polys     2  merged area     1084.9 um2  
+  layer  30/0    polys     1  merged area      440.8 um2  
+  layer  49/0    polys     1  merged area      405.6 um2  
+  layer 110/5    polys     1  merged area      400.0 um2  
+  layer  36/0    polys    33  merged area     1710.1 um2  
+  layer  35/0    polys  1667  merged area      112.7 um2  
+  layer  42/0    polys    16  merged area     2723.5 um2  
+  layer  38/0    polys  1156  merged area       78.1 um2  
+====================================================================================================
+FILE /foss/designs/sscs-chipathon-2026-main/resources/Integration/Chipathon2025_pads/magic/secondary_ESD.gds dbu 0.001
+TOP CELLS ['io_secondary_5p0']
+ALL CELLS ['diode_nd2ps_06v0_MV3SZ3', 'diode_pd2nw_06v0_5DG9HC', 'io_secondary_5p0', 'ppolyf_u_9H3LNU']
+TOP io_secondary_5p0 bbox um: (-36.000, -24.150) - (39.650, 61.200)  size 75.650 x 85.350
+  layer  21/0    polys     2  merged area     1084.9 um2  
+  layer  22/0    polys    30  merged area      984.7 um2  
+  layer  32/0    polys    15  merged area      573.3 um2  
+  layer  31/0    polys    30  merged area     1021.7 um2  
+  layer  30/0    polys     1  merged area      440.8 um2  
+  layer  33/0    polys  4218  merged area      204.2 um2  
+  layer  34/0    polys    64  merged area     4480.1 um2  
+  layer   0/0    polys     3  merged area      770.1 um2  
+  layer  49/0    polys     1  merged area      405.6 um2  
+  layer 110/5    polys     1  merged area      400.0 um2  
+  layer 204/0    polys     5  merged area      635.0 um2  
+  layer  55/0    polys     2  merged area     1187.6 um2  
+  layer 115/5    polys     8  merged area      800.0 um2  
+  layer  35/0    polys  1040  merged area       70.3 um2  
+  layer  36/0    polys    15  merged area     3573.4 um2  
+  layer  36/10   polys     0  merged area        0.0 um2  TEXT ASIG5V@(38.48,14.88) to_gate@(-33.55,16.35)
+  layer  34/10   polys     0  merged area        0.0 um2  TEXT VDD@(-35.84,59.59) VSS@(-33.54,-22.25)

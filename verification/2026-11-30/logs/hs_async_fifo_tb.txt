@@ -1,0 +1,7 @@
+  AW=4 write 10.0 ns / read 40.0 ns: 3000 words, full seen 1, empty seen mid-run 0, errors so far 0
+  AW=4 write 9.7 ns / read 40.3 ns: 3000 words, full seen 1, empty seen mid-run 0, errors so far 0
+  AW=3 write 40.0 ns / read 10.0 ns: 3000 words, full seen 0, empty seen mid-run 1, errors so far 0
+  AW=3 write 40.3 ns / read 19.7 ns: 3000 words, full seen 1, empty seen mid-run 1, errors so far 0
+  AW=4 write 20.0 ns / read 20.7 ns: 3000 words, full seen 1, empty seen mid-run 0, errors so far 0
+PASS: hs_async_fifo, 15000 words through 5 clock pairs, no loss / duplication / reorder
+tb/hs_async_fifo_tb.sv:39: $finish called at 782575000 (1ps)

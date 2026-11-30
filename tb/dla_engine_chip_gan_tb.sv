@@ -23,6 +23,10 @@
 // A PASS proves the taped-out pads -> serial bridge -> 8 SRAM macros + PE array
 // + flip-flop C -> host chain reproduces the whole image.
 //
+// +define+LVDS_LINK is the Mode A link (LVDS lanes as SCLK/MOSI/CS_N); it runs only on the
+// Mode A RTL/netlist. Since 2026-11-30 the chip has Mode B: use tb/dla_engine_chip_gan_b4_tb.sv
+// (+define+MODEB, batch 4 or +define+BATCH1). Without the define this test is the CMOS
+// bridge, batch 1, and still passes cycle-identically.
 // Run RTL (fast, de-risk):    rtl/dla_engine_chip.sv + rtl/*.v/.sv (no -DSYNTHESIS)
 // Run GLS (the real ask):     verilog/dla_engine_chip.nl.v + behavioral SRAM + AS cells
 //                             (no -DSYNTHESIS, do NOT add rtl/*.v -- name collision)

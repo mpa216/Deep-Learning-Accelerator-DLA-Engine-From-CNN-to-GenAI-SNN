@@ -72,6 +72,9 @@ tb/uvm/results.xml
 # SymbiYosys work dirs (regenerate with formal/run_formal.sh; the .sby + props are tracked)
 formal/dla_controller/
 formal/dla_serial_bridge/
+formal/dla_link_sel*/
+formal/hs_async_fifo*/
+formal/hs_ctrl*/
 
 # Personal (non-chip) application material kept alongside the repo, not in its history
 answers.txt

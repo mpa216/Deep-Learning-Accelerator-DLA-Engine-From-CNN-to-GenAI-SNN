@@ -1,0 +1,21 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 24
+cover: mode cover
+cover: depth 24
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal hs_ctrl.v
+read -formal hs_ctrl_props.sv
+prep -top hs_ctrl_props
+
+[files]
+../rtl/hs_ctrl.v
+hs_ctrl_props.sv

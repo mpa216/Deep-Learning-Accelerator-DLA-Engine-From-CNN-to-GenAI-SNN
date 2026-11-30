@@ -1,0 +1,57 @@
+* ESD study part 2 (2026-11-30): clamp level and leakage, organizers' io_secondary_5p0 versus the receiver's own lvds_esd2.
+* 1) the organizers' own test (examples/pads_simulation io_secondary_*_DC_tb): pad side swept -10 V .. +10 V through 1 kohm,
+*    VDD 3.3 V: voltage left at the receiver gate node for  M = receiver's stage only,  OM = organizers' cell + receiver's stage
+*    (a slow, current-limited overstress only -- NOT an HBM/CDM qualification: the PDK diode models carry no ESD calibration)
+* 2) input leakage at 125 C, 3.6 V, input at 0.05 V and 2.4 V (the receiver spec: <= 20 uA, TIA-644 4.2.1)
+.option wnflag=1
+.param sw_stat_global=0 sw_stat_mismatch=0 mc_skew=3 res_mc_skew=3 cap_mc_skew=3 fnoicor=0
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.option rshunt=1e11
+
+.subckt org_esd_5p0 VDD to_gate ASIG VSS
+XR1 to_gate ASIG VDD ppolyf_u r_width=16e-6 r_length=4e-6
+D2 VSS to_gate diode_nd2ps_06v0 area='10u*10u' pj='2*10u+2*10u' m=4
+D1 to_gate VDD diode_pd2nw_06v0 area='10u*10u' pj='2*10u+2*10u' m=4
+.ends
+* the receiver's own stage, as in macros/lvds_rx_x3/spice/lvds_rx_x3.spice (lvds_esd2)
+.subckt mac_esd A B VDD VSS
+XRESD A B VDD ppolyf_u r_width=5u r_length=1.8u
+DDESD_H B VDD diode_pd2nw_03v3 area=40p pj=26u
+DDESD_L VSS B diode_nd2ps_03v3 area=40p pj=26u
+.ends
+
+Vdd vdd 0 3.3
+Vin src 0 0
+R1 src pm_a 1k
+VaM pm_a pm 0
+XM pm gm vdd 0 mac_esd
+R2 src po_a 1k
+VaO po_a po 0
+XO vdd mid po 0 org_esd_5p0
+XOM mid go vdd 0 mac_esd
+
+.control
+set temp = 27
+dc Vin -10 10 0.05
+meas dc gm_max MAX v(gm)
+meas dc gm_min MIN v(gm)
+meas dc go_max MAX v(go)
+meas dc go_min MIN v(go)
+meas dc mid_max MAX v(mid)
+meas dc im_max MAX i(Vin)
+print gm_max gm_min go_max go_min mid_max
+* the current the RECEIVER'S small diodes carry at +10 V: alone vs behind the organizers' cell
+let i_m  = (v(pm) - v(gm)) / 151.4
+let i_om = (v(mid) - v(go)) / 151.4
+meas dc iM_10  FIND i_m  AT=10
+meas dc iOM_10 FIND i_om AT=10
+print iM_10 iOM_10
+* leakage: 125 C, VDD 3.6 V, input at the TIA-644 extremes (ammeters VaM / VaO)
+set temp = 125
+alter Vdd dc = 3.6
+dc Vin 0.05 2.4 2.35
+print i(VaM) i(VaO)
+.endc
+.end

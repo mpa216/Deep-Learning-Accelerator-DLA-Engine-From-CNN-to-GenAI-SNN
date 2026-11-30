@@ -70,6 +70,11 @@ VERILOG_FILES:
   - dir::../rtl/dla_serial_bridge.v
   - dir::../rtl/dla_link_sel.v          # LVDS: strap synchroniser + receiver wake timer
   - dir::../rtl/lvds_rx_x3.v            # LVDS: hard macro (SYNTHESIS -> (* blackbox *))
+  - dir::../rtl/hs_async_fifo.v         # MODE B (2026-11-30): dual-clock FIFOs
+  - dir::../rtl/hs_ddr_rx.v             # MODE B: DDR deserialiser (LCLK domain)
+  - dir::../rtl/hs_tx.v                 # MODE B: MISO serialiser (LCLK domain)
+  - dir::../rtl/hs_ctrl.v               # MODE B: frame controller (clk domain)
+  - dir::../rtl/hs_link.v               # MODE B: link wrapper + resets
   - dir::../rtl/dla_engine_chip.sv
 
 # Force the `ifdef SYNTHESIS` branch so the A/B SRAMs elaborate as
@@ -79,6 +84,17 @@ VERILOG_DEFINES:
 
 CLOCK_PORT: clk
 CLOCK_PERIOD: 40
+# MODE B (2026-11-30): two clocks -- clk and the forwarded LVDS clock on u_lvds/RX0_O (100 MHz worst
+# case) -- so the default single-clock SDC no longer describes the design.  Both PnR and sign-off read
+# the hand-written constraints (bounded clock-domain crossings, DDR source-synchronous inputs).
+# Open items for the re-harden run (NOT yet run; owner go-ahead pending, verification/2026-11-30):
+#   * confirm CTS builds a tree for lclk from the macro pin (else hand-place a clkbuff root after RX0_O);
+#   * the SRAM CEN pins now carry logic and need ~2 ns of hold repair (pre-layout STA, ss corner);
+#   * review finding PHY-7: long SRAM address nets breach max_transition -- consider wire-length repair;
+#   * optional: six io_secondary_5p0 ESD cells (organizers' resource) between the LVDS pins and u_lvds;
+#   * export with EXPORT=1 bash lvds/build_acv_lvds_connected.sh <tag> (gds + nl + powered pnl).
+PNR_SDC_FILE: dir::../constraints/dla_engine_chip_modeb.sdc
+SIGNOFF_SDC_FILE: dir::../constraints/dla_engine_chip_modeb.sdc
 
 # --- Pre-hardened GF180 SRAM macro (foundry views) ---------------------------
 # EIGHT instances (4 A-rows + 4 B-cols), each 301.30 (W) x 224.93 (H) um.  Note

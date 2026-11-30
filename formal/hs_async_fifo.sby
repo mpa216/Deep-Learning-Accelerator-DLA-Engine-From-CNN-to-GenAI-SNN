@@ -1,0 +1,23 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+
+cover: mode cover
+cover: depth 30
+multiclock on
+
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+
+[script]
+read -formal hs_async_fifo.v
+read -formal hs_async_fifo_props.sv
+prep -top hs_async_fifo_props
+
+[files]
+../rtl/hs_async_fifo.v
+hs_async_fifo_props.sv

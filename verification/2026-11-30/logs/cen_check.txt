@@ -1,0 +1,38 @@
+######## new
+      1 row 3: got -23021 matches expected (ACV chip top)
+      1 row 2: got -36996 matches expected (ACV chip top)
+      1 row 1: got 59877 matches expected (ACV chip top)
+      1 row 0: got -34139 matches expected (ACV chip top)
+      1 PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge)
+>> new rc=0
+######## old_cen_tied_low
+      1 Mismatch at row 3: got x expected -23021
+      1 Mismatch at row 2: got x expected -36996
+      1 Mismatch at row 1: got x expected 59877
+      1 Mismatch at row 0: got x expected -34139
+      1 FAIL: 4 row mismatches
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[3].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[2].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[1].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[0].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[3].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[2].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+      1 ERROR: SRAM dla_engine_chip_tb.dut.u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[1].u_sram.u_sram accessed at 5000 with CEN never high (vendor: not operational)
+>> old_cen_tied_low rc=1
+######## vendor_new
+      8 -------- MESSAGE: CEN is just reset, memory is operational ---------
+      1 row 3: got -23021 matches expected (ACV chip top)
+      1 row 2: got -36996 matches expected (ACV chip top)
+      1 row 1: got 59877 matches expected (ACV chip top)
+      1 row 0: got -34139 matches expected (ACV chip top)
+      1 PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge)
+>> vendor_new rc=0
+######## vendor_old_cen_tied_low
+      8 -------- WARNING: CEN is not reset, memory is not operational ---------
+      1 Mismatch at row 3: got 19 expected -23021
+      1 Mismatch at row 2: got -4 expected -36996
+      1 Mismatch at row 1: got -27 expected 59877
+      1 Mismatch at row 0: got -127 expected -34139
+      1 FAIL: 4 row mismatches
+>> vendor_old_cen_tied_low rc=1
+CEN_CHECK_EXIT 0

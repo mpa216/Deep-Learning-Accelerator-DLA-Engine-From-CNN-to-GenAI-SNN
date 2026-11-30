@@ -19,6 +19,27 @@ serial host bridge.
 > [`signoff/A56_lvds_phase3/`](signoff/A56_lvds_phase3/), record in
 > [`analog/lvds_rx/LVDS_INTEGRATION.md`](analog/lvds_rx/LVDS_INTEGRATION.md), details in section VIII.
 
+> **Revision 2026-11-30 (branch `lvds-mode-b`): Mode B, batch 4, CEN fix — RTL verified, layout NOT yet
+> rebuilt.** `gds/` and `verilog/` on this branch are still the Mode A layout of record (`acv_lvds7b`);
+> the re-harden is the next, owner-approved step.
+> - **Mode B LVDS link** replaces Mode A on the same seven pins: lane 0 carries the host's forwarded
+>   clock (50–100 MHz), lane 1 DDR data (100–200 Mb/s), lane 2 a frame marker; burst writes, START and
+>   burst C reads (on MISO at the LCLK rate) through two dual-clock FIFOs (`rtl/hs_*.v`). Record:
+>   [`analog/lvds_rx/MODE_B_LINK.md`](analog/lvds_rx/MODE_B_LINK.md).
+> - **Batch 4**: B's four columns now hold four images, so each weight tile serves four images
+>   (`tb/dla_engine_chip_gan_b4_tb.sv`, goldens `scripts/gen_g300_batch4_assets.py`). The chip always had
+>   the four columns; until now every host program used column 0 only. (The four-image batching in
+>   `Papers/APIC_Paper_GAN` belongs to the separate 13-macro chip on `experimental/gan-full-flow`,
+>   which does not fit the ACV block.)
+> - **Time per image** (simulated, 25 MHz core): 1.733 s today → 0.445 s (batch 4, CMOS link) →
+>   18.4 ms (Mode B 200 Mb/s, batch 1) → **4.76 ms (Mode B 200 Mb/s, batch 4), 364× faster**.
+> - **SRAM CEN fix** (review DIG-3): CEN was tied low; the vendor model then reports "memory is not
+>   operational" and computes wrong results, which the old wiring reproduces. CEN now goes low only on
+>   cycles that read or write; it passes on the vendor model and on a stricter project model, and
+>   removes the always-on SRAM power (135 of 146 mW).
+> - Pad options: `CS_N` pull-up, `rst_n` pull-down, Schmitt SCLK/MOSI/CS_N, slow slew on the status pins.
+> - Evidence: [`verification/2026-11-30/`](verification/2026-11-30/) (logs, data, scripts).
+
 The **all-digital version** (11 pad terminals; commit `9be761d`, the submission on `main` until the LVDS merge) is **signed off** — Magic DRC = 0,
 the PDK's KLayout foundry deck = 0 (598 rules, plus antenna), Netgen LVS "Circuits match uniquely",
 XOR = 0, **antenna = 0**, and 9-corner timing closure at 25 MHz on a single 3.3 V supply (setup
@@ -285,7 +306,10 @@ levels — RTL, pad-level (through the serial bridge), and post-layout gate-leve
 | `chip_core_dla_tb` | Pad-level | Serial bridge → DLA, driven exactly like an external host |
 | `dla_engine_top_gls_tb` | **Gate-level** | The routed Stage-1 netlist (`.nl.v`) vs the d3004n4 goldens |
 | `dla_engine_chip_gan_tb` | Pad-level + **Gate-level** | **Full 784-px GAN image driven through the serial bridge** — bit-exact at RTL *and* on the hardened netlist |
-| `dla_engine_chip_lvds_tb` | Pad-level + **Gate-level** | LVDS version: d3004n4 over CMOS, then LVDS, then CMOS on one chip, the unused link driven with garbage or floating; link-switch timing — 12/12 bit-exact at RTL and on the routed netlist |
+| `dla_engine_chip_lvds_tb` | Pad-level + **Gate-level** | **Mode A** (superseded 2026-11-30; runs on the Mode A RTL and the committed Mode A netlist only): d3004n4 over CMOS, then LVDS, then CMOS on one chip — 12/12 bit-exact at RTL and on the routed netlist |
+| `dla_engine_chip_modeb_tb` | Pad-level (RTL) | **Mode B**: CMOS fallback, ID/training word, all 16 C words at 200 and 100 Mb/s with jitter, STRIDE4, bad CRC, write while busy, gated LCLK, FIFO overflow detector, switch back — 29/29 checks |
+| `dla_engine_chip_gan_b4_tb` | Pad-level (RTL) | **Four GAN images per batch** over Mode B (200 / 100 Mb/s) or the CMOS bridge, 3,136/3,136 pixels bit-exact; `+define+BATCH1` for one image; prints the time per image |
+| `hs_async_fifo_tb` + `formal/hs_*.sby` | RTL + formal | Mode B FIFO against a scoreboard (5 clock pairs); FIFO safety proven for every clock interleaving (PDR); controller interlocks and "START only after a good CRC" proven (k-induction) |
 
 The full-GAN pipeline test also runs at gate level (`-DGLS`), rendering the complete MNIST
 digit through the routed netlist bit-exactly (~11 min) — closing the gap between "RTL matches
@@ -465,9 +489,12 @@ possible in this open toolset — a library, not a toolset, limitation. Function
 routed netlist is covered by zero-delay GLS instead.
 
 The **submission** files (`info.yaml`, `lvs_config.json`, `gds/dla_engine_chip.gds`,
-`verilog/dla_engine_chip.nl.v`) are the LVDS version: 18 pins in `info.yaml`, and
-`lvs_config.json` also lists the receiver's SPICE (`macros/lvds_rx_x3/spice/lvds_rx_x3.spice`, the
-netlist its layout matched in strict LVS). The signed-off all-digital chip's files are at commit `9be761d`. Predecessors are
+`verilog/dla_engine_chip.nl.v`, `verilog/dla_engine_chip.pnl.v`) are the LVDS version: 18 pins in
+`info.yaml`; `lvs_config.json` names the **powered** netlist `dla_engine_chip.pnl.v` — the one Netgen
+LVS matched, with every cell and both macros wired to DVDD/DVSS (until 2026-11-30 it named the
+unpowered `nl.v`, which suits simulation only) — and also lists the receiver's SPICE
+(`macros/lvds_rx_x3/spice/lvds_rx_x3.spice`, the netlist its layout matched in strict LVS).
+`EXPORT=1 bash lvds/build_acv_lvds_connected.sh <tag>` copies the GDS, `nl.v` and `pnl.v` of one run together. The signed-off all-digital chip's files are at commit `9be761d`. Predecessors are
 preserved for reference: the nine-macro *tiny* chip (`config_tiny1.yaml` → `c9_tiny1`) and the
 eleven-macro chip with its full Stage-2 padring (`chip_top`, chip-level LVS 0 over 71,668 devices, on
 the `main-eleven-macro` branch).
