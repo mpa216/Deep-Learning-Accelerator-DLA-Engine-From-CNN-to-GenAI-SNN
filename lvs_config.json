@@ -26,7 +26,7 @@
 		"$UPRJ_ROOT/macros/lvds_rx_x3/spice/lvds_rx_x3.spice"
 	],
 	"LVS_VERILOG_FILES": [
-		"$UPRJ_ROOT/verilog/dla_engine_chip.nl.v"
+		"$UPRJ_ROOT/verilog/dla_engine_chip.pnl.v"
 	],
 	"LAYOUT_FILE": "$UPRJ_ROOT/gds/$TOP_LAYOUT.gds"
 }

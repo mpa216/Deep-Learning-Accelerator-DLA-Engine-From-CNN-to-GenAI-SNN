@@ -45,3 +45,15 @@ librelane "$CFG" --run-tag "$TAG" --from Magic.StreamOut \
     -e nl="$(realpath "$FILL"/dla_engine_chip.nl.v)" "${EXTRA[@]}"
 
 echo "Done. Power-connected views in $RUN/final/ (gds/def/nl)."
+
+# 4) EXPORT=1: copy the submission views of THIS run to the repo root, all three from the same run:
+#    gds/dla_engine_chip.gds, verilog/dla_engine_chip.nl.v (unpowered, for gate-level simulation) and
+#    verilog/dla_engine_chip.pnl.v = the powered netlist Netgen LVS matched (named by lvs_config.json for
+#    the organizers' integrated LVS; review finding PHY-2: it used to name the unpowered nl.v).
+if [ "${EXPORT:-0}" = 1 ]; then
+    cp "$RUN/final/gds/dla_engine_chip.gds" ../gds/dla_engine_chip.gds
+    cp "$FILL/dla_engine_chip.nl.v"         ../verilog/dla_engine_chip.nl.v
+    cp "$FILL/dla_engine_chip.pnl.v"        ../verilog/dla_engine_chip.pnl.v
+    sha256sum ../gds/dla_engine_chip.gds ../verilog/dla_engine_chip.nl.v ../verilog/dla_engine_chip.pnl.v
+    echo "Exported $TAG to gds/ and verilog/."
+fi

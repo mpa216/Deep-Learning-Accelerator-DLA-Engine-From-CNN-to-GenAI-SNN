@@ -428,7 +428,7 @@ version) has no keep-out: its block ends at 1620 µm, before pad N17.
 **Open questions for the organizers (raised on the A56 GitHub issue; nothing flagged by the audit).**
 The submission uses the auditor's DEF exactly as issued (2026-08-31) — pin order `clk, rst_n, SCLK,
 MOSI, CS_N, MISO, busy, done, wb_done, DVDD, DVSS` on slots W12…W22 — and we are not changing it
-unilaterally. Two items are noted here as concerns until the organizers confirm:
+unilaterally. Two items were noted here as concerns; the first is now answered:
 
 1. **First pin / "ground first".** Pin 1 lands on **W12**, the first pad of the NW quadrant — and in
    our layout that is **`clk`**. The history:
@@ -446,12 +446,15 @@ unilaterally. Two items are noted here as concerns until the organizers confirm:
      connection"*.
 
    The generator does not enforce ground-first for ACV and the audit (names/counts) passes. The
-   only risk is packaging: **if W12 is still down-bonded to the package ground, `clk` would be tied
-   to ground** (the die is not damaged — `clk` is an input-only `in_s` pad with pulls off — but it
-   could not be clocked). If the organizers require ground-first, the fix is the order
-   `[DVSS, clk, …, wb_done, DVDD]` (signals back on W13–W21, where the earlier `e1fe9cf` layout
-   already closed), a regenerated DEF and one re-harden; `connect_power.py` already handles a DVSS
-   pad at W12 whose lower fingers overhang the ring end.
+   only risk was packaging: if W12 were still down-bonded to the package ground, `clk` would be tied
+   to ground.
+
+   **Answered (2026-11-30, organizer reply on the A56 thread):** *"I don't think Chipathon 2025 had
+   ACV blocks, or from any of the bonding diagrams I saw, any down-bonded pins (I may be wrong,
+   though). As for the 2026 chips, there is no down-bonding planned."* So W12 is an ordinary signal
+   pad on this shuttle and `clk` stays on W12; no pin-order change and no re-harden for this item.
+   (Had the answer been the other way, the fix would have been the order `[DVSS, clk, …, wb_done,
+   DVDD]` and one re-harden.)
 2. **Dummy fill / density.** The block carries no dummy metal, so whole-die metal-coverage rules
    (M1.4–M5.4, MT.3: > 30 %) read 14.5–28 % on the block alone. We assume fill is inserted at chip
    integration; to be confirmed.

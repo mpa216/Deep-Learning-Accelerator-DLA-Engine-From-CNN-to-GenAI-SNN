@@ -74,8 +74,9 @@ project:
 # pin 1 lands on slot W12 (bottom of the west edge), then upward. Every control
 # pin (<name>_PU/_PD/_CS/_SL/_IE/_OE) is tied in rtl/dla_engine_chip.sv.
 # NOTE: the template comment says "the first pin must be a ground connection";
-# the Week-37 (2026-09-11) slides strike that rule through. Kept as-is (matches the
-# audited DEF/GDS) pending the organizers' answer -- see README "Open question".
+# the Week-37 (2026-09-11) slides strike that rule through, and the organizers
+# answered on 2026-11-30 that no down-bonding is planned for the 2026 chips, so
+# clk on W12 is an ordinary signal pad (README "Open questions", item 1).
 # DVDD/DVSS reach the block PDN through the in-margin power-pin connector welded
 # at the die edge (librelane/connect_power.py).
 # ======================================================

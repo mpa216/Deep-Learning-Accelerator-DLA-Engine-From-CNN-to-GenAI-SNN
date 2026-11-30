@@ -315,8 +315,8 @@ footer b{color:var(--ink-soft)}
 
   <div class="idstrip">
     <span class="pill"><b>dla_engine_chip</b> · A56 / ACV block</span>
-    <span class="pill">1675 × 1110 µm · GF180MCU</span>
-    <span class="pill">single-supply 3.3 V · ≤25 MHz</span>
+    <span class="pill">1620 × 1110 µm · GF180MCU</span>
+    <span class="pill">single-supply 3.3 V · core ≤25 MHz · LVDS ≤200 Mb/s</span>
     <span class="pill">INT8 MNIST-GAN accelerator</span>
     <span class="pill ok">self-classified EAR99</span>
   </div>
@@ -330,6 +330,13 @@ footer b{color:var(--ink-soft)}
     inference accelerator (~0.8 GOP/s) with <b>no</b> RF/mmWave, encryption, floating-point, ≥32-bit
     ALU, processor core, quantum content, or military design intent. Self-classified
     <span class="eccn">EAR99</span>.</p>
+    <p><b>Revision 2026-11-30 (Mode B).</b> The chip now has a 3-lane LVDS host link (TIA/EIA-644-style
+    line receivers; forwarded clock ≤100 MHz, data ≤200 Mb/s per lane) next to the CMOS serial link, the
+    block is 1.620 × 1.110 mm, and the SRAMs are clock-enabled only when used (power below ~150 mW).
+    The classification does not change: an LVDS line receiver is baseband digital signalling, not an
+    ADC, DAC, RF or telecommunications item. Answers 1a, 1b-i, 1b-ii, 1b-iv, 1c, 7, 13, 14 and 17 below
+    are updated; the updated form is <span class="mono">Export_Control_GF_Rev8.2_ModeB_UNSIGNED.docx</span>
+    and must be <b>reviewed and re-signed</b> (the 2026-11-03 signed form describes the all-digital chip).</p>
     <p>Two answers are deliberately <b>Yes</b> and honest: <b>EC 12</b> — the physical chip <i>is</i>
     subject to the EAR (as <span class="eccn">EAR99</span>); and <b>EC 7</b> — it genuinely <i>is</i>
     a fixed-function ASIC (disclosed; the “for other equipment” clause is not met, so the outcome
@@ -401,17 +408,17 @@ footer b{color:var(--ink-soft)}
     <div class="qa">
       <div class="qa-head"><span class="qid">GF EC 1a</span></div>
       <p class="qtext">Briefly describe the product/chiplet/structure and its final end use.</p>
-      <div class="ans-block"><span class="lbl">Enter</span>The product (top cell <span class="mono">dla_engine_chip</span>) is a GlobalFoundries GF180MCU (180 nm) fixed-function digital ASIC: a 16-element (4×4) output-stationary INT8 multiply-accumulate inference accelerator with eight 256×8 on-chip SRAM operand buffers, accessed over a 4-wire synchronous serial host interface (SCLK/MOSI/CS_N/MISO). It is a single-supply 3.3 V, fully static device (DC to ~25 MHz, ~125 mW, ~0.4 GMAC/s INT8) with no processor core, no floating-point unit, no ≥32-bit ALU, no RF/wireless, and no cryptography. Its sole final end use is an educational, open-source (Apache-2.0) demonstration of on-chip machine-learning inference: running a small pretrained MNIST handwritten-digit GAN generator to render 28×28 images. Manufactured samples are returned to the design team for laboratory-bench evaluation driven by a 3.3 V MCU/FPGA host and are not incorporated into any commercial product or end item.</div>
+      <div class="ans-block"><span class="lbl">Enter</span>The product (top cell <span class="mono">dla_engine_chip</span>) is a GlobalFoundries GF180MCU (180 nm) fixed-function digital ASIC with one small mixed-signal input block: a 16-element (4×4) output-stationary INT8 multiply-accumulate inference accelerator with eight 256×8 on-chip SRAM operand buffers, accessed either over a 4-wire synchronous serial host interface (SCLK/MOSI/CS_N/MISO, 3.3 V CMOS) or over a 3-lane LVDS host link (TIA/EIA-644-style differential line receivers built from standard 3.3 V transistors: one forwarded-clock lane up to 100 MHz and two lanes of data and framing at up to 200 Mb/s; baseband digital signalling, no RF). It is a single-supply 3.3 V, fully static device (core DC to ~25 MHz, below ~150 mW, ~0.4 GMAC/s INT8) with no processor core, no floating-point unit, no ≥32-bit ALU, no ADC or DAC, no RF/wireless, and no cryptography. Its sole final end use is an educational, open-source (Apache-2.0) demonstration of on-chip machine-learning inference: running a small pretrained MNIST handwritten-digit GAN generator to render 28×28 images. Manufactured samples are returned to the design team for laboratory-bench evaluation driven by a 3.3 V MCU/FPGA host and are not incorporated into any commercial product or end item.</div>
       <p class="why">States the exact device type, benign parameters and demonstration-only end use — the facts that support the EAR99 self-classification.</p>
     </div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 1b-i</span> <span class="ans c-na">N/A</span></div>
       <p class="qtext">Peak saturated power output.</p>
-      <p class="why">Baseband digital ASIC — no RF/amplifier output stage. (DC power ~125 mW, but there is no saturated RF output power.)</p></div>
+      <p class="why">Baseband digital ASIC with an LVDS line receiver — no RF/amplifier output stage and no transmitter of any kind. Enter <span class="mono">N/A - baseband digital ASIC with an LVDS line receiver; no RF output stage and no transmitter of any kind</span>.</p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 1b-ii</span> <span class="ans c-na">N/A</span></div>
       <p class="qtext">Operating frequency.</p>
-      <p class="why">This field targets an RF operating frequency. The device has only a static digital clock (DC to ~25 MHz); enter <span class="mono">N/A (digital clock ≤25 MHz)</span>.</p></div>
+      <p class="why">This field targets an RF operating frequency. The device has a static digital core clock (DC to ~25 MHz) and a baseband LVDS link (forwarded clock ≤100 MHz, data ≤200 Mb/s per lane); enter <span class="mono">N/A - no RF; core clock DC to 25 MHz; LVDS host link: forwarded clock up to 100 MHz, data up to 200 Mb/s per lane (baseband digital signalling)</span>.</p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 1b-iii</span> <span class="ans c-na">N/A</span></div>
       <p class="qtext">Fractional bandwidth.</p>
@@ -419,11 +426,11 @@ footer b{color:var(--ink-soft)}
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 1b-iv</span> <span class="ans c-na">N/A</span></div>
       <p class="qtext">Planar side length.</p>
-      <p class="why">A phased-array / monolithic-microwave dimension (3A001.b-type). Enter <span class="mono">N/A</span>; for reference only, the block outline is 1.675 × 1.110 mm.</p></div>
+      <p class="why">A phased-array / monolithic-microwave dimension (3A001.b-type). Enter <span class="mono">N/A</span>; for reference only, the block outline is 1.620 × 1.110 mm.</p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 1c</span> <span class="ans c-no">No</span></div>
       <p class="qtext">Is the product a millimeter-wave (mmWave) product (MMIC amplifier or discrete microwave transistor)?</p>
-      <p class="why">No RF, mmWave, radio, antenna or phase shifter of any kind — it is a DC-to-25 MHz digital accelerator. <b>This is the placeholder’s most important error to fix (currently Yes).</b></p></div>
+      <p class="why">No RF, mmWave, radio, antenna or phase shifter of any kind — it is a digital accelerator (core clock ≤25 MHz) with a baseband LVDS host link (≤200 Mb/s per lane). <b>This is the placeholder’s most important error to fix (currently Yes).</b></p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 1c-i … 1c-iv</span> <span class="ans c-na">N/A</span></div>
       <p class="qtext">mmWave follow-ups: graph URL, phase shifter, other-application, USML/ECCN control (+ details).</p>
@@ -453,7 +460,7 @@ footer b{color:var(--ink-soft)}
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 7</span> <span class="ans c-yes">Yes — disclosed</span></div>
       <p class="qtext">Is the product an ASIC or otherwise unalterably programmed/designed for a specific function for other equipment?</p>
-      <div class="ans-block"><span class="lbl">Detail — enter</span>Fixed-function INT8 multiply-accumulate inference accelerator ASIC (hardwired 4×4 MAC datapath, no programmable core). It is a standalone bench-evaluation device, not designed as a component for any specific other equipment, and performs no controlled function. Self-classified EAR99.</div>
+      <div class="ans-block"><span class="lbl">Detail — enter</span>Fixed-function INT8 multiply-accumulate inference accelerator ASIC (hardwired 4×4 MAC datapath, no programmable core) with a CMOS serial and an LVDS host interface. It is a standalone bench-evaluation device, not designed as a component for any specific other equipment, and performs no controlled function. Self-classified EAR99.</div>
       <p class="why">Answer honestly: it genuinely <i>is</i> a fixed-function ASIC. The “for other equipment” clause does not push it into a control category — it is a standalone eval die, not designed into any specific controlled equipment — so the net outcome stays EAR99. Being an ASIC is not, by itself, a controlling characteristic.</p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 8</span> <span class="ans c-no">No</span></div>
@@ -531,7 +538,7 @@ footer b{color:var(--ink-soft)}
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 13</span> <span class="ans c-no">No</span></div>
       <p class="qtext">Does the item meet or exceed the ECCN 3A090 performance parameters?</p>
-      <div class="ans-block"><span class="lbl">Detail — enter</span>Performance is ~0.4 GMAC/s (~0.8 GOP/s) INT8 from 16 MAC units at ≤25 MHz, all integer, with no floating point and no high-bandwidth interconnect — roughly six orders of magnitude below the 3A090 TPP threshold. Not an advanced-computing IC.</div>
+      <div class="ans-block"><span class="lbl">Detail — enter</span>Performance is ~0.4 GMAC/s (~0.8 GOP/s) INT8 from 16 MAC units at ≤25 MHz, all integer, with no floating point and no high-bandwidth interconnect (the LVDS host link carries at most 25 MB/s) — roughly six orders of magnitude below the 3A090 TPP threshold. Not an advanced-computing IC.</div>
       <p class="why">3A090 targets high-performance AI/compute ICs by Total Processing Performance (TPP ≥ 4800, or ≥ 1600 with performance density). 16 MACs × 25 MHz ≈ 8×10⁻⁴ INT8 TOPS ⇒ ~4800 / 8×10⁻⁴ ≈ <b>6 million×</b> below threshold. Clearly No. <b>Placeholder wrongly set to Yes — fix.</b></p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 13-i / 13-ii</span> <span class="ans c-na">N/A</span></div>
@@ -559,7 +566,7 @@ footer b{color:var(--ink-soft)}
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 17</span> <span class="ans c-pick">8542.31.0070</span></div>
       <p class="qtext">Harmonized System classification for your project.</p>
       <div class="ans-block"><span class="lbl">Select</span><b>8542.31.0070 — System on chip (SoCs)</b>. Alternative / fallback: <b>8542.31.0030 — Other</b> (same heading) if the organizer reads “SoC” strictly as requiring an embedded programmable CPU.</div>
-      <p class="why">A monolithic digital IC — a processor/controller combined with memories (heading 8542.31). Not a memory (8542.32), amplifier (8542.33), RF/converter (8542.39) or bare part (8542.9). It integrates compute + on-chip SRAM + serial interface + I/O ring on one die → SoC. The device has no programmable CPU core, so if “SoC” is read strictly, the “Other” suffix (.0030) applies. Either way it stays in 8542.31 (duty-free); the suffix is only a statistical distinction. Bit-width suffixes .0015/.0020/.0025 do <i>not</i> apply — those describe programmable-processor word length.</p></div>
+      <p class="why">A monolithic digital IC — a processor/controller combined with memories (heading 8542.31). Not a memory (8542.32), amplifier (8542.33), RF/converter (8542.39) or bare part (8542.9). It integrates compute + on-chip SRAM + CMOS and LVDS serial interfaces + I/O ring on one die → SoC. The device has no programmable CPU core, so if “SoC” is read strictly, the “Other” suffix (.0030) applies. Either way it stays in 8542.31 (duty-free); the suffix is only a statistical distinction. Bit-width suffixes .0015/.0020/.0025 do <i>not</i> apply — those describe programmable-processor word length.</p></div>
 
     <div class="qa"><div class="qa-head"><span class="qid">GF EC 18a</span> <span class="ans c-no">No</span></div>
       <p class="qtext">Military end use/user (or military-intelligence) connected with Belarus, Burma, Cambodia, China, Iraq, Nicaragua, Russia or Venezuela?</p>
@@ -704,7 +711,7 @@ footer b{color:var(--ink-soft)}
   <!-- ============ CHIP STATE ============ -->
   <section id="state">
     <div class="sec-h"><span class="num">▹</span><h2>Current chip state &amp; what still needs doing</h2></div>
-    <p class="sec-sub">Repo audit · A56 / ACV submission</p>
+    <p class="sec-sub">Repo audit · A56 / ACV submission (historical: the all-digital chip, September 2026; the Mode B revision is summarised under “Bottom line”)</p>
 
     <p class="lede" style="font-size:15.5px;margin-bottom:6px">The A56 / ACV submission is <b>signed off and pushed</b>. <span class="mono">dla_engine_chip</span>
     (eight-macro INT8 DLA + 4-wire serial bridge, 11 ACV pins) was re-hardened against the auditor’s
