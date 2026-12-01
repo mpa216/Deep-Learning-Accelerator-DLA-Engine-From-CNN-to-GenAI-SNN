@@ -1,0 +1,108 @@
+* rx_impact_asdrawn.spice -- the receiver-impact study of verification/2026-11-30 (esd_rx_impact.spice) re-run
+* with a third case C: the a56_sec_esd macro AS DRAWN (spice/a56_sec_esd.spice: ppolyf_u W 40 x L 10 um, the netlist
+* Magic's extraction matches) instead of the organizers' schematic sizing (W 16 x L 4 um, case B).
+* run inside apic_headless:  ngspice -b macros/a56_sec_esd/check/rx_impact_asdrawn.spice
+* ESD study (2026-11-30): the organizers' secondary-ESD cell (sscs-chipathon-2026 resources/Analog/secondary_ESD_m2.gds
+* = io_secondary_5p0: ppolyf_u W 16 x L 4 um + 4 x (10 x 10 um) diodes to VDD and to VSS, 6 V diodes) in FRONT of the
+* lvds_rx_x3 receiver (which keeps its own lvds_esd2 stage: 151 ohm + 40 um2 diodes).  Schematic netlist, tt 27 C 3.3 V.
+*   A  receiver alone (as built)        B  organizers' cell in front of each input
+* Line: ideal source -> 50 ohm -> pad node, 100 ohm termination across the pads (off-chip), VID 350 mV at the pads,
+* VIC 1.2 V, 200 Mb/s alternating (5 ns bits), 0.4 ns edges.
+* Measured: lane-0 propagation delay pad crossing -> RX0_O 50 %, output high / low widths (duty-cycle distortion).
+* run from the worktree root inside apic_headless:  ngspice -b verification/2026-11-30/scripts/esd_rx_impact.spice
+.option wnflag=1
+.param sw_stat_global=0 sw_stat_mismatch=0 mc_skew=3 res_mc_skew=3 cap_mc_skew=3 fnoicor=0
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.temp 27
+.option rshunt=1e11
+.include /foss/designs/.claude/worktrees/lvds-main-review/analog/lvds_rx/sizing/sizes.spice
+.include /foss/designs/.claude/worktrees/lvds-main-review/analog/lvds_rx/netlist/lvds_rx_core.spice
+.include /foss/designs/.claude/worktrees/lvds-main-review/macros/a56_sec_esd/spice/a56_sec_esd.spice
+
+.subckt org_esd_5p0 VDD to_gate ASIG VSS
+XR1 to_gate ASIG VDD ppolyf_u r_width=16e-6 r_length=4e-6
+D2 VSS to_gate diode_nd2ps_06v0 area='10u*10u' pj='2*10u+2*10u' m=4
+D1 to_gate VDD diode_pd2nw_06v0 area='10u*10u' pj='2*10u+2*10u' m=4
+.ends
+
+.param vdd=3.3 vic=1.2 vids=0.7 ui=5n tr=0.4n
+Vdd vdd 0 PWL(0 0 50n {vdd})
+Ben en 0 V=1*v(vdd)
+
+* ---- A: receiver alone ----
+Vcm sa_cm 0 PWL(0 0 50n {vic})
+Vdp sa_p2 sa_cm PULSE({vids/2} {-vids/2} 100n {tr} {tr} {ui-tr} {2*ui})
+Vdn sa_n2 sa_cm PULSE({-vids/2} {vids/2} 100n {tr} {tr} {ui-tr} {2*ui})
+RsPa sa_p2 pa_p 50
+RsNa sa_n2 pa_n 50
+RtA pa_p pa_n 100
+Va1p a1p 0 dc 1.2
+Va1n a1n 0 dc 1.2
+XA vdd 0 pa_p pa_n a1p a1n a1p a1n en a0o a1o a2o lvds_rx_x3
+CLa a0o 0 30f
+
+* ---- B: organizers' cell on both inputs ----
+BPb sb_p2 0 V = v(sa_p2)
+BNb sb_n2 0 V = v(sa_n2)
+RsPb sb_p2 pb_p 50
+RsNb sb_n2 pb_n 50
+RtB pb_p pb_n 100
+XEP vdd gb_p pb_p 0 org_esd_5p0
+XEN vdd gb_n pb_n 0 org_esd_5p0
+XB vdd 0 gb_p gb_n a1p a1n a1p a1n en b0o b1o b2o lvds_rx_x3
+CLb b0o 0 30f
+
+* ---- C: a56_sec_esd (as drawn) on both inputs ----
+BPc sc_p2 0 V = v(sa_p2)
+BNc sc_n2 0 V = v(sa_n2)
+RsPc sc_p2 pc_p 50
+RsNc sc_n2 pc_n 50
+RtC pc_p pc_n 100
+XCP pc_p gc_p vdd 0 a56_sec_esd
+XCN pc_n gc_n vdd 0 a56_sec_esd
+XC vdd 0 gc_p gc_n a1p a1n a1p a1n en c0o c1o c2o lvds_rx_x3
+CLc c0o 0 30f
+
+.control
+tran 10p 200n 0 20p
+* input crossings at the pads, output 50 % crossings (rising edges of the pad differential = rising output)
+let dA = v(pa_p) - v(pa_n)
+let dB = v(pb_p) - v(pb_n)
+meas tran tin_r  WHEN dA=0 RISE=3 FROM=120n
+meas tran toA_r  WHEN v(a0o)=1.65 RISE=1 FROM=tin_r
+meas tran toB_r  WHEN v(b0o)=1.65 RISE=1 FROM=tin_r
+meas tran toC_r  WHEN v(c0o)=1.65 RISE=1 FROM=tin_r
+meas tran tin_f  WHEN dA=0 FALL=3 FROM=120n
+meas tran toA_f  WHEN v(a0o)=1.65 FALL=1 FROM=tin_f
+meas tran toB_f  WHEN v(b0o)=1.65 FALL=1 FROM=tin_f
+meas tran toC_f  WHEN v(c0o)=1.65 FALL=1 FROM=tin_f
+let tpdA_r = toA_r - tin_r
+let tpdB_r = toB_r - tin_r
+let tpdA_f = toA_f - tin_f
+let tpdB_f = toB_f - tin_f
+let addB_r = tpdB_r - tpdA_r
+let addB_f = tpdB_f - tpdA_f
+let tpdC_r = toC_r - tin_r
+let tpdC_f = toC_f - tin_f
+let addC_r = tpdC_r - tpdA_r
+let addC_f = tpdC_f - tpdA_f
+print tpdA_r tpdB_r addB_r tpdA_f tpdB_f addB_f
+print tpdC_r addC_r tpdC_f addC_f
+meas tran hiA TRIG v(a0o) VAL=1.65 RISE=5 TARG v(a0o) VAL=1.65 FALL=5
+meas tran hiB TRIG v(b0o) VAL=1.65 RISE=5 TARG v(b0o) VAL=1.65 FALL=5
+meas tran loA TRIG v(a0o) VAL=1.65 FALL=5 TARG v(a0o) VAL=1.65 RISE=6
+meas tran loB TRIG v(b0o) VAL=1.65 FALL=5 TARG v(b0o) VAL=1.65 RISE=6
+meas tran hiC TRIG v(c0o) VAL=1.65 RISE=5 TARG v(c0o) VAL=1.65 FALL=5
+meas tran loC TRIG v(c0o) VAL=1.65 FALL=5 TARG v(c0o) VAL=1.65 RISE=6
+meas tran gcmin MIN v(gc_p) FROM=150n TO=200n
+meas tran gcmax MAX v(gc_p) FROM=150n TO=200n
+* gate-node swing after the organizers' cell (does the RC eat the 200 Mb/s eye?)
+meas tran gmin MIN v(gb_p) FROM=150n TO=200n
+meas tran gmax MAX v(gb_p) FROM=150n TO=200n
+meas tran pmin MIN v(pb_p) FROM=150n TO=200n
+meas tran pmax MAX v(pb_p) FROM=150n TO=200n
+.endc
+.end

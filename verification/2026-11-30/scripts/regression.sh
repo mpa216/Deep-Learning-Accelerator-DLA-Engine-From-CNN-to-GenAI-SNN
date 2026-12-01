@@ -41,14 +41,15 @@ log "regression start $(date -Is)"
 s=$(date +%s)
 iverilog -g2012 -s dla_engine_chip -o $W/l1.vvp $CHIP_RTL > $W/l1.out 2>&1 && v=PASS || v=FAIL
 row L1 "iverilog compile, chip (simulation branch)" "compiles" "$(wc -l < $W/l1.out) message lines" $v $(( $(date +%s) - s ))
-iverilog -g2012 -DSYNTHESIS -s dla_engine_chip -o $W/l2.vvp $CHIP_RTL > $W/l2.out 2>&1 && v=PASS || v=FAIL
+iverilog -g2012 -DSYNTHESIS -s dla_engine_chip -o $W/l2.vvp $AS_CELLS $CHIP_RTL > $W/l2.out 2>&1 && v=PASS || v=FAIL
 row L2 "iverilog compile, chip (SYNTHESIS branch)" "compiles" "$(wc -l < $W/l2.out) message lines" $v $(( $(date +%s) - s ))
-verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-MULTITOP -DSYNTHESIS --top-module dla_engine_chip $CHIP_RTL > $W/verilator.out 2>&1
+verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-MULTITOP -DSYNTHESIS --top-module dla_engine_chip $AS_CELLS $CHIP_RTL > $W/verilator.out 2>&1
 nw=$(grep -c '^%Warning' $W/verilator.out); ne=$(grep '^%Error' $W/verilator.out | grep -c -v 'Exiting due to')
-nnew=$(grep -E '^%Warning' $W/verilator.out | grep -c -E 'hs_[a-z_]+\.v|dla_engine_chip\.sv|dla_link_sel\.v')
-log "L3 verilator: $ne errors, $nw warnings ($nnew in new/changed link files)"
+nnew=$(grep -E '^%Warning' $W/verilator.out | grep -c -E 'hs_[a-z_]+\.v|a56_sec_esd\.v|dla_engine_chip\.sv|dla_link_sel\.v')
+nlib=$(grep -E '^%Warning' $W/verilator.out | grep -c 'gf180mcu_as_sc_mcu7t3v3\.v')
+log "L3 verilator: $ne errors, $nw warnings ($nnew in new/changed link files, $nlib in the AS cell library model)"
 [ $ne -eq 0 ] && [ $nnew -eq 0 ] && v=PASS || v=FAIL
-row L3 "Verilator -Wall, chip (SYNTHESIS)" "0 errors, 0 warnings in hs_*.v / dla_engine_chip.sv (record: 20 old warnings, core + stubs)" "$ne errors, $nw warnings, $nnew in link files" $v 0
+row L3 "Verilator -Wall, chip (SYNTHESIS)" "0 errors, 0 warnings in hs_*.v / a56_sec_esd.v / dla_engine_chip.sv (record: 20 old warnings, core + stubs; the AS cell library model adds its own)" "$ne errors, $nw warnings, $nnew in link files, $nlib in the cell library" $v 0
 
 # ---------------------------------------------------------------- core-level directed tests (unchanged TBs)
 sim R1 dla_engine_top_d3004_tb "single lane: -34139" "+VCD=$W/R1.vcd +ACTUAL_MEMH=$W/d3004_actual.memh +ACTUAL_TXT=$W/d3004_actual.txt" $RTLV tb/dla_engine_top_d3004_tb.sv

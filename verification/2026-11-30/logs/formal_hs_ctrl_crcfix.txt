@@ -1,0 +1,4 @@
+F hs_ctrl prove: expected PASS | actual rc=0 DONE (PASS, rc=0) asserts=10 (2 s)
+F hs_ctrl cover: expected PASS | actual rc=0 DONE (PASS, rc=0) asserts=10 (1 s)
+F11 mutant (controller writes while the core is busy): expected killed | actual killed: Assert failed in hs_ctrl_props: a_no_wr_busy
+F12 mutant (controller ignores a bad CRC): expected killed | actual killed: Assert failed in hs_ctrl_props: a_start_needs_crc

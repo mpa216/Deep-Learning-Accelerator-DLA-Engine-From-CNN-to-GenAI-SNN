@@ -33,7 +33,12 @@ set SKEW 1.0
 
 create_clock -name clk  -period $CLK_PERIOD  [get_ports clk]
 create_clock -name lclk -period $LCLK_PERIOD [get_pins u_lvds/RX0_O]
-set_propagated_clock [all_clocks]
+# ideal clocks before CTS when the flow asks for them (LibreLane's base.sdc idiom), propagated otherwise
+if {[info exists ::env(OPENLANE_SDC_IDEAL_CLOCKS)] && $::env(OPENLANE_SDC_IDEAL_CLOCKS)} {
+    unset_propagated_clock [all_clocks]
+} else {
+    set_propagated_clock [all_clocks]
+}
 set_clock_transition 0.15 [get_clocks clk]
 set_clock_uncertainty -setup 0.25 [get_clocks clk]
 set_clock_uncertainty -hold  0.10 [get_clocks clk]
@@ -42,17 +47,31 @@ set_clock_uncertainty -setup 0.50 [get_clocks lclk]
 set_clock_uncertainty -hold  0.20 [get_clocks lclk]
 
 # ---- Mode B source-synchronous inputs: data and frame lanes, both edges ----
-set hs_in [get_pins {u_lvds/RX1_O u_lvds/RX2_O}]
-set_input_delay -clock lclk             -max [expr {$UI / 2.0 + $SKEW}] $hs_in
-set_input_delay -clock lclk             -min [expr {$UI / 2.0 - $SKEW}] $hs_in
-set_input_delay -clock lclk -clock_fall -max [expr {$UI / 2.0 + $SKEW}] $hs_in -add_delay
-set_input_delay -clock lclk -clock_fall -min [expr {$UI / 2.0 - $SKEW}] $hs_in -add_delay
+# Each lane leaves the receiver through one clkbuff_4 under its pin (u_rxbuf_lclk / _data / _frm,
+# rtl/dla_engine_chip.sv).  The delays sit on the data / frame buffer OUTPUTS: the flow's OpenSTA 2.7 ignores
+# input delays on the receiver's own pins (the macro has no Liberty arcs; run acv_mb_esd2 showed "No paths found"),
+# which left the capture flops untimed and unrepaired.  The clock is still defined on u_lvds/RX0_O, so its buffer
+# u_rxbuf_lclk is part of the timed clock latency; the data buffer's delay is not, so it is added as a bound
+# (BUF_MAX on the max delay, BUF_MIN on the min delay).  Sign-off checks that the buffers' real delays at every
+# corner lie inside [BUF_MIN, BUF_MAX] (verification/2026-11-30/scripts/sta_modeb_post.sh).
+set BUF_MAX 0.40
+set BUF_MIN 0.00
+set hs_in [get_pins {u_rxbuf_data/Y u_rxbuf_frm/Y}]
+set_input_delay -clock lclk             -max [expr {$UI / 2.0 + $SKEW + $BUF_MAX}] $hs_in
+set_input_delay -clock lclk             -min [expr {$UI / 2.0 - $SKEW + $BUF_MIN}] $hs_in
+set_input_delay -clock lclk -clock_fall -max [expr {$UI / 2.0 + $SKEW + $BUF_MAX}] $hs_in -add_delay
+set_input_delay -clock lclk -clock_fall -min [expr {$UI / 2.0 - $SKEW + $BUF_MIN}] $hs_in -add_delay
 
 # ---- clock-domain crossings: bounded ----
 set_max_delay -ignore_clock_latency $LCLK_PERIOD -from [get_clocks lclk] -to [get_clocks clk]
 set_max_delay -ignore_clock_latency $LCLK_PERIOD -from [get_clocks clk]  -to [get_clocks lclk]
 set_false_path -hold -from [get_clocks lclk] -to [get_clocks clk]
 set_false_path -hold -from [get_clocks clk]  -to [get_clocks lclk]
+# MISO_OUT carries the bridge (clk) in Mode A and the link (lclk) in Mode B, and LINK_SEL is static: a clk-launched
+# bit is never checked against the lclk output delay and vice versa.  These false paths outrank the CDC max_delay
+# for the port paths only; the clk->clk and lclk->lclk output checks stay.
+set_false_path -from [get_clocks lclk] -through [get_ports MISO_OUT] -to [get_clocks clk]
+set_false_path -from [get_clocks clk]  -through [get_ports MISO_OUT] -to [get_clocks lclk]
 
 # ---- asynchronous inputs: false paths (synchroniser-guarded) ----
 # SCLK/MOSI/CS_N: the CMOS bridge's 2-FF synchronisers.  LINK_SEL: dla_link_sel's.

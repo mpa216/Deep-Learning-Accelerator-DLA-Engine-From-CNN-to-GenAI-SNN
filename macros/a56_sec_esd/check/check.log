@@ -1,0 +1,11 @@
+1 KLayout main deck: expected 0 | actual 0 {} (run_drc exit 0)
+2 Magic DRC: expected MAGIC_DRC_COUNT 0 | actual MAGIC_DRC_COUNT 0
+3 LVS vs spice/a56_sec_esd.spice: expected 'Circuits match uniquely', 0 property errors | actual 'Final result: Circuits match uniquely.', property-error blocks 0
+4 LVS vs the organizers' schematic: expected match + resistor W/L property errors only | actual 'Final result: Circuits match uniquely.',  r_length circuit1: 1e-05   circuit2: 4e-06   (delta=85.7%, cutoff=1%); r_width circuit1: 4e-05   circuit2: 1.6e-05   (delta=85.7%, cutoff=1%);
+5 pin capacitance (pF, 1.2 V, 10 MHz, typical): {"to_gate": 0.58985, "ASIG5V": 0.58985}
+  pin ASIG5V   SIGNAL  Metal2: 1 rect(s) drawn and labelled
+  pin to_gate  SIGNAL  Metal2: 1 rect(s) drawn and labelled
+  pin VDD      POWER   Metal3: 1 rect(s) drawn and labelled
+  pin VSS      GROUND  Metal3: 1 rect(s) drawn and labelled
+6 LEF vs GDS: expected all consistent | actual PASS
+CHECK_DONE

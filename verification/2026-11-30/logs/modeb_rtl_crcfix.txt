@@ -1,0 +1,43 @@
+T1 LINK_SEL = 0: CMOS bridge, d3004n4 column 0
+  ok    pad options: MISO fast, status pins slow, CS_N pull-up, rst_n pull-down, Schmitt inputs
+  ok    receiver off while LINK_SEL = 0
+  ok    row 0: -34012 + bias = -34139 (golden -34139)
+  ok    row 1: 59904 + bias = 59877 (golden 59877)
+  ok    row 2: -36992 + bias = -36996 (golden -36996)
+  ok    row 3: -23040 + bias = -23021 (golden -23021)
+T2 LINK_SEL = 1, LCLK 100 MHz (200 Mb/s)
+  ok    link active after the 64-clock receiver wake
+  ok    RD_ST response complete, CRC good
+  ok    ID word a56b01 (expected A56B01)
+  ok    training word 55aa0f (expected 55AA0F)
+  ok    no error flags (000000)
+T3 all four B columns + A over 1024-byte bursts, 16 C words read back
+  ok    T3: RD_C response complete, CRC good
+  ok    T3: all 16 C words bit-exact
+  T3 tile (2 x 1024-byte bursts + START + compute + 16-word read) took 99630 ns = 2490 core clocks
+  ok    status: 6 good frames (expected 6), 0 CRC errors, flags 000000
+T4 STRIDE4 WR_B of column 0 only (batch-1 layout), new data: the input reversed
+  ok    RD_C response good
+  ok    column 0 = W x (input reversed), computed here
+  ok    columns 1-3 unchanged (stride 4 touched column 0 only)
+T5 bad CRC
+  ok    CRC error counted (1) and flagged (flags 000001)
+  ok    CLR cleared the counters and flags
+T6 WR_A while the tile is still computing
+  ok    busy error flagged (flags 000004)
+  ok    T6: RD_C response complete, CRC good
+  ok    T6: all 16 C words bit-exact
+T7 LCLK stopped between frames, then restarted
+  ok    T7: RD_C response complete, CRC good
+  ok    T7: all 16 C words bit-exact
+T8 LCLK 50 MHz (100 Mb/s), +-0.3 ns jitter on every edge
+  ok    T8: RD_C response complete, CRC good
+  ok    T8: all 16 C words bit-exact
+  T8 tile took 186250 ns
+T9 core clock 20 MHz under a 200 Mb/s burst (expect the overflow flag)
+  ok    RX overflow flagged (flags 00000a)
+T10 LINK_SEL = 0: the CMOS bridge reads what Mode B produced
+  ok    receiver off
+  ok    all 16 C words read over the CMOS bridge = d3004n4x4 goldens
+PASS: Mode B link, all checks (T1-T10)
+>> modeb_rtl_crcfix rc=0 wall=8s

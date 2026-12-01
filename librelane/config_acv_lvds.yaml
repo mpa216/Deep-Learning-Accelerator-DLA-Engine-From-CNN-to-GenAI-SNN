@@ -28,6 +28,17 @@
 #   * ROUTING_OBSTRUCTIONS over the receiver's top margin (Metal1-3, windows at its six RX pins), so no
 #     digital wire runs beside its inputs, and over the west power-weld zone.
 #
+# MODE B + SECONDARY ESD RE-HARDEN (2026-11-30, branch lvds-mode-b), each marked "ESD:" or "MODE B:":
+#   * RTL: the Mode B link (rtl/hs_*.v, its SDC constraints/dla_engine_chip_modeb.sdc), the SRAM CEN fix, and
+#     six a56_sec_esd cells (rtl/a56_sec_esd.v, macros/a56_sec_esd/: the organizers' io_secondary_5p0) between
+#     the LVDS pads and the receiver.
+#   * FLOORPLAN: the six ESD cells in a row at the top of the core, each directly under its pad (ASIG5V bar =
+#     the pad's 44.32 um finger span) with to_gate on the receiver's RX pin below; the receiver moves down
+#     75.65 um to abut them; the 4x2 SRAM grid moves down 62.72 um (16 rows) to keep a 60 um channel under the
+#     receiver. Placement utilization rises from 48 % to about 59 %, so the target density goes 50 -> 62 %.
+#   * Repair: wire-length repair at 800 um (review finding PHY-7) and post-route timing repair (the SRAM CEN
+#     pins now carry logic and need about 2 ns of hold padding at ss).
+#
 #
 # Hardens dla_engine_chip: the eight-macro accelerator core (dla_engine_top,
 # A x4 + B x4 SRAM, flip-flop C buffer) + the 4-wire serial bridge
@@ -70,6 +81,7 @@ VERILOG_FILES:
   - dir::../rtl/dla_serial_bridge.v
   - dir::../rtl/dla_link_sel.v          # LVDS: strap synchroniser + receiver wake timer
   - dir::../rtl/lvds_rx_x3.v            # LVDS: hard macro (SYNTHESIS -> (* blackbox *))
+  - dir::../rtl/a56_sec_esd.v           # ESD: secondary-ESD hard macro (SYNTHESIS -> (* blackbox *))
   - dir::../rtl/hs_async_fifo.v         # MODE B (2026-11-30): dual-clock FIFOs
   - dir::../rtl/hs_ddr_rx.v             # MODE B: DDR deserialiser (LCLK domain)
   - dir::../rtl/hs_tx.v                 # MODE B: MISO serialiser (LCLK domain)
@@ -87,12 +99,8 @@ CLOCK_PERIOD: 40
 # MODE B (2026-11-30): two clocks -- clk and the forwarded LVDS clock on u_lvds/RX0_O (100 MHz worst
 # case) -- so the default single-clock SDC no longer describes the design.  Both PnR and sign-off read
 # the hand-written constraints (bounded clock-domain crossings, DDR source-synchronous inputs).
-# Open items for the re-harden run (NOT yet run; owner go-ahead pending, verification/2026-11-30):
-#   * confirm CTS builds a tree for lclk from the macro pin (else hand-place a clkbuff root after RX0_O);
-#   * the SRAM CEN pins now carry logic and need ~2 ns of hold repair (pre-layout STA, ss corner);
-#   * review finding PHY-7: long SRAM address nets breach max_transition -- consider wire-length repair;
-#   * optional: six io_secondary_5p0 ESD cells (organizers' resource) between the LVDS pins and u_lvds;
-#   * export with EXPORT=1 bash lvds/build_acv_lvds_connected.sh <tag> (gds + nl + powered pnl).
+# CTS builds a tree for every SDC clock (cts.tcl calls clock_tree_synthesis without -clk_nets), so lclk
+# gets its own tree rooted at the receiver pin; check it in the CTS report of each run.
 PNR_SDC_FILE: dir::../constraints/dla_engine_chip_modeb.sdc
 SIGNOFF_SDC_FILE: dir::../constraints/dla_engine_chip_modeb.sdc
 
@@ -122,31 +130,37 @@ MACROS:
       # for the 1620 um official block; the west channel is now ~190 um.
       #   columns x = 189.90 / 546.20 / 902.50 / 1258.80   (55 um channels)
       #   rows    y = 297.57 (bottom, A) / 577.50 (top, B)  (55 um mid channel)
+      # ESD (2026-12-01, run acv_mb_esd4): A row another 15.68 um lower, y = 203.49: mid channel 86.36 um (run
+      # acv_mb_esd2 still filled the 70.68 um channel to 71 % and its antenna diodes ended up far from their pins).
+      # ESD (2026-11-30, run acv_mb_esd2): the A row a further 15.68 um (4 rows) lower, y = 219.17, so the
+      # mid channel is 70.68 um (was 55): run acv_mb_esd1 filled it to 77 % and could not legalize its diodes.
+      # ESD (2026-11-30): both rows 62.72 um (16 standard-cell rows) lower, y = 234.85 / 514.78, so the
+      # receiver can move down under the new secondary-ESD row; B-row top 739.71, 60.44 um below the receiver.
       # --- A buffer: 4 macros (one per matrix row), bottom row ---
       "u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[0].u_sram.u_sram":
-        location: [189.90, 297.57]
+        location: [189.90, 203.49]
         orientation: N
       "u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[1].u_sram.u_sram":
-        location: [546.20, 297.57]
+        location: [546.20, 203.49]
         orientation: N
       "u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[2].u_sram.u_sram":
-        location: [902.50, 297.57]
+        location: [902.50, 203.49]
         orientation: N
       "u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[3].u_sram.u_sram":
-        location: [1258.80, 297.57]
+        location: [1258.80, 203.49]
         orientation: N
       # --- B buffer: 4 macros (one per matrix col), top row ---
       "u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[0].u_sram.u_sram":
-        location: [189.90, 577.50]
+        location: [189.90, 514.78]
         orientation: N
       "u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[1].u_sram.u_sram":
-        location: [546.20, 577.50]
+        location: [546.20, 514.78]
         orientation: N
       "u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[2].u_sram.u_sram":
-        location: [902.50, 577.50]
+        location: [902.50, 514.78]
         orientation: N
       "u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[3].u_sram.u_sram":
-        location: [1258.80, 577.50]
+        location: [1258.80, 514.78]
         orientation: N
 
   # LVDS: three-lane LVDS receiver hard macro (gf180mcuD 3.3 V, internals Metal1-Metal3,
@@ -167,9 +181,48 @@ MACROS:
         - dir::../macros/lvds_rx_x3/lib/lvds_rx_x3__ss_125C_3v00.lib
       "*_ff_n40C_3v60":
         - dir::../macros/lvds_rx_x3/lib/lvds_rx_x3__ff_n40C_3v60.lib
+    # ESD (2026-11-30): 75.65 um lower, y 800.15 (top edge 994.35), so the six secondary-ESD cells fit
+    # between the pads and the receiver; x unchanged, so every RX pin still sits under its pad.
     instances:
       u_lvds:
-        location: [121.05, 875.80]
+        location: [121.05, 800.15]
+        orientation: N
+
+  # ESD (2026-11-30): six secondary-ESD cells, macros/a56_sec_esd/ = the organizers' io_secondary_5p0
+  # (sscs-chipathon-2026 resources/Analog/secondary_ESD_m2.gds) mirrored about x and wrapped: 89.495 x 75.65 um,
+  # ASIG5V on its top edge (Metal2 bar x 21.835-66.155 = the pad's finger span), to_gate on its bottom edge
+  # (Metal2 stub x 27.635-56.235, over the receiver's RX pin), VDD/VSS as full-width Metal3 bars for the PDN.
+  # One per pad N02..N07, top edge on the core top (1070), bottom edge on the receiver's top edge (994.35).
+  a56_sec_esd:
+    gds:
+      - dir::../macros/a56_sec_esd/gds/a56_sec_esd.gds
+    lef:
+      - dir::../macros/a56_sec_esd/lef/a56_sec_esd.lef
+    lib:
+      "*_tt_025C_3v30":
+        - dir::../macros/a56_sec_esd/lib/a56_sec_esd__tt_025C_3v30.lib
+      "*_ss_125C_3v00":
+        - dir::../macros/a56_sec_esd/lib/a56_sec_esd__ss_125C_3v00.lib
+      "*_ff_n40C_3v60":
+        - dir::../macros/a56_sec_esd/lib/a56_sec_esd__ff_n40C_3v60.lib
+    instances:
+      u_esd_sclk_p:              # N02, lane 0 P (LCLK)
+        location: [123.505, 994.35]
+        orientation: N
+      u_esd_sclk_n:              # N03, lane 0 N
+        location: [223.505, 994.35]
+        orientation: N
+      u_esd_mosi_p:              # N04, lane 1 P (DATA)
+        location: [323.505, 994.35]
+        orientation: N
+      u_esd_mosi_n:              # N05, lane 1 N
+        location: [423.505, 994.35]
+        orientation: N
+      u_esd_csn_p:               # N06, lane 2 P (FRAME_N)
+        location: [523.505, 994.35]
+        orientation: N
+      u_esd_csn_n:               # N07, lane 2 N
+        location: [623.505, 994.35]
         orientation: N
 
 # --- Floorplan: fixed by the ACV project template ----------------------------
@@ -182,7 +235,11 @@ DIE_AREA: [0, 0, 1620, 1110]
 # fits in that margin, right where the ACV template's die-edge power pins are.
 # The 8 macros (x 189.9-1560.1, y 297.6-802.4) sit well inside this core.
 # LVDS: east edge 1580, was 1635 (the same 40 um margin on the narrower die).
-CORE_AREA: [40, 40, 1580, 1070]
+# ESD/MODE B (2026-11-30, run acv_mb_esd2): south and east margins 20 um (core y from 20, x to 1600). Only the west
+# (power weld) and north (LVDS pad drops) edges carry template pins, and they keep 40 um; the organizers' interface
+# file (A56_ACV_interface.yaml) declares the whole slot usable, no blockages. The core ring (6 um offset, two 1.6 um
+# rings 1.7 um apart) ends about 11 um outside the rows. +51k um2 of rows for the denser Mode B design.
+CORE_AREA: [40, 20, 1600, 1070]
 # LVDS: the organizers' official 18-pin template, each analog pin as one bar (see header).
 FP_DEF_TEMPLATE: dir::A56_ACV_lvds.def
 # permissive (not strict): the PDN creates DVDD/DVSS power block-terminals in the
@@ -193,7 +250,25 @@ FP_DEF_TEMPLATE: dir::A56_ACV_lvds.def
 # template's west/north power-pin positions.
 FP_TEMPLATE_MATCH_MODE: permissive
 FP_TEMPLATE_COPY_POWER_PINS: true
-PL_TARGET_DENSITY_PCT: 50
+# ESD/MODE B (2026-11-30): 62, was 50. The Mode B link adds about 48k um2 of cells and the ESD row takes
+# 41k um2 of the core, so global placement's utilization rises from 48.4 % (acv_lvds7b) to about 59 %;
+# the target density must stay above it (GPL stops otherwise). Run acv_mb_esd1 measured 61.98 % (movable area
+# 446,383 um2 with padding): any growth of the RTL needs a higher target here.
+# ESD/MODE B (2026-12-01, run acv_mb_esd4): 60. With the 5 um halos below, utilization at global placement is about
+# 54.6 % (acv_mb_esd2: 57.98 % at 62); a target a few points above it spreads the cells evenly, which leaves room
+# next to every pin for its antenna diode.
+PL_TARGET_DENSITY_PCT: 60
+# (run acv_mb_esd2 raised PL_MAX_DISPLACEMENT_Y to 200: the legalizer then put antenna diodes up to 250 um from the
+# pins they protect, where they protect nothing. Back to the default 100 um since acv_mb_esd4.)
+
+# ESD/MODE B (2026-12-01, run acv_mb_esd4): 5 um macro halo (default 10) for the rows and tap cells AND for the PDN
+# rails, which must match or cells placed in the 5-10 um band would get no rails. About +48k um2 of rows, which
+# brings the post-diode fill down from 61 % (acv_mb_esd2) towards the 51 % of acv_lvds7b. Standard cells stay 10 um
+# from the ESD devices (5 um cell margin + 5) and 30 um from the receiver's (25 um built-in margin + 5).
+FP_MACRO_HORIZONTAL_HALO: 5
+FP_MACRO_VERTICAL_HALO: 5
+PDN_HORIZONTAL_HALO: 5
+PDN_VERTICAL_HALO: 5
 
 # Cell padding for antenna-diode pin access (gf180 default is 0).
 GPL_CELL_PADDING: 1
@@ -212,11 +287,45 @@ GND_NETS:
 PDN_MACRO_CONNECTIONS:
   - ".*u_sram.* DVDD DVSS VDD VSS"
   - "u_lvds DVDD DVSS VDD VSS"          # LVDS: shared 3.3 V supply (handoff 14.7, v1)
+  - "u_esd_.* DVDD DVSS VDD VSS"        # ESD: diode rails of the six secondary-ESD cells (Metal3 bars)
 
 # LVDS: keep the resizer (buffer_ports / repair_design) off the analog pad nets:
 # each LVDS_* port must reach only its u_lvds pin. The macro's digital outputs
 # (RXk_O, max_capacitance 30 fF) are NOT excluded -- they need the output buffer.
 RSZ_DONT_TOUCH_RX: "LVDS_.*"
+# (ESD: the receiver-side nets LVDS_G_* between the ESD cells and u_lvds match the same pattern.)
+
+# ESD/MODE B (2026-11-30): review finding PHY-7 -- 1.7-2.3 mm unbuffered SRAM-address wires broke the Liberty
+# max_transition at ss and drove the antenna re-rolls; split any net longer than 800 um during design repair
+# (after global placement and again after global routing).  Post-route timing repair is on as well: the SRAM
+# CEN pins now carry logic (the CEN fix) and need about 2 ns of hold padding at ss, best fixed on routed
+# parasitics; it also re-checks the 100 MHz DDR input paths of the Mode B link.
+DESIGN_REPAIR_MAX_WIRE_LENGTH: 800
+GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 800
+RUN_POST_GRT_DESIGN_REPAIR: true
+RUN_POST_GRT_RESIZER_TIMING: true
+
+# MODE B (2026-11-30, run acv_mb_esd3; review findings F1/F2): each receiver output leaves the macro through one
+# clkbuff_4 (rtl/dla_engine_chip.sv u_rxbuf_*) placed right under its pin, so RX0_O/RX1_O/RX2_O each drive about
+# 10 um of wire plus one 4.5 fF input (Liberty max_capacitance 30 fF; in run acv_mb_esd2 RX0_O drove the CTS root
+# buffer 773 um away, about 65 fF, and clock nets are never repaired). The SDC's DDR input delays sit on the
+# data/frame buffer outputs, which the flow's OpenSTA does time (it ignores them on the macro's own pins).
+MANUAL_GLOBAL_PLACEMENTS:
+  u_rxbuf_lclk:
+    location: [318.5, 782.0]
+    orientation: N
+  u_rxbuf_data:
+    location: [418.5, 782.0]
+    orientation: N
+  u_rxbuf_frm:
+    location: [518.5, 782.0]
+    orientation: N
+RSZ_DONT_TOUCH_LIST:
+  - u_rxbuf_lclk
+  - u_rxbuf_data
+  - u_rxbuf_frm
+# the RTL instantiates those three standard cells under SYNTHESIS, so the linter needs the cell models
+LINTER_INCLUDE_PDK_MODELS: true
 
 # --- PDN straps + core ring --------------------------------------------------
 # A DVDD/DVSS core ring in the widened die-to-core margin (see CORE_AREA) gives a
@@ -289,30 +398,32 @@ ROUTING_OBSTRUCTIONS:
 # y 1082 so the pin stays reachable from the east; removed before streamout like the above.
 - ["Metal2", 0.0, 900.0, 36.0, 1082.0]
 - ["Metal3", 0.0, 900.0, 36.0, 1082.0]
+# ESD (2026-11-30): the receiver moved down 75.65 um, so this strip is now y 969.35-994.35, directly under
+# the secondary-ESD row (whose to_gate stubs land on the same RX pin windows).
 # LVDS (phase 3): keep digital wires out of the receiver's top margin (chip y 1045-1070: the 25 um
 # strip of its outline between its core and its top edge, where the six RX inputs run as Metal3 pin
 # strips from the pads' drops down into the core). The receiver's LEF blocks only its core, and run
 # acv_lvds6a routed three switching nets (a clock leaf among them) 73 um along that strip on Metal3
 # (check_integration.py check 8). Metal1-Metal3 over the macro's width, with a window of +-1 um around
 # each RX pin strip so its drop can land; removed before streamout like the above.
-- ["Metal1", 121.05, 1045.0, 170.10, 1070.0]
-- ["Metal1", 172.60, 1045.0, 269.50, 1070.0]
-- ["Metal1", 272.00, 1045.0, 370.10, 1070.0]
-- ["Metal1", 372.60, 1045.0, 469.50, 1070.0]
-- ["Metal1", 472.00, 1045.0, 570.10, 1070.0]
-- ["Metal1", 572.60, 1045.0, 669.50, 1070.0]
-- ["Metal1", 672.00, 1045.0, 771.05, 1070.0]
-- ["Metal2", 121.05, 1045.0, 170.10, 1070.0]
-- ["Metal2", 172.60, 1045.0, 269.50, 1070.0]
-- ["Metal2", 272.00, 1045.0, 370.10, 1070.0]
-- ["Metal2", 372.60, 1045.0, 469.50, 1070.0]
-- ["Metal2", 472.00, 1045.0, 570.10, 1070.0]
-- ["Metal2", 572.60, 1045.0, 669.50, 1070.0]
-- ["Metal2", 672.00, 1045.0, 771.05, 1070.0]
-- ["Metal3", 121.05, 1045.0, 170.10, 1070.0]
-- ["Metal3", 172.60, 1045.0, 269.50, 1070.0]
-- ["Metal3", 272.00, 1045.0, 370.10, 1070.0]
-- ["Metal3", 372.60, 1045.0, 469.50, 1070.0]
-- ["Metal3", 472.00, 1045.0, 570.10, 1070.0]
-- ["Metal3", 572.60, 1045.0, 669.50, 1070.0]
-- ["Metal3", 672.00, 1045.0, 771.05, 1070.0]
+- ["Metal1", 121.05, 969.35, 170.10, 994.35]
+- ["Metal1", 172.60, 969.35, 269.50, 994.35]
+- ["Metal1", 272.00, 969.35, 370.10, 994.35]
+- ["Metal1", 372.60, 969.35, 469.50, 994.35]
+- ["Metal1", 472.00, 969.35, 570.10, 994.35]
+- ["Metal1", 572.60, 969.35, 669.50, 994.35]
+- ["Metal1", 672.00, 969.35, 771.05, 994.35]
+- ["Metal2", 121.05, 969.35, 170.10, 994.35]
+- ["Metal2", 172.60, 969.35, 269.50, 994.35]
+- ["Metal2", 272.00, 969.35, 370.10, 994.35]
+- ["Metal2", 372.60, 969.35, 469.50, 994.35]
+- ["Metal2", 472.00, 969.35, 570.10, 994.35]
+- ["Metal2", 572.60, 969.35, 669.50, 994.35]
+- ["Metal2", 672.00, 969.35, 771.05, 994.35]
+- ["Metal3", 121.05, 969.35, 170.10, 994.35]
+- ["Metal3", 172.60, 969.35, 269.50, 994.35]
+- ["Metal3", 272.00, 969.35, 370.10, 994.35]
+- ["Metal3", 372.60, 969.35, 469.50, 994.35]
+- ["Metal3", 472.00, 969.35, 570.10, 994.35]
+- ["Metal3", 572.60, 969.35, 669.50, 994.35]
+- ["Metal3", 672.00, 969.35, 771.05, 994.35]

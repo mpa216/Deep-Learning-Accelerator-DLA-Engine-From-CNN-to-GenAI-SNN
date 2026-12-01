@@ -6,7 +6,8 @@
 #   1) harden RTL -> placement -> CTS -> routing -> fill, stop before streamout;
 #   2) weld the template DVDD/DVSS pins to the PDN core ring (connect_power.py,
 #      edge-agnostic; it refuses to write if any finger cannot be welded safely);
-#   3) resume streamout -> Magic/KLayout DRC -> XOR -> extraction -> Netgen LVS.
+#   3) resume at RC extraction: SPEF STA (9 corners) -> IR drop -> streamout -> Magic/KLayout DRC -> XOR ->
+#      extraction -> Netgen LVS -> timing checkers.
 # Then (not here): SPEF STA on the connected design, the KLayout foundry deck,
 # the via-array check, gate-level simulation and librelane/lvds/check_integration.py.
 #
@@ -37,12 +38,16 @@ FILL=$(ls -d "$RUN"/*-openroad-fillinsertion)
 openroad-librelane -no_init -exit -python connect_power.py \
     "$CLEAN_ODB" "$RUN/_connected.odb" "$RUN/_connected.def"
 
-# 3) sign-off tail on the connected design (pnl/nl from fill insertion, not final/)
-librelane "$CFG" --run-tag "$TAG" --from Magic.StreamOut \
+# 3) sign-off tail on the connected design (pnl/nl from fill insertion, not final/), from RC extraction on:
+#    RCX -> STAPostPNR (9 corners, SPEF) -> IR drop (measurable once the pins are welded) -> streamout -> Magic/KLayout
+#    DRC -> XOR -> extraction -> Netgen LVS -> timing checkers. Until 2026-11-30 this resumed at Magic.StreamOut, which
+#    skipped RCX, STAPostPNR and IR drop and left the checkers reading stale pre-route metrics (review finding F3).
+librelane "$CFG" --run-tag "$TAG" --from OpenROAD.RCX \
     -e odb="$(realpath "$RUN/_connected.odb")" \
     -e def="$(realpath "$RUN/_connected.def")" \
     -e pnl="$(realpath "$FILL"/dla_engine_chip.pnl.v)" \
-    -e nl="$(realpath "$FILL"/dla_engine_chip.nl.v)" "${EXTRA[@]}"
+    -e nl="$(realpath "$FILL"/dla_engine_chip.nl.v)" \
+    -c RUN_IRDROP_REPORT=true "${EXTRA[@]}"
 
 echo "Done. Power-connected views in $RUN/final/ (gds/def/nl)."
 

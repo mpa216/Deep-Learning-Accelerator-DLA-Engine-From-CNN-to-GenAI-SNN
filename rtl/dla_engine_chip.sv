@@ -26,7 +26,8 @@
 //   N02/N03 LVDS_SCLK_P/N = LCLK, the forwarded clock lane (50-100 MHz)
 //   N04/N05 LVDS_MOSI_P/N = DATA, DDR (one bit per LCLK edge, 100-200 Mb/s)
 //   N06/N07 LVDS_CSN_P/N  = FRAME_N, LOW for every bit of a frame
-//   (asig_5p0 analog pads -> the lvds_rx_x3 hard macro u_lvds, lanes 0/1/2)
+//   (asig_5p0 analog pads -> one a56_sec_esd secondary-ESD cell per pad (u_esd_*, the organizers'
+//    io_secondary_5p0: 90 ohm + 6 V diodes) -> the lvds_rx_x3 hard macro u_lvds, lanes 0/1/2)
 //
 // Two host links, selected by LINK_SEL (host rule: change it only while idle):
 //   LINK_SEL = 0  the 4-wire CMOS bridge (SCLK/MOSI/CS_N/MISO), unchanged, about
@@ -137,7 +138,7 @@ module dla_engine_chip (
     input  wire LINK_SEL,
     output wire LINK_SEL_PU,
     output wire LINK_SEL_PD,
-    // --- N02..N07 LVDS pairs (asig_5p0 analog pads, straight to the macro) ---
+    // --- N02..N07 LVDS pairs (asig_5p0 analog pads -> secondary ESD -> the receiver macro) ---
     inout  wire LVDS_SCLK_P,
     inout  wire LVDS_SCLK_N,
     inout  wire LVDS_MOSI_P,
@@ -163,22 +164,55 @@ module dla_engine_chip (
     assign LINK_SEL_PU = 1'b0;
     assign LINK_SEL_PD = 1'b1;
 
-    wire rx_lclk, rx_data, rx_frm_n;    // receiver outputs: LCLK is a clock, the others are LCLK-synchronous
+    wire LVDS_RX0_O, LVDS_RX1_O, LVDS_RX2_O;   // receiver output pins (30 fF max load each)
+    wire rx_lclk, rx_data, rx_frm_n;    // after the output buffers: LCLK is a clock, the others are LCLK-synchronous
     wire lvds_en, lvds_active;
+
+    // Secondary ESD (2026-11-30): one a56_sec_esd hard macro (macros/a56_sec_esd/, the organizers'
+    // io_secondary_5p0) per LVDS pad, placed between the pad and the receiver: ASIG5V = pad side,
+    // to_gate = receiver side (a 90 ohm poly resistor in series, 4 x 100 um2 6 V diodes to each rail).
+    // The receiver-side nets keep the LVDS_ prefix so RSZ_DONT_TOUCH_RX keeps the resizer off them too.
+    // VDD/VSS reach DVDD/DVSS through the PDN (PDN_MACRO_CONNECTIONS), never in RTL.
+    wire LVDS_G_SCLK_P, LVDS_G_SCLK_N, LVDS_G_MOSI_P, LVDS_G_MOSI_N, LVDS_G_CSN_P, LVDS_G_CSN_N;
+    a56_sec_esd u_esd_sclk_p (.ASIG5V(LVDS_SCLK_P), .to_gate(LVDS_G_SCLK_P));
+    a56_sec_esd u_esd_sclk_n (.ASIG5V(LVDS_SCLK_N), .to_gate(LVDS_G_SCLK_N));
+    a56_sec_esd u_esd_mosi_p (.ASIG5V(LVDS_MOSI_P), .to_gate(LVDS_G_MOSI_P));
+    a56_sec_esd u_esd_mosi_n (.ASIG5V(LVDS_MOSI_N), .to_gate(LVDS_G_MOSI_N));
+    a56_sec_esd u_esd_csn_p  (.ASIG5V(LVDS_CSN_P),  .to_gate(LVDS_G_CSN_P));
+    a56_sec_esd u_esd_csn_n  (.ASIG5V(LVDS_CSN_N),  .to_gate(LVDS_G_CSN_N));
 
     // Hard macro (LEF/GDS in macros/lvds_rx_x3/; SYNTHESIS = blackbox).  Its
     // VDD/VSS pins are tied to DVDD/DVSS by the PDN (PDN_MACRO_CONNECTIONS),
     // never in RTL.  Lane 0 = LCLK, lane 1 = DATA, lane 2 = FRAME_N
     // (RXk_O = 1 when P > N).  EN = 0 forces every output LOW: no LCLK edges.
     lvds_rx_x3 u_lvds (
-        .RX0_P (LVDS_SCLK_P), .RX0_N (LVDS_SCLK_N),
-        .RX1_P (LVDS_MOSI_P), .RX1_N (LVDS_MOSI_N),
-        .RX2_P (LVDS_CSN_P),  .RX2_N (LVDS_CSN_N),
+        .RX0_P (LVDS_G_SCLK_P), .RX0_N (LVDS_G_SCLK_N),
+        .RX1_P (LVDS_G_MOSI_P), .RX1_N (LVDS_G_MOSI_N),
+        .RX2_P (LVDS_G_CSN_P),  .RX2_N (LVDS_G_CSN_N),
         .EN    (lvds_en),
-        .RX0_O (rx_lclk),
-        .RX1_O (rx_data),
-        .RX2_O (rx_frm_n)
+        .RX0_O (LVDS_RX0_O),
+        .RX1_O (LVDS_RX1_O),
+        .RX2_O (LVDS_RX2_O)
     );
+
+    // Receiver outputs (2026-11-30): each lane leaves the macro through ONE clkbuff_4 placed directly under its
+    // output pin (librelane MANUAL_GLOBAL_PLACEMENTS, RSZ_DONT_TOUCH_LIST), so every RXk_O drives about 10 um of
+    // wire plus one 4.5 fF input (its Liberty max_capacitance is 30 fF), and the forwarded clock and the data /
+    // frame lanes pass through the same cell.  The nets on the receiver side are named LVDS_RX*_O, so the
+    // resizer leaves them alone (RSZ_DONT_TOUCH_RX).  The SDC's DDR input delays sit on the data / frame buffer
+    // outputs: the flow's timing engine ignores input delays on the macro's own pins (they have no Liberty arcs).
+    // Simulation (no SYNTHESIS): plain wires.
+`ifdef SYNTHESIS
+    /* verilator lint_off PINMISSING */   // power pins: connected by the flow (PDN), never in RTL
+    gf180mcu_as_sc_mcu7t3v3__clkbuff_4 u_rxbuf_lclk (.A(LVDS_RX0_O), .Y(rx_lclk));
+    gf180mcu_as_sc_mcu7t3v3__clkbuff_4 u_rxbuf_data (.A(LVDS_RX1_O), .Y(rx_data));
+    gf180mcu_as_sc_mcu7t3v3__clkbuff_4 u_rxbuf_frm  (.A(LVDS_RX2_O), .Y(rx_frm_n));
+    /* verilator lint_on PINMISSING */
+`else
+    assign rx_lclk  = LVDS_RX0_O;
+    assign rx_data  = LVDS_RX1_O;
+    assign rx_frm_n = LVDS_RX2_O;
+`endif
 
     // Synchronise the strap, enable the receiver, switch after its wake time.
     dla_link_sel #(.WAKE_CLKS(64)) u_link_sel (

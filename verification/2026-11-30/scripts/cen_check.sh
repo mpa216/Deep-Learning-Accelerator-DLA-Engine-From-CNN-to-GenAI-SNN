@@ -15,7 +15,7 @@ mkdir -p $W $V/logs
 LOG=$V/logs/cen_check.txt
 : > $LOG
 CORE="rtl/dla_engine_top.v rtl/dla_controller.v rtl/dla_pe.v rtl/dla_pe_array.v rtl/dla_a_buffer_bank.v rtl/dla_b_buffer_bank.v rtl/dla_c_buffer_bank.v"
-REST="rtl/dla_serial_bridge.v rtl/dla_link_sel.v rtl/lvds_rx_x3.v ${EXTRA_RTL:-} rtl/dla_engine_chip.sv"
+REST="rtl/dla_serial_bridge.v rtl/dla_link_sel.v rtl/lvds_rx_x3.v rtl/a56_sec_esd.v rtl/hs_async_fifo.v rtl/hs_ddr_rx.v rtl/hs_tx.v rtl/hs_ctrl.v rtl/hs_link.v ${EXTRA_RTL:-} rtl/dla_engine_chip.sv"
 TB=${TB:-tb/dla_engine_chip_tb.sv}
 TOP=${TOP:-dla_engine_chip_tb}
 

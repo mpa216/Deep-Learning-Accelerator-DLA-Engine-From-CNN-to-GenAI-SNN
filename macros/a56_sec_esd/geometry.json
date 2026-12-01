@@ -1,0 +1,74 @@
+{
+ "name": "a56_sec_esd",
+ "source": "src/secondary_ESD_m2.gds",
+ "source_sha256": "2a84dd2e2e3ea40172d1a29f2b2ca74e8896bcee56d1b4e59e2beda6f77e7ca9",
+ "size_um": [
+  89.495,
+  75.65
+ ],
+ "org_bbox_um": [
+  -41.685,
+  0.0,
+  37.81,
+  75.65
+ ],
+ "transform": "mirror about x, then shift (46.685, 75.650) um",
+ "cells_renamed": {
+  "via_dev$2$1$1": "a56_via_dev",
+  "ppolyf_u_9H3LNU$1$1": "a56_ppolyf_u_9H3LNU",
+  "diode_pd2nw_06v0_5DG9HC$1$1": "a56_diode_pd2nw_06v0_5DG9HC",
+  "diode_nd2ps_06v0_MV3SZ3$1$1": "a56_diode_nd2ps_06v0_MV3SZ3",
+  "io_secondary_5p0": "a56_io_secondary_5p0"
+ },
+ "ASIG5V_m2": [
+  21.835,
+  70.4,
+  66.155,
+  75.65
+ ],
+ "to_gate_stub_m2": [
+  27.635,
+  0.0,
+  56.235,
+  6.25
+ ],
+ "to_gate_full_bbox_m2": [
+  15.885,
+  0.0,
+  69.685,
+  60.05
+ ],
+ "VDD_strip_m2": [
+  76.035,
+  3.8,
+  84.245,
+  48.7
+ ],
+ "VSS_strip_m2": [
+  5.0,
+  2.355,
+  9.0,
+  50.205
+ ],
+ "VDD_bar_m3": [
+  0.5,
+  36.0,
+  88.995,
+  41.0
+ ],
+ "VSS_bar_m3": [
+  0.5,
+  8.0,
+  88.995,
+  13.0
+ ],
+ "via2_count": {
+  "VSS": 48,
+  "VDD": 104
+ },
+ "pin_cap_pf": {
+  "to_gate": 0.58985,
+  "ASIG5V": 0.58985
+ },
+ "gds_sha256": "ca1b11d26ba1a1b45202dc1b44c8b3942bbd2033edec78de080e815445585223"
+}

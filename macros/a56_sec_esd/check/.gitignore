@@ -1,0 +1,7 @@
+# tool intermediates of check_a56_sec_esd.sh (the results are in check.log and the kept reports)
+*.ext
+drc_klayout/
+drc_klayout.out
+magic.tcl
+netgen_spice.out
+netgen_org.out

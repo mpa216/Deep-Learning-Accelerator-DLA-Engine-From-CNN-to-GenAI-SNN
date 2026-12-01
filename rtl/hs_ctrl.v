@@ -114,6 +114,14 @@ module hs_ctrl #(
     assign rx_pop = consume && !rx_empty;
     wire   got    = rx_pop;
 
+    // CRC-8 next values as continuous assignments: Yosys inlines a function called inside the clocked
+    // always block into undriven temporaries that its pre-synthesis CHECK reports (432 "used but has no
+    // driver" lines, which stop LibreLane), although the synthesized logic is the same.  Same arithmetic.
+    wire [7:0] crc_first = crc8(8'd0, byte_in);        // CRC after the first header byte
+    wire [7:0] crc_next  = crc8(crc, byte_in);         // running frame CRC after byte_in
+    wire [7:0] tx_byte   = (bidx == 2'd2) ? word[23:16] : (bidx == 2'd1) ? word[15:8] : word[7:0];
+    wire [7:0] tcrc_next = crc8(tcrc, tx_byte);        // running response CRC after tx_byte
+
     wire [23:0] st_word = (widx == 2'd0) ? ID_WORD :
                           (widx == 2'd1) ? {frame_cnt, crc_err_cnt} :
                           (widx == 2'd2) ? {16'h0000, 4'h0, rx_ovf, st_busy, st_fmt, st_crc} :
@@ -139,7 +147,7 @@ module hs_ctrl #(
                 cmd     <= byte_in[7:4];
                 stride4 <= byte_in[3];
                 addr    <= {byte_in[1:0], 8'd0};
-                crc     <= crc8(8'd0, byte_in);
+                crc     <= crc_first;
                 state   <= S_H1;
             end else begin
                 case (state)
@@ -147,25 +155,25 @@ module hs_ctrl #(
                         cmd     <= byte_in[7:4];
                         stride4 <= byte_in[3];
                         addr    <= {byte_in[1:0], 8'd0};
-                        crc     <= crc8(8'd0, byte_in);
+                        crc     <= crc_first;
                         state   <= S_H1;
                     end
 
                     S_H1: if (got) begin
                         if (tag == TAG_EOF) begin st_fmt <= 1'b1; state <= S_IDLE; end
-                        else begin addr[7:0] <= byte_in; crc <= crc8(crc, byte_in); state <= S_H2; end
+                        else begin addr[7:0] <= byte_in; crc <= crc_next; state <= S_H2; end
                     end
 
                     S_H2: if (got) begin
                         if (tag == TAG_EOF) begin st_fmt <= 1'b1; state <= S_IDLE; end
-                        else begin len[15:8] <= byte_in; crc <= crc8(crc, byte_in); state <= S_H3; end
+                        else begin len[15:8] <= byte_in; crc <= crc_next; state <= S_H3; end
                     end
 
                     S_H3: if (got) begin
                         if (tag == TAG_EOF) begin st_fmt <= 1'b1; state <= S_IDLE; end
                         else begin
                             len[7:0] <= byte_in;
-                            crc      <= crc8(crc, byte_in);
+                            crc      <= crc_next;
                             state    <= (cmd == C_WR_A || cmd == C_WR_B) ? S_DATA : S_CRC;
                         end
                     end
@@ -173,7 +181,7 @@ module hs_ctrl #(
                     S_DATA: if (got) begin
                         if (tag == TAG_EOF) begin st_fmt <= 1'b1; state <= S_IDLE; end
                         else begin
-                            crc <= crc8(crc, byte_in);
+                            crc <= crc_next;
                             if (busy) st_busy <= 1'b1;               // dropped: core busy
                             else begin
                                 wr_en   <= 1'b1;
@@ -244,8 +252,8 @@ module hs_ctrl #(
                     end
                     S_RB: if (!tx_full && !tx_push) begin
                         tx_push <= 1'b1;
-                        tx_data <= (bidx == 2'd2) ? word[23:16] : (bidx == 2'd1) ? word[15:8] : word[7:0];
-                        tcrc    <= crc8(tcrc, (bidx == 2'd2) ? word[23:16] : (bidx == 2'd1) ? word[15:8] : word[7:0]);
+                        tx_data <= tx_byte;
+                        tcrc    <= tcrc_next;
                         if (bidx != 2'd0) bidx <= bidx - 2'd1;
                         else if (len == 16'd0) state <= S_RCRC;
                         else begin

@@ -1,0 +1,50 @@
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+Flattening unmatched subcell a56_io_secondary_5p0 in circuit a56_sec_esd (0)(1 instance)
+Flattening unmatched subcell a56_ppolyf_u_9H3LNU in circuit a56_sec_esd (0)(1 instance)
+Flattening unmatched subcell a56_diode_nd2ps_06v0_MV3SZ3 in circuit a56_sec_esd (0)(1 instance)
+Flattening unmatched subcell a56_diode_pd2nw_06v0_5DG9HC in circuit a56_sec_esd (0)(1 instance)
+
+Class a56_sec_esd (0):  Merged 6 parallel devices.
+Subcircuit summary:
+Circuit 1: a56_sec_esd                     |Circuit 2: a56_sec_esd                     
+-------------------------------------------|-------------------------------------------
+ppolyf_u (1)                               |ppolyf_u (1)                               
+diode_nd2ps_06v0 (4->1)                    |diode_nd2ps_06v0 (4->1)                    
+diode_pd2nw_06v0 (4->1)                    |diode_pd2nw_06v0 (4->1)                    
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely with property errors.
+a56_io_secondary_5p0_0/a56_ppolyf_u_9H3LNU:ppolyf_u_9H3LNU_0/ppolyf_u:0 vs. ppolyf_u:R1:
+ r_length circuit1: 1e-05   circuit2: 4e-06   (delta=85.7%, cutoff=1%)
+ r_width circuit1: 4e-05   circuit2: 1.6e-05   (delta=85.7%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: a56_sec_esd                     |Circuit 2: a56_sec_esd                     
+-------------------------------------------|-------------------------------------------
+to_gate                                    |to_gate                                    
+ASIG5V                                     |ASIG5V                                     
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes a56_sec_esd and a56_sec_esd are equivalent.
+
+Final result: Circuits match uniquely.
+Property errors were found.
+
+The following cells had property errors:
+ a56_sec_esd
