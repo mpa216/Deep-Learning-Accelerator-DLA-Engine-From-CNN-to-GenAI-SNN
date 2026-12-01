@@ -1,0 +1,23 @@
+test      : G2 tb/dla_engine_chip_gan_b4_tb.sv (-DGLS -DMODEB -DLCLK_NS=10)
+expected  : PASS: 4 image(s), 3136 pixels bit-exact (Mode B, 200 Mb/s)
+netlist   : librelane/runs/acv_mb_esd5e/09-openroad-fillinsertion/dla_engine_chip.nl.v sha256 57443d5b5549df3d62acfc5c883b1971041de770a28b345005aeac604591a51a
+cells     : 88032 standard-cell instances; macros: 15
+iverilog  : Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+start     : 2026-12-01T19:40:25+01:00
+compile   : OK (0 warning lines)
+---- simulator output (filtered tail) ----
+=== MNIST GAN, batch 4, Mode B LVDS, LCLK 10 ns (200 Mb/s per lane), core clock 25 MHz ===
+image 0: 784 / 784 pixels match the golden
+image 1: 784 / 784 pixels match the golden
+image 2: 784 / 784 pixels match the golden
+image 3: 784 / 784 pixels match the golden
+batch time: 19045.310 us simulated = 476132 core clocks; per image 4761.328 us (0.0048 s)
+link: 975 frames, 2717784 payload bits sent, 0 bad responses
+PASS: 4 image(s), 3136 pixels bit-exact (batch 4, Mode B LVDS, LCLK 10 ns (200 Mb/s per lane))
+tb/dla_engine_chip_gan_b4_tb.sv:301: $finish called at 19048807000 (1ps)
+------------------------------------------
+SRAM CEN check lines: 0 (expected 0)
+vvp rc    : 0
+wall      : 1134 s
+end       : 2026-12-01T19:59:23+01:00
+GLS_G2_EXIT 0

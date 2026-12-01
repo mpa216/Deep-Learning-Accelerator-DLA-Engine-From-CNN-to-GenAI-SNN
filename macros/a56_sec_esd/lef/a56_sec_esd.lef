@@ -25,7 +25,7 @@ MACRO a56_sec_esd
     ANTENNADIFFAREA 800.0000 ;
     PORT
       LAYER Metal2 ;
-        RECT 27.635 0.000 56.235 6.250 ;
+        RECT 27.635 0.500 56.235 6.250 ;
     END
   END to_gate
   PIN VDD
@@ -48,9 +48,10 @@ MACRO a56_sec_esd
       LAYER Metal1 ;
         RECT 0.000 0.000 89.495 75.650 ;
       LAYER Metal2 ;
-        RECT 0.000 0.000 27.335 6.550 ;
-        RECT 56.535 0.000 66.455 70.100 ;
-        RECT 66.455 0.000 89.495 75.650 ;
+        RECT 0.000 0.000 89.495 0.200 ;
+        RECT 0.000 0.200 27.335 6.550 ;
+        RECT 56.535 0.200 66.455 70.100 ;
+        RECT 66.455 0.200 89.495 75.650 ;
         RECT 0.000 6.550 56.535 70.100 ;
         RECT 0.000 70.100 21.535 75.650 ;
       LAYER Metal3 ;

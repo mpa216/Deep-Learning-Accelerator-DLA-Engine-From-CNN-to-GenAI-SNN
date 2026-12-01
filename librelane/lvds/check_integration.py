@@ -498,7 +498,8 @@ for port, mpin in LVDS_PORTS.items():
     ok = (len(pad) == 1 and len(a) == 1 and len(t) == 1 and len(r) == 1
           and a[0].xMin() == pad[0].xMin() and a[0].xMax() == pad[0].xMax()
           and t[0].xMin() <= r[0].xMin() and r[0].xMax() <= t[0].xMax()
-          and t[0].yMin() == rx_top and r[0].yMax() == rx_top)
+          and t[0].yMin() - rx_top == int(round(0.5 * dbu)) and r[0].yMax() == rx_top)   # LEF pin lifted 0.5 um
+          # (so OpenDB does not take the Metal2 / Metal3 pin pair for an abutment connection)
     geo[port] = {"pad_x": [round(um(pad[0].xMin()), 3), round(um(pad[0].xMax()), 3)] if pad else None,
                  "ASIG5V_x": [round(um(a[0].xMin()), 3), round(um(a[0].xMax()), 3)] if a else None,
                  "to_gate_x": [round(um(t[0].xMin()), 3), round(um(t[0].xMax()), 3)] if t else None,
@@ -506,8 +507,8 @@ for port, mpin in LVDS_PORTS.items():
     if not ok:
         bad11.append(port)
 report("esd_geometry", not bad11,
-       "each ESD cell's ASIG5V bar = its pad pin's x span exactly; its to_gate stub covers its RX pin's x, and both "
-       "sit on the receiver's top edge (the ESD row abuts the receiver)",
+       "each ESD cell's ASIG5V bar = its pad pin's x span exactly; its to_gate pin covers its RX pin's x and starts "
+       "0.5 um above the receiver's top edge (the ESD row abuts the receiver; the drawn stub reaches the edge)",
        geo if not bad11 else {"bad": bad11, "geometry": geo})
 
 print(f"INTEGRATION_CHECKS {'PASS' if fails == 0 else 'FAIL'} ({fails} failed)")

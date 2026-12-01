@@ -1,5 +1,5 @@
-regression start 2026-11-30T09:24:51+01:00
-L3 verilator: 0 errors, 20 warnings (0 in new/changed link files)
+regression start 2026-12-01T17:20:11+01:00
+L3 verilator: 0 errors, 102 warnings (0 in new/changed link files, 82 in the AS cell library model)
 ######## R1 dla_engine_top_d3004_tb
 PASS: output -34139 matches expected
 >> R1 rc=0 wall=1s PASS
@@ -20,16 +20,16 @@ PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge)
 >> R6 rc=0 wall=3s PASS
 ######## R8 dla_apb_tb
 PASS: all 16 C values match golden over APB3; C reads wait-stated (16); PSLVERR ok
->> R8 rc=0 wall=1s PASS
+>> R8 rc=0 wall=0s PASS
 ######## R9 dla_xprop_tb
 PASS: X-prop demonstrated (uninit->X) and cured by init (C=256 exact)
->> R9 rc=0 wall=0s PASS
+>> R9 rc=0 wall=1s PASS
 ######## M1 dla_engine_chip_modeb_tb
 PASS: Mode B link, all checks (T1-T10)
 >> M1 rc=0 wall=7s PASS
 ######## M2 hs_async_fifo_tb
 PASS: hs_async_fifo, 15000 words through 5 clock pairs, no loss / duplication / reorder
->> M2 rc=0 wall=1s PASS
+>> M2 rc=0 wall=2s PASS
 >> F1 dla_controller  rc=0 DONE (PASS, rc=0) asserts=5
 >> F3 dla_link_sel prove rc=0 DONE (PASS, rc=0) asserts=6
 >> F8 hs_ctrl prove rc=0 DONE (PASS, rc=0) asserts=10
@@ -40,5 +40,5 @@ PASS: hs_async_fifo, 15000 words through 5 clock pairs, no loss / duplication / 
 >> F13 mutant (FIFO never reports empty) rc=2 killed: Assert failed in hs_async_fifo_props: a_nonempty_ok
 ######## U1 UVM
 >> U1 rc=0 TESTS=1 PASS=1 FAIL=0 SKIP=0
-regression end 2026-11-30T09:30:48+01:00
+regression end 2026-12-01T17:25:22+01:00
 REGRESSION_EXIT 0

@@ -1,0 +1,8 @@
+main exit 0 (1073 s)
+antenna exit 1 (456 s)
+density exit 1 (43 s)
+via-array exit 0
+/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-30/work/kdrc_esd5e/antenna/dla_engine_chip_antenna.lyrdb: 11 categories, 0 items 
+/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-30/work/kdrc_esd5e/density/dla_engine_chip_density.lyrdb: 12 categories, 6 items {'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+/foss/designs/.claude/worktrees/lvds-main-review/verification/2026-11-30/work/kdrc_esd5e/main/dla_engine_chip_main.lyrdb: 660 categories, 0 items 
+KDRC_DONE

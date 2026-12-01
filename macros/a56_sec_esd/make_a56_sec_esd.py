@@ -37,6 +37,12 @@ VDD_BAR = (36.0, 41.0)  # Metal3 VDD bar
 BAR_INSET = 0.5        # bar ends inset from the wrapper's side edges
 OBS_GAP = 0.30         # gap between a pin shape and the obstruction drawn around it (>= Metal spacing 0.28)
 STUB_H = 6.25          # height of the to_gate pin stub on the bottom edge (pure to_gate Metal2 up to here)
+# The LEF to_gate pin starts PIN_LIFT above the cell's bottom edge (the drawn Metal2 still reaches the edge).  When
+# the pin touched the edge, it touched the receiver's RX pin of the abutting macro, and OpenDB's
+# dbNet::isConnectedByAbutment() -- which compares the two pins' rectangles regardless of layer (Metal2 here,
+# Metal3 there) -- reported the net as connected, so global routing skipped it: run acv_mb_esd4 left all six
+# ESD-to-receiver nets unrouted and failed LVS.  Lifted, the router joins them with a short Metal3 hop and a Via2.
+PIN_LIFT = 0.5
 VIA, VSPACE, VENC = 0.26, 0.36, 0.20   # Via2: size, spacing (array rule V2.2b), metal enclosure
 
 LAY = {"M1": (34, 0), "V1": (35, 0), "M2": (36, 0), "M2_LABEL": (36, 10),
@@ -183,11 +189,15 @@ def main():
 
     # ---- LEF ----------------------------------------------------------------------------------
     full = kdb.Region(kdb.Box(0, 0, u(W), u(H)))
-    pin_m2 = kdb.Region(asig) + kdb.Region(stub_box)
+    # the to_gate PIN starts PIN_LIFT above the bottom edge (see PIN_LIFT); the drawn stub below it is obstructed
+    tog_pin = kdb.Box(stub_box.left, stub_box.bottom + u(PIN_LIFT), stub_box.right, stub_box.top)
+    pin_m2 = kdb.Region(asig) + kdb.Region(tog_pin)
     obs_m2 = full - pin_m2.sized(u(OBS_GAP))
-    # Metal3: open over the bars (power pins) and over the two signal pins (so the router may drop a Via2
-    # onto them from Metal3); blocked elsewhere, so no wire runs over the 6 V wells and the to_gate comb.
-    open_m3 = (kdb.Region(bars["VSS"]) + kdb.Region(bars["VDD"]) + pin_m2).sized(u(OBS_GAP))
+    # Metal3: open over the bars (power pins) and over the two signal pins, the to_gate column right down to the
+    # bottom edge (the router reaches the stub with Metal3 coming up from the receiver's RX strip and drops a Via2
+    # onto it); blocked elsewhere, so no wire runs over the 6 V wells and the to_gate comb.
+    open_m3 = (kdb.Region(bars["VSS"]) + kdb.Region(bars["VDD"]) + kdb.Region(asig)
+               + kdb.Region(stub_box)).sized(u(OBS_GAP))
     obs_m3 = full - open_m3
 
     def rects(reg):
@@ -232,7 +242,7 @@ def main():
     # ANTENNADIFFAREA: the eight diodes hang on to_gate; ASIG5V reaches them through the poly resistor,
     # which conducts during processing, so the same diodes protect it (the cell has no gate of its own).
     pin("ASIG5V", "SIGNAL", "Metal2", [asig], DIODE_AREA_UM2)
-    pin("to_gate", "SIGNAL", "Metal2", [stub_box], DIODE_AREA_UM2)
+    pin("to_gate", "SIGNAL", "Metal2", [tog_pin], DIODE_AREA_UM2)
     pin("VDD", "POWER", "Metal3", [bars["VDD"]])
     pin("VSS", "GROUND", "Metal3", [bars["VSS"]])
     lef.append("  OBS")
@@ -285,6 +295,7 @@ def main():
            "cells_renamed": {o: n for o, n in renames.values()},
            "ASIG5V_m2": [d(asig.left), d(asig.bottom), d(asig.right), d(asig.top)],
            "to_gate_stub_m2": [d(stub_box.left), d(stub_box.bottom), d(stub_box.right), d(stub_box.top)],
+           "to_gate_lef_pin_m2": [d(tog_pin.left), d(tog_pin.bottom), d(tog_pin.right), d(tog_pin.top)],
            "to_gate_full_bbox_m2": [d(x) for x in (owner["to_gate"].bbox().left, owner["to_gate"].bbox().bottom,
                                                    owner["to_gate"].bbox().right, owner["to_gate"].bbox().top)],
            "VDD_strip_m2": [d(vdd_strip.left), d(vdd_strip.bottom), d(vdd_strip.right), d(vdd_strip.top)],

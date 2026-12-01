@@ -123,12 +123,36 @@ Per tile at 200 Mb/s (all four columns): two 1024-byte bursts + START + compute 
 | `formal/hs_ctrl.sby`: no write/START while busy, no TX overflow, START only after a matching CRC, … | proven (k-induction) |
 | Synthesis + OpenSTA, ss 125 °C 3.0 V, ideal clocks | core +13.65 ns; LCLK domain +0.59 ns at 100 MHz (the DDR input budget itself); every crossing lands on a FIFO synchroniser, FIFO data or the flag synchroniser |
 
-## 7. Open for the re-harden (not run yet)
+## 7. Layout (rebuilt 2026-12-01/02, run `acv_mb_esd5e`; reports in `signoff/A56_modeb_esd/`)
 
-- CTS must build a tree for `lclk` from the macro pin `u_lvds/RX0_O` (unverified in OpenROAD).
-- The DDR input window at 200 Mb/s is about ±0.6 ns after the 1 ns skew budget: after CTS the hold
-  fixer will delay the data lanes to match the LCLK tree; check the post-route slack at 100 MHz, and
-  keep 100 Mb/s as the guaranteed rate if it is thin.
-- Gate-level simulation of the Mode B tests on the new netlist.
-- MISO in Mode B is a CMOS output at 50–100 Mb/s: board signal integrity and the host's sampling-phase
-  training are bring-up tasks (TEST_PLAN T16).
+Each item below was an open question before the rebuild.
+
+- **Clock tree.** CTS builds a separate tree for `lclk` (237 flip-flops).
+- **Receiver-output buffers.** Each receiver output leaves through one `clkbuff_4` placed directly under its pin
+  (`u_rxbuf_lclk`, `u_rxbuf_data`, `u_rxbuf_frm`):
+  - **Load.** Each RXk_O drives 7 fF against its 30 fF limit. Without the buffers, run `acv_mb_esd2` made RX0_O
+    drive the clock-tree root 773 µm away, about 65 fF.
+  - **Lane matching.** The forwarded clock and the data lanes pass through the same cell.
+- **DDR timing in the flow.** The SDC's DDR input delays sit on the data and frame buffers' outputs. LibreLane's
+  OpenSTA 2.7 ignores input delays on the receiver's own pins, because the macro has no Liberty arcs. So before
+  this change the capture flip-flops were never timed or repaired in the flow. The data buffer's own delay is
+  added as a bound (0 to 0.40 ns); the routed delays, 0.111–0.298 ns, fall inside it.
+- **DDR capture at 200 Mb/s, 9 corners (OpenSTA 3.1, routed SPEF).**
+  - **Setup** is ≥ +0.915 ns.
+  - **Hold** is ≥ +0.175 ns at the slow corner. That figure conservatively counts the data buffer as 0 ns; the
+    real margin is about 0.11 ns larger.
+  - **Rate.** 200 Mb/s holds at every corner, so it is the guaranteed rate.
+- **Clock-domain crossings** meet their 10 ns bound by ≥ 3.0 ns.
+- **Gate-level simulation** passes on the routed netlist:
+  - the Mode B chip test, T1–T10;
+  - the four-image GAN over Mode B at 200 Mb/s, 3,136/3,136 pixels;
+  - the CMOS pad test.
+
+  All three end at the same simulated time as RTL.
+- **Secondary ESD.** One cell sits between each pad and the receiver (`macros/a56_sec_esd/`). It adds 0.59 pF and
+  about 80 ps of receiver delay at 200 Mb/s (`macros/a56_sec_esd/check/rx_impact_asdrawn.log`).
+
+Still open:
+
+- MISO in Mode B is a CMOS output at 50–100 Mb/s. Board signal integrity and the host's sampling-phase training
+  are bring-up tasks (TEST_PLAN T16).

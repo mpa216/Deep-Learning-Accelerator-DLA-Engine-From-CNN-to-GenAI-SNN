@@ -111,22 +111,25 @@ pins:
   - name: DVSS                      # W22 (gf180mcu_fd_io__dvss)
     io_type: ground
 
-  # --- LVDS receiver link (branch lvds-integration; macro lvds_rx_x3, Mode A) ---
+  # --- LVDS receiver link (macro lvds_rx_x3; Mode B since 2026-11-30) ---
   # Appended after DVSS so W12-W22 keep their slots; appended pins are assumed to land
-  # on the free north slots N01, N02, ... in order (to be confirmed by the organizers'
-  # regenerated DEF template; ours is derived from the existing frame,
-  # librelane/A56_ACV_lvds.def). N01-N16 are already asig_5p0 pads in the frame.
+  # on the free north slots N01, N02, ... in order (confirmed by the organizers' official
+  # 18-pin template of 2026-11-26; the flow's copy is librelane/A56_ACV_lvds.def).
+  # Each analog pad reaches the receiver through one secondary-ESD cell inside the block
+  # (macros/a56_sec_esd = the organizers' io_secondary_5p0, 90 ohm + 6 V diodes): the template
+  # notes the secondary_esd flag is ignored, so teams add it themselves. Pin names keep the
+  # Mode A lane names; in Mode B lane 0 carries the forwarded clock, lane 1 DDR data, lane 2 FRAME_N.
   - name: LINK_SEL                  # N01 (gf180mcu_fd_io__in_c) 0 = CMOS serial pins (pad pull-down on), 1 = LVDS lanes
     io_type: input_cmos
-  - name: LVDS_SCLK_P               # N02 (asig_5p0) -> lvds_rx_x3 lane 0 (SCLK), P
+  - name: LVDS_SCLK_P               # N02 (asig_5p0) -> secondary ESD -> lvds_rx_x3 lane 0 (LCLK), P
     io_type: analog
-  - name: LVDS_SCLK_N               # N03 (asig_5p0) -> lane 0, N
+  - name: LVDS_SCLK_N               # N03 (asig_5p0) -> secondary ESD -> lane 0, N
     io_type: analog
-  - name: LVDS_MOSI_P               # N04 (asig_5p0) -> lane 1 (MOSI), P
+  - name: LVDS_MOSI_P               # N04 (asig_5p0) -> secondary ESD -> lane 1 (DATA, DDR), P
     io_type: analog
-  - name: LVDS_MOSI_N               # N05 (asig_5p0) -> lane 1, N
+  - name: LVDS_MOSI_N               # N05 (asig_5p0) -> secondary ESD -> lane 1, N
     io_type: analog
-  - name: LVDS_CSN_P                # N06 (asig_5p0) -> lane 2 (CS_N), P
+  - name: LVDS_CSN_P                # N06 (asig_5p0) -> secondary ESD -> lane 2 (FRAME_N), P
     io_type: analog
-  - name: LVDS_CSN_N                # N07 (asig_5p0) -> lane 2, N
+  - name: LVDS_CSN_N                # N07 (asig_5p0) -> secondary ESD -> lane 2, N
     io_type: analog

@@ -14,10 +14,10 @@ u = blk.getDbUnitsPerMicron()
 
 # row area per region
 rows = [r.getBBox() for r in blk.getRows()]
-REG = {  # name: (x0, y0, x1, y1) in um -- geometry of runs acv_mb_esd2/esd3 (CORE y from 20, A row 219.17, B row 514.78)
-    "bottom strip (below A row)": (40, 20, 1600, 219.17),
-    "mid channel (A top 444.10 .. B bottom 514.78)": (40, 444.10, 1600, 514.78),
-    "mid channel east (x 1250-1600)": (1250, 444.10, 1600, 514.78),
+REG = {  # name: (x0, y0, x1, y1) in um -- geometry of runs acv_mb_esd2/esd3 (CORE y from 20, A row 203.49 since esd4, B row 514.78)
+    "bottom strip (below A row)": (40, 20, 1600, 203.49),
+    "mid channel (A top 428.42 .. B bottom 514.78)": (40, 428.42, 1600, 514.78),
+    "mid channel x 900-1250": (900, 428.42, 1250, 514.78),
     "channel B top 739.71 .. receiver 800.15": (40, 739.71, 1600, 800.15),
     "west channel (x 40-190)": (40, 20, 189.9, 1070),
     "north-east (x 771-1600, y 740-1070)": (771.05, 739.71, 1600, 1070),

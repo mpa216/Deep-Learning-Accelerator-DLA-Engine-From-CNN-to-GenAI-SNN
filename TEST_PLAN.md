@@ -43,8 +43,9 @@ eight SRAMs, because their chip enable (CEN) was tied low and every macro read o
 2026-11-30 CEN fix a macro is enabled only on cycles that use it (Liberty: about 677 pJ per enabled
 clock per macro, essentially 0 when disabled), so expect roughly 11 mW for the logic at 25 MHz plus
 about 135 mW only during each 256-cycle compute burst: an average of roughly 12 mW over a CMOS-link
-image and 30–35 mW at the full Mode B rate (estimates from the Liberty energies; re-measure after the
-re-harden). At a 1 MHz bring-up clock expect only a few mA. The LVDS receiver adds about
+image and 30–35 mW at the full Mode B rate (estimates from the Liberty energies). The rebuilt layout
+(run `acv_mb_esd5e`, 2026-12-02) reports 39.2 mW at 25 MHz (tt, the flow's default switching activity), with IR drop
+at most 0.9 % (`signoff/A56_modeb_esd/`). At a 1 MHz bring-up clock expect only a few mA. The LVDS receiver adds about
 2.4 mA (typical; at most 3.5 mA) while `LINK_SEL` = 1, and about 0.1 µA while it is off.
 
 ## 2. Equipment
@@ -177,8 +178,12 @@ All on `main`, all bit-exact against Python goldens:
   and on the routed netlist (`tb/dla_engine_chip_lvds_tb.sv`); full GAN 784/784 over the LVDS link at
   RTL (`tb/dla_engine_chip_gan_tb.sv`, `+define+LVDS_LINK`); formal proof of the link select
   (`formal/dla_link_sel.sby`); the receiver's own verification over 45 corners and Monte Carlo, before
-  and after layout (`analog/lvds_rx/LVDS_RX_DESIGN_RECORD.md`); layout reports of the layout of
-  record (run `acv_lvds7b`) in `signoff/A56_lvds_phase3/`.
+  and after layout (`analog/lvds_rx/LVDS_RX_DESIGN_RECORD.md`); layout reports of the Mode A layout
+  (run `acv_lvds7b`) in `signoff/A56_lvds_phase3/`.
+- Mode B + secondary-ESD layout (branch `lvds-mode-b`, run `acv_mb_esd5e`, 2026-12-02): DRC, foundry deck,
+  antenna, LVS and XOR clean; 9-corner timing met, including the 200 Mb/s DDR capture. On the routed netlist, the
+  Mode B chip test, the four-image GAN over Mode B (3,136/3,136 pixels) and the CMOS pad test all pass
+  (`signoff/A56_modeb_esd/`).
 
 ## 8. Open dependencies
 

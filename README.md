@@ -19,9 +19,15 @@ serial host bridge.
 > [`signoff/A56_lvds_phase3/`](signoff/A56_lvds_phase3/), record in
 > [`analog/lvds_rx/LVDS_INTEGRATION.md`](analog/lvds_rx/LVDS_INTEGRATION.md), details in section VIII.
 
-> **Revision 2026-11-30 (branch `lvds-mode-b`): Mode B, batch 4, CEN fix — RTL verified, layout NOT yet
-> rebuilt.** `gds/` and `verilog/` on this branch are still the Mode A layout of record (`acv_lvds7b`);
-> the re-harden is the next, owner-approved step.
+> **Revision 2026-11-30 / 12-02 (branch `lvds-mode-b`): Mode B, batch 4, CEN fix, secondary ESD. Layout
+> rebuilt and signed off** (run `acv_mb_esd5e`; reports in [`signoff/A56_modeb_esd/`](signoff/A56_modeb_esd/)).
+> `gds/` and `verilog/` on this branch are this layout:
+> - **Layout checks:** Magic DRC 0, KLayout foundry deck 0, antenna 0 (both checkers), LVS "Circuits match uniquely",
+>   XOR 0, IR drop ≤ 0.9 %, 39 mW.
+> - **Timing, 9 corners:** setup +0.665 ns and hold +0.117 ns; the 200 Mb/s DDR capture has ≥ +0.915 / +0.175 ns.
+> - **Gate-level simulation:** four images over Mode B, 3,136/3,136 pixels bit-exact.
+> - **Secondary ESD:** six cells, `macros/a56_sec_esd/`, the organizers' `io_secondary_5p0`, one between each LVDS
+>   pad and the receiver. In the floorplan, the receiver moved down under them and the SRAM grid moved down.
 > - **Mode B LVDS link** replaces Mode A on the same seven pins: lane 0 carries the host's forwarded
 >   clock (50–100 MHz), lane 1 DDR data (100–200 Mb/s), lane 2 a frame marker; burst writes, START and
 >   burst C reads (on MISO at the LCLK rate) through two dual-clock FIFOs (`rtl/hs_*.v`). Record:
@@ -38,7 +44,9 @@ serial host bridge.
 >   cycles that read or write; it passes on the vendor model and on a stricter project model, and
 >   removes the always-on SRAM power (135 of 146 mW).
 > - Pad options: `CS_N` pull-up, `rst_n` pull-down, Schmitt SCLK/MOSI/CS_N, slow slew on the status pins.
-> - Evidence: [`verification/2026-11-30/`](verification/2026-11-30/) (logs, data, scripts).
+> - Evidence: [`verification/2026-11-30/`](verification/2026-11-30/) (logs, data, scripts) and
+>   [`signoff/A56_modeb_esd/`](signoff/A56_modeb_esd/) (layout).
+> - The Mode A layout of record (`acv_lvds7b`, described just above) stays on branch `main-lvds`.
 
 The **all-digital version** (11 pad terminals; commit `9be761d`, the submission on `main` until the LVDS merge) is **signed off** — Magic DRC = 0,
 the PDK's KLayout foundry deck = 0 (598 rules, plus antenna), Netgen LVS "Circuits match uniquely",
@@ -408,6 +416,32 @@ directly under its pad, so each pad-to-receiver wire is a straight ~40 µm drop:
 | Power (tt, SPEF) | ≈ 125 mW, + ≈ 8 mW while the LVDS receiver is on |
 | Gate-level simulation (routed netlist) | bit-exact over CMOS, LVDS and CMOS again; the original pad test passes at the same instant as at RTL |
 | Footprint | inside the official 1620 × 1110 µm block (GDS top cell 1620.000 × 1110.000 µm) |
+
+**The Mode B + secondary-ESD version (branch `lvds-mode-b`, 2026-12-02).** This version contains:
+
+- the same chip with the Mode B link (`rtl/hs_*.v`) and the SRAM CEN fix;
+- six secondary-ESD cells (`macros/a56_sec_esd/`, the organizers' `io_secondary_5p0`) at the top of the core,
+  each directly under its pad;
+- the receiver, moved down 75.65 µm to abut those cells;
+- one output buffer under each receiver output;
+- the SRAM rows, moved down (the A row by 94.08 µm and the B row by 62.72 µm, so the channel between them widened
+  from 55 to 86.4 µm).
+
+Run `acv_mb_esd5e` is `config_acv_lvds.yaml` plus two antenna ECO diodes
+(`verification/2026-11-30/scripts/eco_antenna_esd5.sh`). Reports are in
+[`signoff/A56_modeb_esd/`](signoff/A56_modeb_esd/).
+
+| Metric | Value |
+|---|---|
+| Magic DRC | 0 |
+| KLayout foundry deck (variant D) | 0 (660 categories); antenna 0; via-array Vn.2b 0; density: the same whole-die findings (no fill) |
+| Netgen LVS / GDS XOR | 0 / 0 — "Circuits match uniquely" (31,163 devices) |
+| Antenna (OpenROAD) | 0 nets |
+| Setup / hold ws (worst of 9 corners, SPEF) | +0.665 ns / +0.117 ns; the core clock alone has many ns of setup slack, the worst paths are the 100 MHz LVDS clock's |
+| DDR capture at 200 Mb/s (OpenSTA 3.1, 9 corners) | setup ≥ +0.915 ns, hold ≥ +0.175 ns |
+| Power (tt) · IR drop | 39.2 mW · DVDD 25.4 mV / DVSS 29.8 mV (≤ 0.9 %) |
+| Gate-level simulation (routed netlist) | Mode B chip test, CMOS pad test, and four GAN images over Mode B at 200 Mb/s: all bit-exact, same end times as RTL |
+| Footprint | inside the official 1620 × 1110 µm block |
 
 Five things the LVDS version needed (details in `analog/lvds_rx/LVDS_INTEGRATION.md`): each analog
 pin is **one rectangle** spanning its pad's eight ASIG5V fingers — LibreLane turns every template

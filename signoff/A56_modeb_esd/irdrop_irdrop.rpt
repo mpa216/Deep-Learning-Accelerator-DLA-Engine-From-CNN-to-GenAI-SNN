@@ -1,0 +1,26 @@
++ analyze_power_grid -net DVDD -voltage_file /foss/designs/.claude/worktrees/lvds-main-review/librelane/runs/acv_mb_esd5e/13-openroad-irdropreport/net-DVDD.csv
+[INFO PSM-0040] All shapes on net DVDD are connected.
+########## IR report #################
+Net              : DVDD
+Corner           : nom_tt_025C_3v30
+Total power      : 4.61e-02 W
+Supply voltage   : 3.30e+00 V
+Worstcase voltage: 3.27e+00 V
+Average voltage  : 3.28e+00 V
+Average IR drop  : 2.26e-02 V
+Worstcase IR drop: 2.54e-02 V
+Percentage drop  : 0.77 %
+######################################
++ analyze_power_grid -net DVSS -voltage_file /foss/designs/.claude/worktrees/lvds-main-review/librelane/runs/acv_mb_esd5e/13-openroad-irdropreport/net-DVSS.csv
+[INFO PSM-0040] All shapes on net DVSS are connected.
+########## IR report #################
+Net              : DVSS
+Corner           : nom_tt_025C_3v30
+Total power      : 4.61e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.98e-02 V
+Average voltage  : 2.69e-02 V
+Average IR drop  : 2.69e-02 V
+Worstcase IR drop: 2.98e-02 V
+Percentage drop  : 0.90 %
+######################################

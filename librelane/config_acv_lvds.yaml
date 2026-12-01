@@ -257,7 +257,9 @@ FP_TEMPLATE_COPY_POWER_PINS: true
 # ESD/MODE B (2026-12-01, run acv_mb_esd4): 60. With the 5 um halos below, utilization at global placement is about
 # 54.6 % (acv_mb_esd2: 57.98 % at 62); a target a few points above it spreads the cells evenly, which leaves room
 # next to every pin for its antenna diode.
-PL_TARGET_DENSITY_PCT: 60
+# ESD/MODE B (2026-12-01, run acv_mb_esd5): 57 (acv_mb_esd4 placed at 54.25 % utilization with 60 and still filled
+# the SRAM mid channel to 66-72 % after diode insertion).
+PL_TARGET_DENSITY_PCT: 57
 # (run acv_mb_esd2 raised PL_MAX_DISPLACEMENT_Y to 200: the legalizer then put antenna diodes up to 250 um from the
 # pins they protect, where they protect nothing. Back to the default 100 um since acv_mb_esd4.)
 
@@ -300,8 +302,11 @@ RSZ_DONT_TOUCH_RX: "LVDS_.*"
 # (after global placement and again after global routing).  Post-route timing repair is on as well: the SRAM
 # CEN pins now carry logic (the CEN fix) and need about 2 ns of hold padding at ss, best fixed on routed
 # parasitics; it also re-checks the 100 MHz DDR input paths of the Mode B link.
-DESIGN_REPAIR_MAX_WIRE_LENGTH: 800
-GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 800
+# ESD/MODE B (2026-12-01, run acv_mb_esd5): 400 um, was 800 (acv_mb_esd2..4). acv_mb_esd4's last two antenna
+# violations were 839-866 um nets, mostly Metal4/5, ending at a buffer the 800 um repair had just inserted; halving
+# the limit halves the upper-metal area a gate can collect.
+DESIGN_REPAIR_MAX_WIRE_LENGTH: 400
+GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 400
 RUN_POST_GRT_DESIGN_REPAIR: true
 RUN_POST_GRT_RESIZER_TIMING: true
 
