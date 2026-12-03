@@ -1,0 +1,46 @@
+== 1. chip SSCS_2026_09.v8.gds: dbu 0.001 um, 1864 cells, top cell(s): SSCS_2026_09
+   top 'SSCS_2026_09': extent (0.0, 0.0, 2935.0, 2935.0) um (2935.0 x 2935.0)
+   PR_bndry (0/0) shapes in the top cell: []
+   8 instances of 8 cells in the top; the 15 largest:
+     SSCS_2026_09_lvs                           x1    at (0.0, 0.0, 2935.0, 2935.0)  (2935.0 x 2935.0)
+     METAL1_FILL                                x1    at (0.0, 0.0, 2935.0, 2935.0)  (2935.0 x 2935.0)
+     METAL2_FILL                                x1    at (0.0, 0.0, 2935.0, 2935.0)  (2935.0 x 2935.0)
+     METAL3_FILL                                x1    at (0.0, 0.0, 2935.0, 2935.0)  (2935.0 x 2935.0)
+     METAL4_FILL                                x1    at (0.0, 0.0, 2935.0, 2935.0)  (2935.0 x 2935.0)
+     METAL5_FILL                                x1    at (0.0, 0.0, 2935.0, 2935.0)  (2935.0 x 2935.0)
+     COMP_FILL                                  x1    at (0.0, 0.0, 2934.6, 2934.6)  (2934.6 x 2934.6)
+     POLY2_FILL                                 x1    at (1.3, 1.3, 2934.9, 2934.9)  (2933.6 x 2933.6)
+
+== 2. A56 = cell 'A56_dla_engine_chip' (sub-cells renamed 'A56__<name>')
+   cell 'A56_dla_engine_chip': 1 placement(s): origin (350.0, 1460.0) rot 0 mirror True
+   its PR_bndry: [(0.0, 0.0, 1620.0, 1110.0)]   expected for the current layout: [(0.0, 0.0, 1620.0, 1110.0)]
+   its extent: (0.0, 0.0, 1645.54, 1110.0)
+   LVDS macros inside: none   expected: ['lvds_rx_x3', 'a56_sec_esd']
+   top-level labels: 73; LVDS_* labels: ['LVDS_CSN_N', 'LVDS_CSN_P', 'LVDS_MOSI_N', 'LVDS_MOSI_P', 'LVDS_SCLK_N', 'LVDS_SCLK_P']
+   VERDICT: NOT our current layout
+   layers reaching furthest right (x um): [(1645.54, '81/0'), (1645.54, '46/0'), (1645.39, '41/0'), (1635.07, '21/0')]
+
+== 2b. project blocks in 'SSCS_2026_09_lvs': A56_dla_engine_chip (350.0, 350.0, 1995.54, 1460.0); A10_A (1475.0, 1475.0, 2585.0, 2585.0); A02_A (350.0, 1475.0, 1460.0, 2585.0); A13_adc_top (1980.0, 350.0, 2585.0, 1460.0)
+   OVERLAP A56_dla_engine_chip / A13_adc_top: 15.54 x 1110.0 um at (1980.0, 350.0, 1995.54, 1460.0)
+   current A56 outline (350.0, 350.0, 1970.0, 1460.0) vs A10_A: clear (gap x 0.0, y 15.0 um)
+   current A56 outline (350.0, 350.0, 1970.0, 1460.0) vs A02_A: clear (gap x 0.0, y 15.0 um)
+   current A56 outline (350.0, 350.0, 1970.0, 1460.0) vs A13_adc_top: clear (gap x 10.0, y 0.0 um)
+
+== 3. our 742 cells vs A56 in the chip: 655 present, 87 missing, 62 only in the chip, 45 with different content (expected 0 / 0 / 0 for the current layout)
+   missing: VIA_via3_4_10000_10000_4_4_1240_1240, VIA_via3_4_10000_5000_4_4_1240_1240, VIA_via3_4_1240_6000_6_1_1040_1040, VIA_via3_4_1390_6000_6_1_1040_1040, VIA_via3_4_1610_5600_5_1_1040_1040, VIA_via3_4_1840_6000_6_2_1040_1040, VIA_via3_4_1860_4260_4_2_1040_1040, VIA_via3_4_1880_4270_4_2_1040_1040, VIA_via3_4_2040_6000_6_2_1040_1040, VIA_via3_4_2240_6000_6_2_1040_1040, VIA_via3_4_2380_6000_6_2_1040_1040, VIA_via3_4_2480_5600_5_2_1040_1040 ...
+   only in the chip: VIA_via1_2_2500_1200_1_2_1040_1040, VIA_via3_4_1160_6000_6_1_1040_1040, VIA_via3_4_1610_6000_6_1_1040_1040, VIA_via3_4_1840_4260_4_2_1040_1040, VIA_via3_4_2240_4260_4_2_1040_1040, VIA_via3_4_2320_5600_5_2_1040_1040, VIA_via3_4_3240_6000_6_3_1040_1040, VIA_via3_4_3280_10280_10_3_1040_1040, VIA_via3_4_3280_14400_14_3_1040_1040, VIA_via3_4_3280_19050_18_3_1040_1040, VIA_via3_4_3280_29470_28_3_1040_1040, VIA_via3_4_3280_4900_4_3_1040_1040 ...
+   different: dla_engine_chip, gf180mcu_as_sc_mcu7t3v3__and2_2, gf180mcu_as_sc_mcu7t3v3__ao211_2, gf180mcu_as_sc_mcu7t3v3__ao21_2, gf180mcu_as_sc_mcu7t3v3__ao21b_2, gf180mcu_as_sc_mcu7t3v3__ao22_2, gf180mcu_as_sc_mcu7t3v3__ao31_2, gf180mcu_as_sc_mcu7t3v3__aoi211_2, gf180mcu_as_sc_mcu7t3v3__aoi21_2, gf180mcu_as_sc_mcu7t3v3__aoi21b_2, gf180mcu_as_sc_mcu7t3v3__aoi22_2, gf180mcu_as_sc_mcu7t3v3__aoi31_2, gf180mcu_as_sc_mcu7t3v3__buff_2, gf180mcu_as_sc_mcu7t3v3__buff_8, gf180mcu_as_sc_mcu7t3v3__clkbuff_12 ...
+
+== 3b. layers in our current layout but nowhere in this chip: ['62/0 Resistor (hi-R poly)']
+
+== 4. device marker layers in the chip, and which top-level cells carry them
+   55/0 Dualgate (5/6 V oxide): SSCS_2026_09_lvs
+   110/5 RES_MK: SSCS_2026_09_lvs
+   49/0 SAB: SSCS_2026_09_lvs
+   117/5 CAP_MK (MIM): SSCS_2026_09_lvs
+   75/0 FuseTop (MIM top plate): SSCS_2026_09_lvs
+   166/5 MOS_CAP_MK: SSCS_2026_09_lvs
+   115/5 DIODE_MK: SSCS_2026_09_lvs
+   24/5 ESD_MK: SSCS_2026_09_lvs
+   108/5 SramCore: SSCS_2026_09_lvs
+   112/1 V5_XTOR: SSCS_2026_09_lvs
