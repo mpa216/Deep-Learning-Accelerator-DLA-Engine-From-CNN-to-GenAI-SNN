@@ -9,20 +9,16 @@ origin_dbu:
 - 70000
 - 295000
 size_microns:
-- '1675'
+- '1620'
 - '1110'
 diearea_dbu:
 - 0
 - 0
-- 335000
+- 324000
 - 222000
-usable_area: 1859250
+usable_area: 1798200
 blockages: []
-metal2_blockages:
-- - 322000
-  - 221600
-  - 335000
-  - 222000
+metal2_blockages: []
 routing_blockage_layers:
 - Metal1
 - Metal2
@@ -1854,19 +1850,939 @@ pins:
     - 201272
     - 200
     - 203172
+- user_pin_name: LINK_SEL
+  default_project_pin: LINK_SEL_PU
+  project_pin: LINK_SEL_PU
+  cell_terminal: PU
+  padring_instance: N01
+  physical_pad_slot: N01
+  cell: gf180mcu_fd_io__in_c
+  direction: OUTPUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 89731
+    - 517000
+    - 89807
+    - 520946
+    extended_top_level:
+    - 89731
+    - 516800
+    - 89807
+    - 517000
+    translated_user:
+    - 19731
+    - 221800
+    - 19807
+    - 222000
+- user_pin_name: LINK_SEL
+  default_project_pin: LINK_SEL_PD
+  project_pin: LINK_SEL_PD
+  cell_terminal: PD
+  padring_instance: N01
+  physical_pad_slot: N01
+  cell: gf180mcu_fd_io__in_c
+  direction: OUTPUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 88858
+    - 517000
+    - 88934
+    - 521010
+    extended_top_level:
+    - 88858
+    - 516800
+    - 88934
+    - 517000
+    translated_user:
+    - 18858
+    - 221800
+    - 18934
+    - 222000
+- user_pin_name: LINK_SEL
+  default_project_pin: LINK_SEL
+  project_pin: LINK_SEL
+  cell_terminal: Y
+  padring_instance: N01
+  physical_pad_slot: N01
+  cell: gf180mcu_fd_io__in_c
+  direction: INPUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 76752
+    - 517000
+    - 76828
+    - 523050
+    extended_top_level:
+    - 76752
+    - 516800
+    - 76828
+    - 517000
+    translated_user:
+    - 6752
+    - 221800
+    - 6828
+    - 222000
+- user_pin_name: LVDS_SCLK_P
+  default_project_pin: LVDS_SCLK_P
+  project_pin: LVDS_SCLK_P
+  cell_terminal: ASIG5V
+  padring_instance: N02
+  physical_pad_slot: N02
+  cell: gf180mcu_fd_io__asig_5p0
+  direction: INOUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 107424
+    - 517000
+    - 107932
+    - 560126
+    extended_top_level:
+    - 107424
+    - 516800
+    - 107932
+    - 517000
+    translated_user:
+    - 37424
+    - 221800
+    - 37932
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 106288
+    - 517000
+    - 106796
+    - 560126
+    extended_top_level:
+    - 106288
+    - 516800
+    - 106796
+    - 517000
+    translated_user:
+    - 36288
+    - 221800
+    - 36796
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 105152
+    - 517000
+    - 105660
+    - 560126
+    extended_top_level:
+    - 105152
+    - 516800
+    - 105660
+    - 517000
+    translated_user:
+    - 35152
+    - 221800
+    - 35660
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 104016
+    - 517000
+    - 104524
+    - 560126
+    extended_top_level:
+    - 104016
+    - 516800
+    - 104524
+    - 517000
+    translated_user:
+    - 34016
+    - 221800
+    - 34524
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 102476
+    - 517000
+    - 102984
+    - 560126
+    extended_top_level:
+    - 102476
+    - 516800
+    - 102984
+    - 517000
+    translated_user:
+    - 32476
+    - 221800
+    - 32984
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 101340
+    - 517000
+    - 101848
+    - 560126
+    extended_top_level:
+    - 101340
+    - 516800
+    - 101848
+    - 517000
+    translated_user:
+    - 31340
+    - 221800
+    - 31848
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 100204
+    - 517000
+    - 100712
+    - 560126
+    extended_top_level:
+    - 100204
+    - 516800
+    - 100712
+    - 517000
+    translated_user:
+    - 30204
+    - 221800
+    - 30712
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 99068
+    - 517000
+    - 99576
+    - 560126
+    extended_top_level:
+    - 99068
+    - 516800
+    - 99576
+    - 517000
+    translated_user:
+    - 29068
+    - 221800
+    - 29576
+    - 222000
+- user_pin_name: LVDS_SCLK_N
+  default_project_pin: LVDS_SCLK_N
+  project_pin: LVDS_SCLK_N
+  cell_terminal: ASIG5V
+  padring_instance: N03
+  physical_pad_slot: N03
+  cell: gf180mcu_fd_io__asig_5p0
+  direction: INOUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 127424
+    - 517000
+    - 127932
+    - 560126
+    extended_top_level:
+    - 127424
+    - 516800
+    - 127932
+    - 517000
+    translated_user:
+    - 57424
+    - 221800
+    - 57932
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 126288
+    - 517000
+    - 126796
+    - 560126
+    extended_top_level:
+    - 126288
+    - 516800
+    - 126796
+    - 517000
+    translated_user:
+    - 56288
+    - 221800
+    - 56796
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 125152
+    - 517000
+    - 125660
+    - 560126
+    extended_top_level:
+    - 125152
+    - 516800
+    - 125660
+    - 517000
+    translated_user:
+    - 55152
+    - 221800
+    - 55660
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 124016
+    - 517000
+    - 124524
+    - 560126
+    extended_top_level:
+    - 124016
+    - 516800
+    - 124524
+    - 517000
+    translated_user:
+    - 54016
+    - 221800
+    - 54524
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 122476
+    - 517000
+    - 122984
+    - 560126
+    extended_top_level:
+    - 122476
+    - 516800
+    - 122984
+    - 517000
+    translated_user:
+    - 52476
+    - 221800
+    - 52984
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 121340
+    - 517000
+    - 121848
+    - 560126
+    extended_top_level:
+    - 121340
+    - 516800
+    - 121848
+    - 517000
+    translated_user:
+    - 51340
+    - 221800
+    - 51848
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 120204
+    - 517000
+    - 120712
+    - 560126
+    extended_top_level:
+    - 120204
+    - 516800
+    - 120712
+    - 517000
+    translated_user:
+    - 50204
+    - 221800
+    - 50712
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 119068
+    - 517000
+    - 119576
+    - 560126
+    extended_top_level:
+    - 119068
+    - 516800
+    - 119576
+    - 517000
+    translated_user:
+    - 49068
+    - 221800
+    - 49576
+    - 222000
+- user_pin_name: LVDS_MOSI_P
+  default_project_pin: LVDS_MOSI_P
+  project_pin: LVDS_MOSI_P
+  cell_terminal: ASIG5V
+  padring_instance: N04
+  physical_pad_slot: N04
+  cell: gf180mcu_fd_io__asig_5p0
+  direction: INOUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 147424
+    - 517000
+    - 147932
+    - 560126
+    extended_top_level:
+    - 147424
+    - 516800
+    - 147932
+    - 517000
+    translated_user:
+    - 77424
+    - 221800
+    - 77932
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 146288
+    - 517000
+    - 146796
+    - 560126
+    extended_top_level:
+    - 146288
+    - 516800
+    - 146796
+    - 517000
+    translated_user:
+    - 76288
+    - 221800
+    - 76796
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 145152
+    - 517000
+    - 145660
+    - 560126
+    extended_top_level:
+    - 145152
+    - 516800
+    - 145660
+    - 517000
+    translated_user:
+    - 75152
+    - 221800
+    - 75660
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 144016
+    - 517000
+    - 144524
+    - 560126
+    extended_top_level:
+    - 144016
+    - 516800
+    - 144524
+    - 517000
+    translated_user:
+    - 74016
+    - 221800
+    - 74524
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 142476
+    - 517000
+    - 142984
+    - 560126
+    extended_top_level:
+    - 142476
+    - 516800
+    - 142984
+    - 517000
+    translated_user:
+    - 72476
+    - 221800
+    - 72984
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 141340
+    - 517000
+    - 141848
+    - 560126
+    extended_top_level:
+    - 141340
+    - 516800
+    - 141848
+    - 517000
+    translated_user:
+    - 71340
+    - 221800
+    - 71848
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 140204
+    - 517000
+    - 140712
+    - 560126
+    extended_top_level:
+    - 140204
+    - 516800
+    - 140712
+    - 517000
+    translated_user:
+    - 70204
+    - 221800
+    - 70712
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 139068
+    - 517000
+    - 139576
+    - 560126
+    extended_top_level:
+    - 139068
+    - 516800
+    - 139576
+    - 517000
+    translated_user:
+    - 69068
+    - 221800
+    - 69576
+    - 222000
+- user_pin_name: LVDS_MOSI_N
+  default_project_pin: LVDS_MOSI_N
+  project_pin: LVDS_MOSI_N
+  cell_terminal: ASIG5V
+  padring_instance: N05
+  physical_pad_slot: N05
+  cell: gf180mcu_fd_io__asig_5p0
+  direction: INOUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 167424
+    - 517000
+    - 167932
+    - 560126
+    extended_top_level:
+    - 167424
+    - 516800
+    - 167932
+    - 517000
+    translated_user:
+    - 97424
+    - 221800
+    - 97932
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 166288
+    - 517000
+    - 166796
+    - 560126
+    extended_top_level:
+    - 166288
+    - 516800
+    - 166796
+    - 517000
+    translated_user:
+    - 96288
+    - 221800
+    - 96796
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 165152
+    - 517000
+    - 165660
+    - 560126
+    extended_top_level:
+    - 165152
+    - 516800
+    - 165660
+    - 517000
+    translated_user:
+    - 95152
+    - 221800
+    - 95660
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 164016
+    - 517000
+    - 164524
+    - 560126
+    extended_top_level:
+    - 164016
+    - 516800
+    - 164524
+    - 517000
+    translated_user:
+    - 94016
+    - 221800
+    - 94524
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 162476
+    - 517000
+    - 162984
+    - 560126
+    extended_top_level:
+    - 162476
+    - 516800
+    - 162984
+    - 517000
+    translated_user:
+    - 92476
+    - 221800
+    - 92984
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 161340
+    - 517000
+    - 161848
+    - 560126
+    extended_top_level:
+    - 161340
+    - 516800
+    - 161848
+    - 517000
+    translated_user:
+    - 91340
+    - 221800
+    - 91848
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 160204
+    - 517000
+    - 160712
+    - 560126
+    extended_top_level:
+    - 160204
+    - 516800
+    - 160712
+    - 517000
+    translated_user:
+    - 90204
+    - 221800
+    - 90712
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 159068
+    - 517000
+    - 159576
+    - 560126
+    extended_top_level:
+    - 159068
+    - 516800
+    - 159576
+    - 517000
+    translated_user:
+    - 89068
+    - 221800
+    - 89576
+    - 222000
+- user_pin_name: LVDS_CSN_P
+  default_project_pin: LVDS_CSN_P
+  project_pin: LVDS_CSN_P
+  cell_terminal: ASIG5V
+  padring_instance: N06
+  physical_pad_slot: N06
+  cell: gf180mcu_fd_io__asig_5p0
+  direction: INOUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 187424
+    - 517000
+    - 187932
+    - 560126
+    extended_top_level:
+    - 187424
+    - 516800
+    - 187932
+    - 517000
+    translated_user:
+    - 117424
+    - 221800
+    - 117932
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 186288
+    - 517000
+    - 186796
+    - 560126
+    extended_top_level:
+    - 186288
+    - 516800
+    - 186796
+    - 517000
+    translated_user:
+    - 116288
+    - 221800
+    - 116796
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 185152
+    - 517000
+    - 185660
+    - 560126
+    extended_top_level:
+    - 185152
+    - 516800
+    - 185660
+    - 517000
+    translated_user:
+    - 115152
+    - 221800
+    - 115660
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 184016
+    - 517000
+    - 184524
+    - 560126
+    extended_top_level:
+    - 184016
+    - 516800
+    - 184524
+    - 517000
+    translated_user:
+    - 114016
+    - 221800
+    - 114524
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 182476
+    - 517000
+    - 182984
+    - 560126
+    extended_top_level:
+    - 182476
+    - 516800
+    - 182984
+    - 517000
+    translated_user:
+    - 112476
+    - 221800
+    - 112984
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 181340
+    - 517000
+    - 181848
+    - 560126
+    extended_top_level:
+    - 181340
+    - 516800
+    - 181848
+    - 517000
+    translated_user:
+    - 111340
+    - 221800
+    - 111848
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 180204
+    - 517000
+    - 180712
+    - 560126
+    extended_top_level:
+    - 180204
+    - 516800
+    - 180712
+    - 517000
+    translated_user:
+    - 110204
+    - 221800
+    - 110712
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 179068
+    - 517000
+    - 179576
+    - 560126
+    extended_top_level:
+    - 179068
+    - 516800
+    - 179576
+    - 517000
+    translated_user:
+    - 109068
+    - 221800
+    - 109576
+    - 222000
+- user_pin_name: LVDS_CSN_N
+  default_project_pin: LVDS_CSN_N
+  project_pin: LVDS_CSN_N
+  cell_terminal: ASIG5V
+  padring_instance: N07
+  physical_pad_slot: N07
+  cell: gf180mcu_fd_io__asig_5p0
+  direction: INOUT
+  use: SIGNAL
+  rectangles:
+  - routing_layer: Metal2
+    top_level:
+    - 207424
+    - 517000
+    - 207932
+    - 560126
+    extended_top_level:
+    - 207424
+    - 516800
+    - 207932
+    - 517000
+    translated_user:
+    - 137424
+    - 221800
+    - 137932
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 206288
+    - 517000
+    - 206796
+    - 560126
+    extended_top_level:
+    - 206288
+    - 516800
+    - 206796
+    - 517000
+    translated_user:
+    - 136288
+    - 221800
+    - 136796
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 205152
+    - 517000
+    - 205660
+    - 560126
+    extended_top_level:
+    - 205152
+    - 516800
+    - 205660
+    - 517000
+    translated_user:
+    - 135152
+    - 221800
+    - 135660
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 204016
+    - 517000
+    - 204524
+    - 560126
+    extended_top_level:
+    - 204016
+    - 516800
+    - 204524
+    - 517000
+    translated_user:
+    - 134016
+    - 221800
+    - 134524
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 202476
+    - 517000
+    - 202984
+    - 560126
+    extended_top_level:
+    - 202476
+    - 516800
+    - 202984
+    - 517000
+    translated_user:
+    - 132476
+    - 221800
+    - 132984
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 201340
+    - 517000
+    - 201848
+    - 560126
+    extended_top_level:
+    - 201340
+    - 516800
+    - 201848
+    - 517000
+    translated_user:
+    - 131340
+    - 221800
+    - 131848
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 200204
+    - 517000
+    - 200712
+    - 560126
+    extended_top_level:
+    - 200204
+    - 516800
+    - 200712
+    - 517000
+    translated_user:
+    - 130204
+    - 221800
+    - 130712
+    - 222000
+  - routing_layer: Metal2
+    top_level:
+    - 199068
+    - 517000
+    - 199576
+    - 560126
+    extended_top_level:
+    - 199068
+    - 516800
+    - 199576
+    - 517000
+    translated_user:
+    - 129068
+    - 221800
+    - 129576
+    - 222000
 project_gds_size:
-  source_gds: /Users/kanobailey/chipathon/2026/gds/A56/dla_engine_chip.gds
+  source_gds: /home/mitch/integration-data/A56/gds/dla_engine_chip.gds
   top_cell: dla_engine_chip
-  layer: 0
-  datatype: 0
+  block_type: analog
   layout_dbu_microns: 0.001
-  rectangle_dbu:
+  physical_bbox_dbu:
+  - 40600
+  - 43240
+  - 1634360
+  - 1066120
+  physical_bbox_microns:
+  - '40.6'
+  - '43.24'
+  - '1634.36'
+  - '1066.12'
+  prboundary_dbu:
   - 0
   - 0
   - 1675000
   - 1110000
-  width_microns: '1675'
-  height_microns: '1110'
+  prboundary_microns:
+  - '0'
+  - '0'
+  - '1675'
+  - '1110'
+  width_microns: '1593.76'
+  height_microns: '1022.88'
   top_cell_text:
   - text: CS_N_CS
     layer: 36
@@ -2090,4 +3006,4 @@ project_gds_size:
   - text: wb_done_SL
     layer: 36
     datatype: 10
-participant_pin_count: 11
+participant_pin_count: 18

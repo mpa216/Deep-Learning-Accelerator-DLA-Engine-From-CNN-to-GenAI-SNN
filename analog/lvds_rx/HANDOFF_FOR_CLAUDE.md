@@ -123,7 +123,7 @@ The arithmetic is in §1.4 (source: the research session's integration analysis)
 1. **The ACV block has 27 pad slots; A56 uses 11.** The slots are W12–W22 and N01–N16 (source: the "Blocks" tab of `layout_announcement/Chipation 2026 project gds audit.xlsx`: `ACV | Pin order W12-W22,N01-N16 | Pin count 27`).
 2. **Pins are assigned to slots in `info.yaml` order**: W12 → W22, then N01 → N16, clockwise. **Appending** new pins after `DVSS` should leave W12–W22 unchanged and put the new pins on N01, N02, … in order. This is inferred from the pad map and Week-37 slide 16; the organizers must confirm it (§14.9 Q1).
 
-   **Authoritative pin map:** `info.yaml` and `layout_announcement/A56.def/A56/project_defs/ACV/A56_ACV_pad_map.yaml` (W12 = clk … W21 = DVDD, W22 = DVSS). **The pin comment in the header of `rtl/dla_engine_chip.sv` is stale.** It predates the 2026-08-25 template and still says N01 = DVSS. Ignore it.
+   **Authoritative pin map:** `info.yaml` and `layout_announcement/A56.def_2026-12-02/A56/project_defs/ACV/A56_ACV_pad_map.yaml` (W12 = clk … W21 = DVDD, W22 = DVSS). **The pin comment in the header of `rtl/dla_engine_chip.sv` is stale.** It predates the 2026-08-25 template and still says N01 = DVSS. Ignore it.
 3. **The official `io_type` list** (`origin/main:info.yaml` header):
    - `input_cmos`, `input_schmitt`, `bidirectional`, `bidirectional_24ma`
    - `analog` — `<name>` connects to `ASIG5V`; "secondary_esd flag is ignored"

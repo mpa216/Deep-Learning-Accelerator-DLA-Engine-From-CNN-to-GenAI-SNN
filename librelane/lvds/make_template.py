@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Write the ACV block template for the flow (FP_DEF_TEMPLATE = librelane/A56_ACV_lvds.def) from the
-organizers' OFFICIAL 18-pin template (A56.def.tgz of 2026-11-26, unpacked in
-layout_announcement/A56.def_2026-11-26/; macOS metadata files removed, nothing else changed).
+organizers' OFFICIAL 18-pin template (A56.def.tgz of 2026-12-02, unpacked unchanged in
+layout_announcement/A56.def_2026-12-02/). Its block template A56_ACV.def is byte-identical to the first
+official release of 2026-11-26 (sha256 e81cd44d...); only the padring files changed (spare pads on their
+own FLOAT_DVSS_1 ground), so the written template is the same as before.
 
 How the organizers build a block template (read off their files, verified by step 1): every user pin
 is the set of Metal2 shapes of its pad-cell terminal that reach the pad's core-side edge, projected
@@ -22,9 +24,10 @@ corner in the padring).
      clearance to the pad's other Metal2 (LEF pins + OBS) is checked. Every other line is copied
      byte for byte; the written file is read back and compared.
 
-Before 2026-11-26 this script derived a PROVISIONAL template from the 11-pin frame in
-layout_announcement/A56.def/ (1675 um wide) by appending the 9 new pins on the free north slots; runs
-acv_lvds1..acv_lvds5b used it (that version of the script and its template: commit 108d3a9).
+Before 2026-11-26 this script derived a PROVISIONAL template from the 11-pin frame of September
+(layout_announcement/A56.def/, 1675 um wide; folder removed 2026-12-03 as stale) by appending the 9 new
+pins on the free north slots; runs acv_lvds1..acv_lvds5b used it (that version of the script and its
+template: commit 108d3a9).
 
 Run inside apic_headless (needs the PDK LEFs), from anywhere:
     python3 librelane/lvds/make_template.py
@@ -38,7 +41,8 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FRAME = ROOT / "layout_announcement/A56.def_2026-11-26/A56/project_defs/ACV"
+FRAME = ROOT / "layout_announcement/A56.def_2026-12-02/A56/project_defs/ACV"
+RELEASE = "2026-12-02"   # date of the organizers' A56.def.tgz in FRAME
 OFFICIAL_DEF = FRAME / "A56_ACV.def"
 PADRING_DEF = FRAME / "A56_ACV_padring.def"
 PAD_MAP = FRAME / "A56_ACV_pad_map.yaml"
@@ -275,7 +279,7 @@ def main():
     header = ("# Flow template of the LVDS-integrated ACV block (FP_DEF_TEMPLATE), written by\n"
               "# librelane/lvds/make_template.py from the organizers' official template\n"
               f"# {OFFICIAL_DEF.relative_to(ROOT)}\n"
-              f"# (2026-11-26, sha256 {sha[:16]}, {len(official)} pins, {block_w:g} x {block_h:g} um).\n"
+              f"# ({RELEASE}, sha256 {sha[:16]}, {len(official)} pins, {block_w:g} x {block_h:g} um).\n"
               f"# Self-check: all {len(official)} pins re-derived from the official frame, exact match.\n"
               f"# ONE change: each analog pin ({', '.join(p['name'] for p in merged)}) is ONE rectangle,\n"
               "# the bounding box of its pad's 8 ASIG5V fingers (LibreLane makes one pin per rectangle and\n"

@@ -16,7 +16,7 @@ Checks (each prints expected vs actual):
      ESD cell's to_gate stub to the RX pin below it.
   8. (routed designs) no foreign signal wire inside the macro obstructions, and no switching net on Metal1-3 beside its RX
      input strips (top margin); all other crossings reported per layer and side.
-  9. every pin against the organizers' OFFICIAL template (layout_announcement/A56.def_2026-11-26): same pin set;
+  9. every pin against the organizers' OFFICIAL template (layout_announcement/A56.def_2026-12-02): same pin set;
      a one-rectangle pin has exactly the official box; a multi-finger signal pin (the analog pads) is ONE box equal
      to the bounding box of its official fingers; the power pins carry every official rectangle.
  10. the footprint: the die area is the official one, and everything in the block (cells, macros, the PDN ring,
@@ -37,7 +37,7 @@ ORIGIN_UM = (121.05, 800.15)            # 2026-11-30: 75.65 um lower, under the 
 HALO_UM = 5.0                  # FP_MACRO_*_HALO since run acv_mb_esd4 (was 10)
 TEMPLATE = __file__.replace("lvds/check_integration.py", "A56_ACV_lvds.def")
 OFFICIAL = __file__.replace("librelane/lvds/check_integration.py",
-                            "layout_announcement/A56.def_2026-11-26/A56/project_defs/ACV/A56_ACV.def")
+                            "layout_announcement/A56.def_2026-12-02/A56/project_defs/ACV/A56_ACV.def")
 LVDS_PORTS = {"LVDS_SCLK_P": "RX0_P", "LVDS_SCLK_N": "RX0_N", "LVDS_MOSI_P": "RX1_P",
               "LVDS_MOSI_N": "RX1_N", "LVDS_CSN_P": "RX2_P", "LVDS_CSN_N": "RX2_N"}
 # secondary ESD (2026-11-30): pad net -> u_esd_<x>.ASIG5V | u_esd_<x>.to_gate -> LVDS_G_<x> -> u_lvds.RXk_<P|N>

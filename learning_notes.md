@@ -587,7 +587,7 @@ connect-by-label needed.
 ## Part 10 — The padframe changed under us (2026-08-25): re-harden + a symmetric connector
 
 Mid dry-run, the auditor re-issued the ACV floorplan template (then `layout_announcement/A56.def_new`;
-since folded into `layout_announcement/A56.def/A56/project_defs/ACV/A56_ACV.def` =
+since folded into `layout_announcement/A56.def/A56/project_defs/ACV/A56_ACV.def` (folder removed 2026-12-03 as stale) =
 `librelane/A56_ACV.def`, which also carries the 2026-09-01 NE-corner keep-out).
 Same die (1675×1110), but the power moved: **DVSS relocated from the NORTH edge to the WEST edge**,
 paired next to DVDD (now W21/W22), the auto-inserted "quiet-ground" pads were removed, and **every

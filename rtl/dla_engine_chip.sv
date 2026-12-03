@@ -14,8 +14,8 @@
 // the 1675 x 1110 um ACV project region via FP_DEF_TEMPLATE; the pad CELLS
 // themselves live in the organiser's shared padring, outside this boundary.
 //
-// A56 ACV pin map (layout_announcement/A56.def/.../A56_ACV_pad_map.yaml, the
-// 2026-08-25 frame; pins land on the slots in info.yaml order):
+// A56 ACV pin map (layout_announcement/A56.def_2026-12-02/.../A56_ACV_pad_map.yaml; the
+// 11 CMOS pins W12-W22 are unchanged since the 2026-08-25 frame; pins land on the slots in info.yaml order):
 //   W12 clk (in_s)   W13 rst_n (in_c)
 //   W14 SCLK  W15 MOSI  W16 CS_N  W17 MISO  W18 busy  W19 done  W20 wb_done  (bi_24t)
 //   W21 DVDD (dvdd)   W22 DVSS (dvss)

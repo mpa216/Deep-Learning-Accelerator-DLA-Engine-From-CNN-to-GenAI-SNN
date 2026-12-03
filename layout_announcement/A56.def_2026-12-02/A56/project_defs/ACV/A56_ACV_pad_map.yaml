@@ -1,10 +1,10 @@
 spec_blob_sha: 7398a4da36e4d6ad9f9b76c06813b073c9c0ed2f
-source_info: info/A56_info.yaml
-source_template: /Users/kanobailey/chipathon/2026/padring/chipathon2026-system/padring_template.cfg
+source_info: integration-data/A56/info.yaml
+source_template: /home/mitch/padring_chipathon2026/chipathon2026-system/padring_template.cfg
 block: ACV
 team_code: A56_ACV
 design_name: A56_ACV_padring
-pin_count: 11
+pin_count: 18
 user_slot_count: 27
 pads:
 - pin_index: 0
@@ -73,33 +73,47 @@ pads:
   instance: W22
   io_type: ground
   cell: gf180mcu_fd_io__dvss
-- slot: N01
+- pin_index: 11
+  pin_name: LINK_SEL
+  slot: N01
   instance: N01
-  generated: true
-  cell: gf180mcu_fd_io__asig_5p0
-- slot: N02
+  io_type: input_cmos
+  cell: gf180mcu_fd_io__in_c
+- pin_index: 12
+  pin_name: LVDS_SCLK_P
+  slot: N02
   instance: N02
-  generated: true
+  io_type: analog
   cell: gf180mcu_fd_io__asig_5p0
-- slot: N03
+- pin_index: 13
+  pin_name: LVDS_SCLK_N
+  slot: N03
   instance: N03
-  generated: true
+  io_type: analog
   cell: gf180mcu_fd_io__asig_5p0
-- slot: N04
+- pin_index: 14
+  pin_name: LVDS_MOSI_P
+  slot: N04
   instance: N04
-  generated: true
+  io_type: analog
   cell: gf180mcu_fd_io__asig_5p0
-- slot: N05
+- pin_index: 15
+  pin_name: LVDS_MOSI_N
+  slot: N05
   instance: N05
-  generated: true
+  io_type: analog
   cell: gf180mcu_fd_io__asig_5p0
-- slot: N06
+- pin_index: 16
+  pin_name: LVDS_CSN_P
+  slot: N06
   instance: N06
-  generated: true
+  io_type: analog
   cell: gf180mcu_fd_io__asig_5p0
-- slot: N07
+- pin_index: 17
+  pin_name: LVDS_CSN_N
+  slot: N07
   instance: N07
-  generated: true
+  io_type: analog
   cell: gf180mcu_fd_io__asig_5p0
 - slot: N08
   instance: N08
@@ -143,4 +157,4 @@ breaks:
   before_slot: W12
 - instance: BRK_AFTER_ACV
   reason: project_boundary
-  after_slot: W22
+  after_slot: N07

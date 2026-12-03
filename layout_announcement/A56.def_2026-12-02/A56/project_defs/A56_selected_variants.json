@@ -1,6 +1,6 @@
 {
   "project_size": {
-    "source_gds": "/Users/kanobailey/chipathon/2026/data2/A56/gds/dla_engine_chip.gds",
+    "source_gds": "/home/mitch/integration-data/A56/gds/dla_engine_chip.gds",
     "top_cell": "dla_engine_chip",
     "block_type": "analog",
     "layout_dbu_microns": 0.001,

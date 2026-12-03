@@ -1,0 +1,88 @@
+[
+  {
+   "name": [
+      "inv1",
+      "inv1"
+   ],
+   "devices": [
+       [
+         ["nfet_03v3", 1],
+         ["pfet_03v3", 1 ]
+       ], [
+         ["nfet_03v3", 1 ],
+         ["pfet_03v3", 1 ]
+       ]
+   ],
+   "nets": [
+    4,
+    4
+   ],
+   "badnets": [
+   ],
+   "badelements": [
+   ],
+   "properties": [
+      [
+         [
+           "pfet_03v3:2",
+           [
+             ["w", "2e-6"]
+           ]
+         ],
+         [
+           "pfet_03v3:2",
+           [
+             ["w", "3e-6"]
+           ]
+         ]
+      ]
+   ],
+   "pins": [
+      [
+        "Y",
+        "A",
+        "VSS",
+        "VDD"
+      ], [
+        "Y",
+        "A",
+        "VSS",
+        "VDD"
+      ]
+   ]
+  },
+  {
+   "name": [
+      "top",
+      "top"
+   ],
+   "devices": [
+       [
+         ["inv1", 2 ]
+       ], [
+         ["inv1", 2 ]
+       ]
+   ],
+   "nets": [
+    5,
+    5
+   ],
+   "badnets": [
+   ],
+   "badelements": [
+   ],
+   "pins": [
+      [
+        "VDD",
+        "VSS",
+        "a",
+        "y"
+      ], [
+        "VDD",
+        "VSS",
+        "a",
+        "y"
+      ]
+   ]
+  }
+]

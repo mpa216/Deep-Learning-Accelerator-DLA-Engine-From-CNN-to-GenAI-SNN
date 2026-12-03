@@ -98,7 +98,8 @@ the flow keeps this bar: the official template gives the eight fingers (section 
 merges them by the same rule.
 
 **The official template (phase 3, 2026-11-26).** The organizers regenerated the block template from the 18-pin
-`info.yaml` on `main` (`A56.def.tgz`, unpacked in `layout_announcement/A56.def_2026-11-26/`). `make_template.py`
+`info.yaml` on `main` (`A56.def.tgz`; re-issued 2026-12-02 with the same block DEF, unpacked in
+`layout_announcement/A56.def_2026-12-02/`). `make_template.py`
 now works from it: it re-derives all 73 pins from the official frame (pad map, padring DEF, interface, pad LEFs)
 and requires an exact match with the official `A56_ACV.def` (it matches: order, names, directions, every
 rectangle, and every slot holds the pad cell its pin needs, N01 an `in_c`). Then it writes the flow template:
@@ -120,7 +121,7 @@ whole layout inside its die (section 5, phase 3).
 | `info.yaml` | 7 pins appended (N01-N07) |
 | `librelane/config_acv_lvds.yaml` | `config_acv.yaml` + the LVDS deltas (config_acv.yaml untouched) |
 | `librelane/A56_ACV_lvds.def` | the flow template: the official 18-pin template, each analog pin as one bar (section 3; provisional in phases 1-2) |
-| `layout_announcement/A56.def_2026-11-26/` | the organizers' official template (`A56.def.tgz` of 2026-11-26, unpacked; macOS metadata files removed) |
+| `layout_announcement/A56.def_2026-12-02/` | the organizers' official template (`A56.def.tgz` of 2026-12-02, unpacked; its `A56_ACV.def` is byte-identical to the 2026-11-26 release) |
 | `librelane/lvds/` | make_template.py (official template -> flow template, 73-pin self-check), check_integration.py (10 checks), build_acv_lvds_connected.sh (`SKIP_HARDEN=1` resumes at the weld), render_layout.tcl, pin report, pictures in `render/` |
 | `librelane/connect_power.py` | the weld creates its preferred via masters when the PDN did not (section 6, phase 3) |
 | `signoff/A56_lvds_phase3/` | the phase-3 reports of the layout of record (`acv_lvds7b`), the same set as phase 2 plus the STA flag breakdown |

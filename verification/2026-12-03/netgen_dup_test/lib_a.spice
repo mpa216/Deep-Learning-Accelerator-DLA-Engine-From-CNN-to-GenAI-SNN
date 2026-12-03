@@ -1,0 +1,5 @@
+* standard-cell library, copy 1 (stands for our 3V3lib copy listed in lvs_config.json)
+.subckt inv1 A Y VDD VSS
+M1 Y A VSS VSS nfet_03v3 w=1u l=0.28u
+M2 Y A VDD VDD pfet_03v3 w=2u l=0.28u
+.ends

@@ -11,8 +11,9 @@
 #     121.05-771.05: the "cut" -- about 8 % of the core that held standard cells
 #     only -- directly under the pads N02-N07 (each RX pin sits under finger 5 of
 #     its pad's ASIG5V comb, a straight drop).
-#   * FP_DEF_TEMPLATE: A56_ACV_lvds.def = the organizers' official 18-pin template of 2026-11-26
-#     (layout_announcement/A56.def_2026-11-26/, 73 pins, 1620 x 1110 um), written by
+#   * FP_DEF_TEMPLATE: A56_ACV_lvds.def = the organizers' official 18-pin template of 2026-11-26, re-issued
+#     with the same block DEF on 2026-12-02 (layout_announcement/A56.def_2026-12-02/, 73 pins,
+#     1620 x 1110 um; only the padring files changed), written by
 #     librelane/lvds/make_template.py with ONE change: each analog pin is ONE bar over its pad's
 #     eight ASIG5V fingers (LibreLane makes one pin per template rectangle and the detailed router
 #     rejects a signal terminal with several pins, DRT-0302, run acv_lvds1).

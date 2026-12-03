@@ -1,0 +1,450 @@
+{
+ "odb": "librelane/runs/acv_mb_esd5e/_connected.odb",
+ "checks": {
+  "macro_placed": {
+   "ok": true,
+   "expected": "origin (121.05, 800.15) um, R0, fixed, 650 x 194.2 um",
+   "actual": "origin (121.050, 800.150) um, R0, FIRM, 650.0 x 194.2 um, master lvds_rx_x3"
+  },
+  "esd_placed": {
+   "ok": true,
+   "expected": "six a56_sec_esd cells u_esd_* at x 123.505 + 100 k, y 994.35 um (pads N02..N07), R0, fixed, 89.495 x 75.65 um",
+   "actual": "all six as configured"
+  },
+  "template_pins": {
+   "ok": true,
+   "expected": "all 73 template pins present; the 9 new ones with the template's boxes (1 per pin; an analog pin is one bar under its pad's 8 fingers)",
+   "actual": "73 present (missing []); new-pin geometry mismatches []; boxes per analog pin [1, 1, 1, 1, 1, 1]"
+  },
+  "analog_nets_clean": {
+   "ok": true,
+   "expected": "each LVDS_* pad net = its port + its ESD cell's ASIG5V; each LVDS_G_* net = that ESD cell's to_gate + exactly one u_lvds pin (RX0_P..RX2_N); nothing else on any of the twelve nets",
+   "actual": "all twelve clean"
+  },
+  "macro_power": {
+   "ok": true,
+   "expected": "VDD->DVDD, VSS->DVSS, PDN vias landing on the macro's Metal3 straps for both nets",
+   "actual": "pins {'VDD': 'DVDD', 'VSS': 'DVSS'}; Metal3 straps VDD 3 / VSS 5; PDN vias on them: VDD 58, VSS 80"
+  },
+  "esd_power": {
+   "ok": true,
+   "expected": "each ESD cell: VDD->DVDD, VSS->DVSS, and PDN vias (Metal4 stripe -> Via3) on its Metal3 VDD and VSS bars",
+   "actual": {
+    "u_esd_sclk_p": {
+     "pins": {
+      "VDD": "DVDD",
+      "VSS": "DVSS"
+     },
+     "vias_VDD": 8,
+     "vias_VSS": 6
+    },
+    "u_esd_sclk_n": {
+     "pins": {
+      "VDD": "DVDD",
+      "VSS": "DVSS"
+     },
+     "vias_VDD": 4,
+     "vias_VSS": 4
+    },
+    "u_esd_mosi_p": {
+     "pins": {
+      "VDD": "DVDD",
+      "VSS": "DVSS"
+     },
+     "vias_VDD": 4,
+     "vias_VSS": 4
+    },
+    "u_esd_mosi_n": {
+     "pins": {
+      "VDD": "DVDD",
+      "VSS": "DVSS"
+     },
+     "vias_VDD": 8,
+     "vias_VSS": 6
+    },
+    "u_esd_csn_p": {
+     "pins": {
+      "VDD": "DVDD",
+      "VSS": "DVSS"
+     },
+     "vias_VDD": 4,
+     "vias_VSS": 4
+    },
+    "u_esd_csn_n": {
+     "pins": {
+      "VDD": "DVDD",
+      "VSS": "DVSS"
+     },
+     "vias_VDD": 4,
+     "vias_VSS": 4
+    }
+   }
+  },
+  "cut_respected": {
+   "ok": true,
+   "expected": "no standard cell inside the receiver or an ESD cell + 5 um halo (receiver x 116.05-776.05, y 795.15-999.35 um)",
+   "actual": "0 of 88032 cells inside"
+  },
+  "macro_outputs_buffered": {
+   "ok": true,
+   "expected": "each RXk_O net: >= 1 load, half-perimeter < 120 um (about 30 fF with the load); EN connected",
+   "actual": {
+    "EN": {
+     "net": "lvds_en",
+     "other_pins": 19,
+     "cells": [
+      "and2_2",
+      "ao31_2",
+      "dfsrtp_2",
+      "diode_2",
+      "inv_2",
+      "nand2_2"
+     ],
+     "hpwl_um": 311.6
+    },
+    "RX0_O": {
+     "net": "LVDS_RX0_O",
+     "other_pins": 1,
+     "cells": [
+      "clkbuff_4"
+     ],
+     "hpwl_um": 32.5
+    },
+    "RX1_O": {
+     "net": "LVDS_RX1_O",
+     "other_pins": 1,
+     "cells": [
+      "clkbuff_4"
+     ],
+     "hpwl_um": 36.8
+    },
+    "RX2_O": {
+     "net": "LVDS_RX2_O",
+     "other_pins": 1,
+     "cells": [
+      "clkbuff_4"
+     ],
+     "hpwl_um": 40.4
+    }
+   }
+  },
+  "lvds_routes": {
+   "ok": true,
+   "expected": "each LVDS_* net routed as a short drop (< 100 um; the pad row is 39 um above the ESD row's top) that stays under its own pad (x within the pad's pin span +- 5 um)",
+   "actual": {
+    "LVDS_SCLK_P": {
+     "length_um": 40.3,
+     "layers": [
+      "Metal2"
+     ],
+     "vias": 0,
+     "x_um": [
+      159.88,
+      159.88
+     ],
+     "under_own_pad": true
+    },
+    "LVDS_SCLK_N": {
+     "length_um": 40.3,
+     "layers": [
+      "Metal2"
+     ],
+     "vias": 0,
+     "x_um": [
+      260.68,
+      260.68
+     ],
+     "under_own_pad": true
+    },
+    "LVDS_MOSI_P": {
+     "length_um": 40.3,
+     "layers": [
+      "Metal2"
+     ],
+     "vias": 0,
+     "x_um": [
+      361.48,
+      361.48
+     ],
+     "under_own_pad": true
+    },
+    "LVDS_MOSI_N": {
+     "length_um": 40.3,
+     "layers": [
+      "Metal2"
+     ],
+     "vias": 0,
+     "x_um": [
+      462.28,
+      462.28
+     ],
+     "under_own_pad": true
+    },
+    "LVDS_CSN_P": {
+     "length_um": 40.3,
+     "layers": [
+      "Metal2"
+     ],
+     "vias": 0,
+     "x_um": [
+      563.08,
+      563.08
+     ],
+     "under_own_pad": true
+    },
+    "LVDS_CSN_N": {
+     "length_um": 40.3,
+     "layers": [
+      "Metal2"
+     ],
+     "vias": 0,
+     "x_um": [
+      663.88,
+      663.88
+     ],
+     "under_own_pad": true
+    }
+   }
+  },
+  "esd_to_rx_routes": {
+   "ok": true,
+   "expected": "each LVDS_G_* net a short hop (< 30 um of wire) inside the x span of its ESD cell's to_gate stub +- 5 um",
+   "actual": {
+    "LVDS_G_SCLK_P": {
+     "length_um": 1.4,
+     "layers": [
+      "Metal3"
+     ],
+     "vias": 1,
+     "within_stub_x": true
+    },
+    "LVDS_G_SCLK_N": {
+     "length_um": 1.12,
+     "layers": [
+      "Metal3"
+     ],
+     "vias": 1,
+     "within_stub_x": true
+    },
+    "LVDS_G_MOSI_P": {
+     "length_um": 1.4,
+     "layers": [
+      "Metal3"
+     ],
+     "vias": 1,
+     "within_stub_x": true
+    },
+    "LVDS_G_MOSI_N": {
+     "length_um": 1.12,
+     "layers": [
+      "Metal3"
+     ],
+     "vias": 1,
+     "within_stub_x": true
+    },
+    "LVDS_G_CSN_P": {
+     "length_um": 1.25,
+     "layers": [
+      "Metal3"
+     ],
+     "vias": 1,
+     "within_stub_x": true
+    },
+    "LVDS_G_CSN_N": {
+     "length_um": 1.27,
+     "layers": [
+      "Metal3"
+     ],
+     "vias": 1,
+     "within_stub_x": true
+    }
+   }
+  },
+  "over_macro_routing": {
+   "ok": true,
+   "expected": "no foreign signal wire inside the receiver's LEF obstructions (Metal1-3 over its core), and no switching net on Metal1-3 in its top margin beside the six RX input strips (the static link-select nets LINK_SEL / lvds_en are listed, not graded); other crossings (the bottom and side margins, Metal4/5) are allowed and only reported",
+   "actual": {
+    "inside_obstructions": [],
+    "metal1_3_top_margin": [],
+    "static_nets_in_top_margin_um": {},
+    "crossings_by_layer_and_side": {
+     "Metal2 bottom": {
+      "um": 252.5,
+      "nets": [
+       "_06033_",
+       "_06036_",
+       "lvds_active",
+       "net1934",
+       "net2034"
+      ]
+     },
+     "Metal2 left": {
+      "um": 83.4,
+      "nets": [
+       "lvds_active"
+      ]
+     },
+     "Metal2 right": {
+      "um": 255.4,
+      "nets": [
+       "net1934",
+       "rx_frm_n",
+       "rx_lclk"
+      ]
+     },
+     "Metal3 bottom": {
+      "um": 2677.3,
+      "nets": [
+       "_06033_",
+       "_06036_",
+       "lvds_active",
+       "net1934",
+       "net2034"
+      ]
+     },
+     "Metal3 left": {
+      "um": 2.1,
+      "nets": [
+       "lvds_active",
+       "net950"
+      ]
+     },
+     "Metal3 right": {
+      "um": 63.2,
+      "nets": [
+       "_06036_",
+       "net1934",
+       "net359",
+       "rx_frm_n",
+       "rx_lclk"
+      ]
+     }
+    }
+   }
+  },
+  "official_template": {
+   "ok": true,
+   "expected": "the 73 pins of the official template, no other pin: one-rectangle pins with exactly the official box, each multi-finger analog pin as ONE box = the bounding box of its official fingers, the power pins carrying every official rectangle",
+   "actual": "73 of 73 present (missing [], extra []); exact 65, analog bars 6, power pins complete 2; mismatches []"
+  },
+  "footprint": {
+   "ok": true,
+   "expected": "die = the official 1620 x 1110 um, and the bounding box of everything in the block inside it",
+   "actual": "die 1620 x 1110 um; block bounding box x 0.00-1610.82, y 8.76-1110.00 um; furthest cell or macro edge x 1599.92 / y 1070.00 um; furthest power wire x 1610.82 um"
+  },
+  "esd_geometry": {
+   "ok": true,
+   "expected": "each ESD cell's ASIG5V bar = its pad pin's x span exactly; its to_gate pin covers its RX pin's x and starts 0.5 um above the receiver's top edge (the ESD row abuts the receiver; the drawn stub reaches the edge)",
+   "actual": {
+    "LVDS_SCLK_P": {
+     "pad_x": [
+      145.34,
+      189.66
+     ],
+     "ASIG5V_x": [
+      145.34,
+      189.66
+     ],
+     "to_gate_x": [
+      151.14,
+      179.74
+     ],
+     "RX0_P_x": [
+      171.1,
+      171.6
+     ]
+    },
+    "LVDS_SCLK_N": {
+     "pad_x": [
+      245.34,
+      289.66
+     ],
+     "ASIG5V_x": [
+      245.34,
+      289.66
+     ],
+     "to_gate_x": [
+      251.14,
+      279.74
+     ],
+     "RX0_N_x": [
+      270.5,
+      271.0
+     ]
+    },
+    "LVDS_MOSI_P": {
+     "pad_x": [
+      345.34,
+      389.66
+     ],
+     "ASIG5V_x": [
+      345.34,
+      389.66
+     ],
+     "to_gate_x": [
+      351.14,
+      379.74
+     ],
+     "RX1_P_x": [
+      371.1,
+      371.6
+     ]
+    },
+    "LVDS_MOSI_N": {
+     "pad_x": [
+      445.34,
+      489.66
+     ],
+     "ASIG5V_x": [
+      445.34,
+      489.66
+     ],
+     "to_gate_x": [
+      451.14,
+      479.74
+     ],
+     "RX1_N_x": [
+      470.5,
+      471.0
+     ]
+    },
+    "LVDS_CSN_P": {
+     "pad_x": [
+      545.34,
+      589.66
+     ],
+     "ASIG5V_x": [
+      545.34,
+      589.66
+     ],
+     "to_gate_x": [
+      551.14,
+      579.74
+     ],
+     "RX2_P_x": [
+      571.1,
+      571.6
+     ]
+    },
+    "LVDS_CSN_N": {
+     "pad_x": [
+      645.34,
+      689.66
+     ],
+     "ASIG5V_x": [
+      645.34,
+      689.66
+     ],
+     "to_gate_x": [
+      651.14,
+      679.74
+     ],
+     "RX2_N_x": [
+      670.5,
+      671.0
+     ]
+    }
+   }
+  }
+ }
+}

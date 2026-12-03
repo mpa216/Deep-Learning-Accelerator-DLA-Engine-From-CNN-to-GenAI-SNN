@@ -1,7 +1,7 @@
 # Flow template of the LVDS-integrated ACV block (FP_DEF_TEMPLATE), written by
 # librelane/lvds/make_template.py from the organizers' official template
-# layout_announcement/A56.def_2026-11-26/A56/project_defs/ACV/A56_ACV.def
-# (2026-11-26, sha256 e81cd44dabb78adf, 73 pins, 1620 x 1110 um).
+# layout_announcement/A56.def_2026-12-02/A56/project_defs/ACV/A56_ACV.def
+# (2026-12-02, sha256 e81cd44dabb78adf, 73 pins, 1620 x 1110 um).
 # Self-check: all 73 pins re-derived from the official frame, exact match.
 # ONE change: each analog pin (LVDS_SCLK_P, LVDS_SCLK_N, LVDS_MOSI_P, LVDS_MOSI_N, LVDS_CSN_P, LVDS_CSN_N) is ONE rectangle,
 # the bounding box of its pad's 8 ASIG5V fingers (LibreLane makes one pin per rectangle and

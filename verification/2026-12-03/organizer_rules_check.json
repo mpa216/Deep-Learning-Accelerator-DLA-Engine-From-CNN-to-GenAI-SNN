@@ -1,0 +1,115 @@
+{
+ "template": "/foss/designs/.claude/worktrees/lvds-main-review/layout_announcement/A56.def_2026-12-02/A56/project_defs/ACV/A56_ACV.def",
+ "layout": "/foss/designs/.claude/worktrees/lvds-main-review/gds/dla_engine_chip.gds",
+ "results": [
+  {
+   "rule": "R2",
+   "check": "files the submission needs exist and fit GitHub (no file > 100 MB; gzip if bigger)",
+   "expected": "all present, each < 100 MB (GitHub warns > 50 MB)",
+   "actual": "8/8 present; largest gds/dla_engine_chip.gds = 25.4 MB",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R3",
+   "check": "top cell has ONE PR_bndry (0/0) shape, exactly the template DIEAREA",
+   "expected": "1 box = (0.0, 0.0, 1620.0, 1110.0) um (1620 x 1110)",
+   "actual": "1 shape(s) in top cell 'dla_engine_chip': [(0.0, 0.0, 1620.0, 1110.0)]",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R3",
+   "check": "PR_bndry size = the slot size in the organizers' interface file (A56_ACV_interface.yaml)",
+   "expected": "1620 x 1110 um (usable area 1798200 um2)",
+   "actual": "1620 x 1110 um",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R3",
+   "check": "PR_bndry shapes inside sub-cells (macro / standard-cell boundaries, kept hierarchical)",
+   "expected": "information only: only the top cell's boundary sets the block size",
+   "actual": "71 shape(s) in 71 sub-cell(s): 018SRAM_cell1_3v256x8m81 x1, 018SRAM_cell1_cutPC_3v256x8m81 x1, 018SRAM_cell1_dummy_3v256x8m81 x1, 018SRAM_cell1_dummy_R_3v256x8m81 x1, 018SRAM_strap1_3v256x8m81 x1, 018SRAM_strap1_bndry_3v256x8m81 x1, GF018_3v256x8M8WM1_lef_3v256x8m81 x1, a56_diode_nd2ps_06v0_MV3SZ3 x1",
+   "verdict": "INFO"
+  },
+  {
+   "rule": "R3",
+   "check": "everything drawn (all layers except 0/0) lies inside the template die",
+   "expected": "inside (0.0, 0.0, 1620.0, 1110.0) um",
+   "actual": "drawn bbox (0.000, 8.760, 1610.820, 1110.000) um",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R4",
+   "check": "layout is hierarchical (not flattened), one top cell",
+   "expected": "1 top cell; standard cells and macros placed as cell instances",
+   "actual": "1 top cell(s) (dla_engine_chip); 742 cells used; 250465 instances of 145 distinct child cells in the top cell",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R8",
+   "check": "info.yaml pins = the organizers' user pins; every mapped project pin labelled in the top cell",
+   "expected": "18 user pins = info.yaml; 73 project pins, all labelled, no others",
+   "actual": "info.yaml 18 pins, interface 18 user pins (same set); 73/73 project pins labelled; no extra labels",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R9",
+   "check": "our own cells (outside the shared std-cell / SRAM IP) without the a56_ prefix (information only)",
+   "expected": "a56_* or dla_engine_chip (unique to this project)",
+   "actual": "742 cells: 647 shared IP, 95 own; 88 own without prefix: VIA_Via1_HV, VIA_Via1_VH, VIA_Via1_VV, VIA_Via2_HH, VIA_Via2_VH, VIA_Via3_HV, VIA_Via4_VH, VIA_via1_2_10000_1200_1_9_1040_1040, VIA_via2_3_10000_1200_1_9_1040_1040, VIA_via2_3_2500_1200_1_2_1040_1040, VIA_via3_4_10000_10000_4_4_1240_1240, VIA_via3_4_10000_1200_1_9_1040_1040 ...",
+   "verdict": "INFO"
+  },
+  {
+   "rule": "R1",
+   "check": "device marker layers in the layout, and which blocks carry them",
+   "expected": "the device set stays as built once the configuration form is final",
+   "actual": "55/0 Dualgate (5 V / 6 V gate oxide): a56_sec_esd; 204/0 LVPWELL: a56_sec_esd, gf180mcu_ocd_ip_sram__sram256x8m8wm1, lvds_rx_x3, standard cells; 49/0 SAB (unsalicided poly / diffusion): a56_sec_esd, lvds_rx_x3; 62/0 Resistor: lvds_rx_x3; 110/5 RES_MK (resistor marker): a56_sec_esd, lvds_rx_x3; 115/5 DIODE_MK: a56_sec_esd, lvds_rx_x3, standard cells; 108/5 SramCore: gf180mcu_ocd_ip_sram__sram256x8m8wm1",
+   "verdict": "INFO"
+  },
+  {
+   "rule": "R5",
+   "check": "no cell defined twice across the lvs_config.json netlists (case-insensitive, SPICE rules)",
+   "expected": "0 duplicate definitions",
+   "actual": "123 definitions in 5 files (gf180mcu_as_sc_mcu7t3v3.spice: 78, gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice: 36, lvds_rx_x3.spice: 7, a56_sec_esd.spice: 1, dla_engine_chip.pnl.v: 1); 0 duplicate(s)",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R5",
+   "check": "the organizers' base config also reads $PDK_ROOT/$PDK/libs.ref/$STD_CELL_LIBRARY/spice/*.spice",
+   "expected": "each cell read once",
+   "actual": "we also list our copy of gf180mcu_as_sc_mcu7t3v3 (78 cells, 3V3lib/gf180mcu_as_sc_mcu7t3v3-main/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice): if the organizers' PDK carries gf180mcu_as_sc_mcu7t3v3, netgen reads those 78 cells twice ('Duplicate cell', the copy read last = ours wins). Kept on purpose until the organizers answer: our layout's dlybuff_2 (59 in the chip) matches our copy, not the current upstream library (layout_announcement/organizer_rules_2026-12-01.md)",
+   "verdict": "INFO"
+  },
+  {
+   "rule": "R5",
+   "check": ".include / .lib statements inside those netlists (could pull in a second copy)",
+   "expected": "none",
+   "actual": "none",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R1",
+   "check": "leaf device models instantiated in the LVS netlists",
+   "expected": "the device set stays as built once the configuration form is final",
+   "actual": "nfet_03v3 x790, pfet_03v3 x788, ppolyf_u_1k x8, diode_pd2nw_03v3 x2, diode_nd2ps_03v3 x2, ppolyf_u x2, diode_pd2nw_06v0 x1, diode_nd2ps_06v0 x1",
+   "verdict": "INFO"
+  },
+  {
+   "rule": "R6",
+   "check": "top-level block names match exactly, case included",
+   "expected": "all = 'dla_engine_chip'",
+   "actual": "TOP_SOURCE 'dla_engine_chip'; TOP_LAYOUT (expanded) 'dla_engine_chip'; GDS top cell 'dla_engine_chip'; GDS file name 'dla_engine_chip'; Verilog top module 'dla_engine_chip'",
+   "verdict": "PASS"
+  },
+  {
+   "rule": "R7",
+   "check": "TOP_LAYOUT is the same string as TOP_SOURCE in lvs_config.json",
+   "expected": "TOP_LAYOUT = \"dla_engine_chip\" (literally)",
+   "actual": "TOP_LAYOUT = \"dla_engine_chip\" -> 'dla_engine_chip'",
+   "verdict": "PASS"
+  }
+ ],
+ "summary": {
+  "PASS": 10,
+  "INFO": 5
+ }
+}
