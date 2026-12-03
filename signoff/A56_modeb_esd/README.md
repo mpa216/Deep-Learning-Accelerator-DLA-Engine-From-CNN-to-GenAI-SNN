@@ -35,6 +35,7 @@ branch: `gds/` and `verilog/` hold it (`exported_sha256.txt`).
 | Metal density (whole block) | KLayout | ≥ 30 % per layer | 6 findings (M1–M5, MT below 30 %), the same as every earlier layout; no fill in the block (an open question for the organizers) | `klayout_drc/` |
 | Antenna after routing | OpenROAD | 0 | 0 | `antenna_summary.rpt` |
 | Layout vs schematic | Netgen | match | "Circuits match uniquely", 31,163 devices, 0 property errors | `netgen_lvs.rpt` |
+| Layout vs schematic, the organizers' flow (2026-12-03) | `extra_be_checks run_full_lvs` (branch `wafer.space-run1`), every transistor compared | match | "Circuits match uniquely", 31,165 = 31,165 devices, 0 property errors; 78 "Duplicate cell" warnings (standard cells also read from the PDK). Needed two `lvs_config.json` fixes: SRAM flatten patterns, and the receiver netlist with its dummy devices | `verification/2026-12-03/organizer_lvs/` |
 | Magic vs KLayout stream-out | KLayout XOR | 0 | 0 | `xor.xml` |
 | Timing, 9 corners, SPEF | LibreLane STA (OpenSTA 2.7) | setup ≥ 0, hold ≥ 0 | setup +0.665 ns (an I/O path; register to register +0.918), hold +0.117 ns, 0 violations | `sta_9corner_summary.rpt` |
 | Timing, 9 corners, independent | OpenSTA 3.1 (`scripts/sta_modeb_post.sh`) | as above, plus the checks below | setup +0.687 ns, hold +0.117 ns | `sta_opensta31/summary.txt` |

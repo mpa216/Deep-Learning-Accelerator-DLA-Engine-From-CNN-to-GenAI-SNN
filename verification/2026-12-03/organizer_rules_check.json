@@ -69,7 +69,7 @@
    "rule": "R5",
    "check": "no cell defined twice across the lvs_config.json netlists (case-insensitive, SPICE rules)",
    "expected": "0 duplicate definitions",
-   "actual": "123 definitions in 5 files (gf180mcu_as_sc_mcu7t3v3.spice: 78, gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice: 36, lvds_rx_x3.spice: 7, a56_sec_esd.spice: 1, dla_engine_chip.pnl.v: 1); 0 duplicate(s)",
+   "actual": "119 definitions in 5 files (gf180mcu_as_sc_mcu7t3v3.spice: 78, gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice: 36, lvds_rx_x3_lvs.spice: 3, a56_sec_esd.spice: 1, dla_engine_chip.pnl.v: 1); 0 duplicate(s)",
    "verdict": "PASS"
   },
   {
@@ -90,7 +90,7 @@
    "rule": "R1",
    "check": "leaf device models instantiated in the LVS netlists",
    "expected": "the device set stays as built once the configuration form is final",
-   "actual": "nfet_03v3 x790, pfet_03v3 x788, ppolyf_u_1k x8, diode_pd2nw_03v3 x2, diode_nd2ps_03v3 x2, ppolyf_u x2, diode_pd2nw_06v0 x1, diode_nd2ps_06v0 x1",
+   "actual": "nfet_03v3 x824, pfet_03v3 x814, ppolyf_u_1k x16, diode_pd2nw_03v3 x3, diode_nd2ps_03v3 x3, ppolyf_u x3, diode_pd2nw_06v0 x1, diode_nd2ps_06v0 x1",
    "verdict": "INFO"
   },
   {

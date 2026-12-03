@@ -1,0 +1,154 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+
+Class lvds_lane (0):  Merged 8 parallel devices.
+Class lvds_lane (0):  Merged 2 series devices.
+Class lvds_lane (1):  Merged 21 parallel devices.
+Subcircuit summary:
+Circuit 1: lvds_lane                       |Circuit 2: lvds_lane                       
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (136->34)                        |nfet_03v3 (43->34)                         
+pfet_03v3 (175->27)                        |pfet_03v3 (36->27)                         
+ppolyf_u_1k (10->5)                        |ppolyf_u_1k (8->5)                         
+ppolyf_u (2)                               |ppolyf_u (2)                               
+diode_pd2nw_03v3 (2)                       |diode_pd2nw_03v3 (2)                       
+diode_nd2ps_03v3 (2)                       |diode_nd2ps_03v3 (2)                       
+Number of devices: 72                      |Number of devices: 72                      
+Number of nets: 29                         |Number of nets: 29                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: lvds_lane                       |Circuit 2: lvds_lane                       
+-------------------------------------------|-------------------------------------------
+INN                                        |INN                                        
+INP                                        |INP                                        
+VBP                                        |VBP                                        
+VDD                                        |VDD                                        
+VB2                                        |VB2                                        
+VREF                                       |VREF                                       
+VBN                                        |VBN                                        
+EN                                         |EN                                         
+OUT                                        |OUT                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes lvds_lane and lvds_lane are equivalent.
+
+Class lvds_bias (0):  Merged 8 parallel devices.
+Class lvds_bias (0):  Merged 10 series devices.
+Class lvds_bias (1):  Merged 11 parallel devices.
+Subcircuit summary:
+Circuit 1: lvds_bias                       |Circuit 2: lvds_bias                       
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (33->9)                          |pfet_03v3 (13->9)                          
+nfet_03v3 (27->14)                         |nfet_03v3 (18->14)                         
+ppolyf_u_1k (18->5)                        |ppolyf_u_1k (8->5)                         
+Number of devices: 28                      |Number of devices: 28                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: lvds_bias                       |Circuit 2: lvds_bias                       
+-------------------------------------------|-------------------------------------------
+EN                                         |EN                                         
+VB2                                        |VB2                                        
+VSS                                        |VSS                                        
+VBN                                        |VBN                                        
+VREF                                       |VREF                                       
+VDD                                        |VDD                                        
+VBP                                        |VBP                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes lvds_bias and lvds_bias are equivalent.
+
+Subcircuit summary:
+Circuit 1: lvds_rx_x3                      |Circuit 2: lvds_rx_x3                      
+-------------------------------------------|-------------------------------------------
+lvds_lane (3)                              |lvds_lane (3)                              
+lvds_bias (1)                              |lvds_bias (1)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 16                         |Number of nets: 16                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: lvds_rx_x3                      |Circuit 2: lvds_rx_x3                      
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+EN                                         |EN                                         
+RX0_P                                      |RX0_P                                      
+RX2_P                                      |RX2_P                                      
+RX1_P                                      |RX1_P                                      
+RX0_N                                      |RX0_N                                      
+RX2_N                                      |RX2_N                                      
+RX1_N                                      |RX1_N                                      
+RX0_O                                      |RX0_O                                      
+RX2_O                                      |RX2_O                                      
+RX1_O                                      |RX1_O                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes lvds_rx_x3 and lvds_rx_x3 are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -1,0 +1,62 @@
+  Class: gf180mcu_as_sc_mcu7t3v3__clkbuff_4 instances: 146
+  Class: gf180mcu_as_sc_mcu7t3v3__aoi31_2 instances: 122
+  Class: gf180mcu_as_sc_mcu7t3v3__aoi21b_2 instances:  70
+  Class: gf180mcu_as_sc_mcu7t3v3__nand3_2 instances: 179
+  Class: gf180mcu_as_sc_mcu7t3v3__buff_16 instances:  34
+  Class: gf180mcu_as_sc_mcu7t3v3__ao21_2 instances: 439
+  Class: gf180mcu_as_sc_mcu7t3v3__aoi22_2 instances:  49
+  Class: gf180mcu_as_sc_mcu7t3v3__ao22_2 instances: 761
+  Class: gf180mcu_as_sc_mcu7t3v3__nor2_4 instances:   5
+  Class: gf180mcu_as_sc_mcu7t3v3__dfxtp_2 instances: 635
+  Class: gf180mcu_as_sc_mcu7t3v3__nand2_2 instances: 947
+  Class: gf180mcu_as_sc_mcu7t3v3__clkbuff_12 instances: 145
+  Class: gf180mcu_as_sc_mcu7t3v3__dfxtn_2 instances:   1
+  Class: gf180mcu_as_sc_mcu7t3v3__nor3_2 instances:  56
+  Class: gf180mcu_as_sc_mcu7t3v3__aoi21_2 instances: 462
+  Class: gf180mcu_as_sc_mcu7t3v3__fillcap_4 instances:   1
+  Class: gf180mcu_as_sc_mcu7t3v3__inv_2 instances: 612
+  Class: gf180mcu_as_sc_mcu7t3v3__nor2b_4 instances:   5
+  Class: gf180mcu_as_sc_mcu7t3v3__oai211_2 instances:  90
+  Class: gf180mcu_as_sc_mcu7t3v3__buff_2 instances: 452
+  Class: gf180mcu_as_sc_mcu7t3v3__and2_4 instances:   2
+  Class: gf180mcu_as_sc_mcu7t3v3__nand2b_2 instances: 218
+Circuit contains 16410 nets, and 4 disconnected pins.
+
+Circuit 1 contains 31165 devices, Circuit 2 contains 31165 devices.
+Circuit 1 contains 16410 nets,    Circuit 2 contains 16410 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "/tmp/obc/KA/work/lvs.report" disabled
+LVS Done.
+Notice: LVS completed with these abstracted cells: 
+gf180mcu_as_sc_mcu7t3v3__fill_2 contains no devices
+gf180mcu_as_sc_mcu7t3v3__fill_1 contains no devices
+run_full_lvs exit 0 end 16:56:30
+== spice files read by netgen (in order)
+/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+/foss/designs/.claude/worktrees/lvds-main-review/3V3lib/gf180mcu_as_sc_mcu7t3v3-main/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+/foss/designs/.claude/worktrees/lvds-main-review/gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice
+/foss/designs/.claude/worktrees/lvds-main-review/macros/lvds_rx_x3/spice/lvds_rx_x3_lvs.spice
+/foss/designs/.claude/worktrees/lvds-main-review/macros/a56_sec_esd/spice/a56_sec_esd.spice
+== netgen messages about cells defined more than once
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xor2_4 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xor2_2 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xnor2_4 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xnor2_2 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tiel_4 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tieh_4 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tap_2 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__or2_4 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__or2_2 in file
+      1 /tmp/obc/KA/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__oai211_2 in file
+== result
+      1 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+      1 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+      1 Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+      1 Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+      1 Final result: Circuits match uniquely.
+
+[exited with code 0]

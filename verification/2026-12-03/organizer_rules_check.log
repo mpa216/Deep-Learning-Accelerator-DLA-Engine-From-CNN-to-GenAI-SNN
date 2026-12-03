@@ -31,7 +31,7 @@ layout    /foss/designs/.claude/worktrees/lvds-main-review/gds/dla_engine_chip.g
          actual:   55/0 Dualgate (5 V / 6 V gate oxide): a56_sec_esd; 204/0 LVPWELL: a56_sec_esd, gf180mcu_ocd_ip_sram__sram256x8m8wm1, lvds_rx_x3, standard cells; 49/0 SAB (unsalicided poly / diffusion): a56_sec_esd, lvds_rx_x3; 62/0 Resistor: lvds_rx_x3; 110/5 RES_MK (resistor marker): a56_sec_esd, lvds_rx_x3; 115/5 DIODE_MK: a56_sec_esd, lvds_rx_x3, standard cells; 108/5 SramCore: gf180mcu_ocd_ip_sram__sram256x8m8wm1
 [PASS] R5  no cell defined twice across the lvs_config.json netlists (case-insensitive, SPICE rules)
          expected: 0 duplicate definitions
-         actual:   123 definitions in 5 files (gf180mcu_as_sc_mcu7t3v3.spice: 78, gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice: 36, lvds_rx_x3.spice: 7, a56_sec_esd.spice: 1, dla_engine_chip.pnl.v: 1); 0 duplicate(s)
+         actual:   119 definitions in 5 files (gf180mcu_as_sc_mcu7t3v3.spice: 78, gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice: 36, lvds_rx_x3_lvs.spice: 3, a56_sec_esd.spice: 1, dla_engine_chip.pnl.v: 1); 0 duplicate(s)
 [INFO] R5  the organizers' base config also reads $PDK_ROOT/$PDK/libs.ref/$STD_CELL_LIBRARY/spice/*.spice
          expected: each cell read once
          actual:   we also list our copy of gf180mcu_as_sc_mcu7t3v3 (78 cells, 3V3lib/gf180mcu_as_sc_mcu7t3v3-main/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice): if the organizers' PDK carries gf180mcu_as_sc_mcu7t3v3, netgen reads those 78 cells twice ('Duplicate cell', the copy read last = ours wins). Kept on purpose until the organizers answer: our layout's dlybuff_2 (59 in the chip) matches our copy, not the current upstream library (layout_announcement/organizer_rules_2026-12-01.md)
@@ -40,7 +40,7 @@ layout    /foss/designs/.claude/worktrees/lvds-main-review/gds/dla_engine_chip.g
          actual:   none
 [INFO] R1  leaf device models instantiated in the LVS netlists
          expected: the device set stays as built once the configuration form is final
-         actual:   nfet_03v3 x790, pfet_03v3 x788, ppolyf_u_1k x8, diode_pd2nw_03v3 x2, diode_nd2ps_03v3 x2, ppolyf_u x2, diode_pd2nw_06v0 x1, diode_nd2ps_06v0 x1
+         actual:   nfet_03v3 x824, pfet_03v3 x814, ppolyf_u_1k x16, diode_pd2nw_03v3 x3, diode_nd2ps_03v3 x3, ppolyf_u x3, diode_pd2nw_06v0 x1, diode_nd2ps_06v0 x1
 [PASS] R6  top-level block names match exactly, case included
          expected: all = 'dla_engine_chip'
          actual:   TOP_SOURCE 'dla_engine_chip'; TOP_LAYOUT (expanded) 'dla_engine_chip'; GDS top cell 'dla_engine_chip'; GDS file name 'dla_engine_chip'; Verilog top module 'dla_engine_chip'

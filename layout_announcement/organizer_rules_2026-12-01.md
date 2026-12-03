@@ -27,13 +27,35 @@ Output: `verification/2026-12-03/organizer_rules_check.log` and `.json`.
 | 3. PR_bndry | one 0/0 shape in the top cell = template DIEAREA | exactly one box, 0,0 – 1620,1110 µm; template 1620 × 1110 µm; organizers' slot 1620 × 1110 µm | PASS |
 | 3. Nothing outside | all shapes inside the die | drawn extent 0.000, 8.760 – 1610.820, 1110.000 µm | PASS |
 | 4. Hierarchy | not flattened | one top cell, 742 cells, 250,465 instances (standard cells and macros remain cells) | PASS |
-| 5. Duplicate cells | 0 in the files we list | 123 definitions in 5 files, 0 duplicates, no `.include` | PASS (see the standard-cell note below) |
+| 5. Duplicate cells | 0 in the files we list | 119 definitions in 5 files, 0 duplicates, no `.include` | PASS (see the standard-cell note below) |
 | 6. Names by case | all equal | `TOP_SOURCE`, `TOP_LAYOUT`, GDS top cell, GDS file name, Verilog top: all `dla_engine_chip` | PASS |
 | 7. TOP_SOURCE = TOP_LAYOUT | literally the same string | both `"dla_engine_chip"` (was `"$TOP_SOURCE"`; changed 2026-12-03) | PASS |
 | earlier note: pins | `info.yaml` pins = top-level labels | 18 `info.yaml` pins = the organizers' 18 user pins; 73/73 template pins labelled, no extra labels | PASS |
+| the organizers' own LVS (`run_full_lvs`) | "Circuits match uniquely", no property errors | match uniquely: 31,165 devices and 16,410 nets on both sides, 0 property errors, exit 0; 78 "Duplicate cell" warnings (see the standard-cell note) | PASS, after two fixes to `lvs_config.json` (next section) |
 
 Sub-cells keep their own PR_bndry shapes: 71, inside the SRAM IP and the organizers' ESD cell. They are
 hierarchical, and only the top cell's boundary sets the block size.
+
+## The organizers' own LVS on our submission (2026-12-03)
+
+We ran their scripts (`d-m-bailey/extra_be_checks`, branch `wafer.space-run1`, updated 2026-11-30) on our
+`lvs_config.json`, using `verification/2026-12-03/scripts/run_organizer_lvs.sh`. The first runs exposed two
+problems in our submission files:
+
+| Run | Expected | Actual | Fix |
+|---|---|---|---|
+| 1 | LVS runs | `klayout` / `magic` not found: a plain `bash` in the container has no tool path | run script re-launches itself in a login shell |
+| 2 | extraction completes | Magic exits: "Could not flatten nmos_1p2_01_R270_3v256x8m81 because it contains 1 subcells". Their base `EXTRACT_FLATGLOB` (`*nmos_*_*[A-Z]*`) catches eight SRAM cells (the `R270`/`R90` in their names) but not the transistor cells inside them | `lvs_config.json` `EXTRACT_FLATGLOB`: `*nmos_*_3v256x8m81`, `*pmos_*_3v256x8m81` (SRAM cells only). `scripts/flatglob_check.py`: 190 matched cells, 0 that cannot flatten. The SRAM netlist has no nmos/pmos sub-circuits, so flattening them matches its structure |
+| 3 | the receiver matches | `lvds_lane` and `lvds_bias` "do not match": the layout has 72 devices per lane (after netgen merges parallel fingers), the netlist 47. We listed the receiver's frozen reference **without** its dummy devices (46 per lane, 22 in the bias block) | `lvs_config.json` now lists `macros/lvds_rx_x3/spice/lvds_rx_x3_lvs.spice`, an exact copy of `analog/lvds_rx/layout/macro/results/lvds_rx_x3.spice`, the with-dummies schematic the layout matched in T11 / AUDIT_2. Receiver alone vs this file: "Circuits match uniquely"; vs the old file: fails (`organizer_lvs/rx_only_*.out`) |
+| 4 | "Circuits match uniquely" | **"Circuits match uniquely"**, 31,165 = 31,165 devices, 16,410 = 16,410 nets, SRAM and ESD cells match, 0 property errors, exit 0 | — |
+
+The evidence is in `verification/2026-12-03/organizer_lvs/`:
+- the netgen report and log (gzipped);
+- the order in which the files were read;
+- the tail of the console output.
+
+Our sign-off LVS in LibreLane does not show these problems, because it treats the macros and standard cells as black
+boxes. The organizers' flow compares every transistor.
 
 ## Device types in A56 (rule 1)
 
@@ -41,7 +63,7 @@ hierarchical, and only the top cell's boundary sets the block size.
 |---|---|---|
 | standard cells (`gf180mcu_as_sc_mcu7t3v3`) | `nfet_03v3`, `pfet_03v3`, `diode_pd2nw_03v3`, `diode_nd2ps_03v3` | LVPWELL, DIODE_MK |
 | SRAM (`gf180mcu_ocd_ip_sram__sram256x8m8wm1`) | `nfet_03v3`, `pfet_03v3` | LVPWELL, SramCore |
-| LVDS receiver (`lvds_rx_x3`) | `nfet_03v3`, `pfet_03v3`, **`ppolyf_u_1k`** (8), `ppolyf_u` (1), 3.3 V diodes | SAB, **Resistor (62/0)**, RES_MK, DIODE_MK |
+| LVDS receiver (`lvds_rx_x3`) | `nfet_03v3`, `pfet_03v3`, **`ppolyf_u_1k`** (high-resistance poly), `ppolyf_u`, 3.3 V diodes | SAB, **Resistor (62/0)**, RES_MK, DIODE_MK |
 | secondary ESD (`a56_sec_esd`, organizers' cell) | `ppolyf_u`, **`diode_pd2nw_06v0`**, **`diode_nd2ps_06v0`** | **Dualgate (55/0)**, SAB, RES_MK, DIODE_MK |
 
 A56 has no MIM capacitors, BJTs, native or deep-n-well devices, fuses, Schottky or Zener diodes.
@@ -86,7 +108,8 @@ The organizers' LVS (`d-m-bailey/extra_be_checks`, `tech/gf180mcuD/lvs_config.ba
 - Repeated paths are dropped only when the strings are equal.
 
 Our `lvs_config.json` also lists our own copy of `gf180mcu_as_sc_mcu7t3v3` (78 cells, `3V3lib/…`). If their PDK
-carries that library, netgen reads the 78 cells twice.
+carries that library, netgen reads the 78 cells twice. Their run with that library in the PDK printed exactly 78
+"Duplicate cell" warnings and still matched uniquely: the PDK copy is read first, ours second.
 
 - **What netgen does with a duplicate** (`verification/2026-12-03/netgen_dup_test/`, same read sequence as their
   script):
@@ -117,5 +140,10 @@ docker exec apic_headless bash -lc 'bash /foss/designs/.claude/worktrees/lvds-ma
 ```
 
 `verification/2026-12-03/scripts/run_organizer_lvs.sh` runs the organizers' own `run_full_lvs` on the submission.
-It needs their scripts in `/tmp/obc/extra_be_checks` inside the container. It was **not run** on 2026-12-03:
-running the downloaded scripts was not permitted in that session.
+It needs their scripts (branch `wafer.space-run1`) unpacked in `/tmp/obc/extra_be_checks` inside the container, and
+takes about 7 minutes:
+
+```
+docker exec apic_headless bash /foss/designs/.claude/worktrees/lvds-main-review/verification/2026-12-03/scripts/run_organizer_lvs.sh \
+    KA /foss/designs/.claude/worktrees/lvds-main-review/lvs_config.json /foss/pdks
+```

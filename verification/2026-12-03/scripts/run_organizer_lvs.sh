@@ -11,7 +11,15 @@
 # Work and logs go to /tmp/obc/<tag>/ (container disk, not the repo).  With --noextract-from, the layout
 # extraction of an earlier run is reused (same GDS, same extraction settings).
 set -u
-TAG=$1
+# The EDA tools (magic, klayout, netgen) are on PATH only in a LOGIN shell of the container; a plain
+# `docker exec apic_headless bash <this script>` does not load it (2026-12-03: "klayout: command not found",
+# "Could not execute magic"). So re-run this script once in a login shell.
+if ! command -v magic >/dev/null 2>&1 && [[ -z ${OBC_RELAUNCHED:-} ]]; then
+	export OBC_RELAUNCHED=1
+	exec bash -lc "$(printf '%q ' bash "$0" "$@")"
+fi
+TAG=${1:?usage: run_organizer_lvs.sh <tag> <lvs_config.json> [pdk_root] [--noextract-from <tag>]}
+[[ $TAG =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "bad tag: $TAG"; exit 1; }
 CFG=$2
 PDKR=${3:-/foss/pdks}
 export LVS_ROOT=/tmp/obc/extra_be_checks
@@ -20,6 +28,9 @@ export PDK=gf180mcuD
 export UPRJ_ROOT=/foss/designs/.claude/worktrees/lvds-main-review
 export WORK_ROOT=/tmp/obc/$TAG/work
 export LOG_ROOT=/tmp/obc/$TAG/logs
+# every run starts clean: files left by an earlier, failed run (e.g. an empty layout.cells) make
+# run_full_lvs skip its hierarchy check
+rm -rf "/tmp/obc/$TAG"
 mkdir -p "$WORK_ROOT" "$LOG_ROOT"
 cd "/tmp/obc/$TAG" || exit 1
 NOEXTRACT=""
