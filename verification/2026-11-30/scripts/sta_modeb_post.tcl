@@ -4,7 +4,9 @@
 set ROOT $::env(ROOT)
 set c $::env(CORNER)
 regexp {^(nom|min|max)_(.*)$} $c -> rc lc
-set P /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib
+# The standard-cell Liberty comes from the worktree's own 3V3lib/ (2026-12-15): it carries upstream's buff_8, clkbuff_8
+# and dlybuff_2 since then, while /foss/pdks still holds the 2026-06-12 snapshot (identical for every other cell).
+set P $ROOT/3V3lib/gf180mcu_as_sc_mcu7t3v3-main/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib
 read_liberty $P/gf180mcu_as_sc_mcu7t3v3__$lc.lib
 read_liberty $ROOT/gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1__$lc.lib
 read_liberty $ROOT/macros/lvds_rx_x3/lib/lvds_rx_x3__$lc.lib

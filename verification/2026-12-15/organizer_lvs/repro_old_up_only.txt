@@ -1,0 +1,28 @@
+
+
+Final result: 
+Top level cell failed pin matching.
+
+
+The following cells had property errors:
+ gf180mcu_as_sc_mcu7t3v3__dlybuff_2
+
+Logging to file "/tmp/obc/repro_old_up/work/lvs.report" disabled
+LVS Done.
+
+Error: LVS mismatch.
+run_full_lvs exit 4 end 04:05:30
+== spice files read by netgen (in order)
+/tmp/obc/pdk_up/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+/foss/designs/.claude/worktrees/lvds-main-review/gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice
+/foss/designs/.claude/worktrees/lvds-main-review/macros/lvds_rx_x3/spice/lvds_rx_x3_lvs.spice
+/foss/designs/.claude/worktrees/lvds-main-review/macros/a56_sec_esd/spice/a56_sec_esd.spice
+== netgen messages about cells defined more than once
+== result
+      1 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+      1 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+      1 Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+      1 Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+      1 Final result: Top level cell failed pin matching.
+      1 Netlists match uniquely with property errors.
+      1 The following cells had property errors:

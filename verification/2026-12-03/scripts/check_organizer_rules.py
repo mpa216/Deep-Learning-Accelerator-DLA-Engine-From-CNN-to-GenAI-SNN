@@ -344,8 +344,9 @@ def main():
                "each cell read once",
                f"we also list our copy of {lib} ({n_std} cells, {ours_std[0].relative_to(ROOT)}): if the organizers' "
                f"PDK carries {lib}, netgen reads those {n_std} cells twice ('Duplicate cell', the copy read last = "
-               "ours wins). Kept on purpose until the organizers answer: our layout's dlybuff_2 (59 in the chip) "
-               "matches our copy, not the current upstream library (layout_announcement/organizer_rules_2026-12-01.md)",
+               "ours wins). Harmless since 2026-12-15: every cell the design uses is identical in our copy and in "
+               "the current upstream library their PDK carries, so either copy gives the same netlist "
+               "(verification/2026-12-15/README.md)",
                "INFO")
     incs = {p.name: i for p, (_, i) in per_file.items() if i}
     record("R5", ".include / .lib statements inside those netlists (could pull in a second copy)",

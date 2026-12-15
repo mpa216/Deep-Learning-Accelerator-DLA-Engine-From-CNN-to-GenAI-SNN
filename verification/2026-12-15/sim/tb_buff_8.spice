@@ -1,0 +1,22 @@
+* static supply current and internal-node level of buff_8, old (2026-06-12 snapshot) vs fixed (upstream 2026-07-14)
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include buff_8_old_new.spice
+.param vdd=3.3
+VDDO vddo 0 {vdd}
+VDDN vddn 0 {vdd}
+VA a 0 0
+Xold vddo vddo 0 0 a yo gf180mcu_as_sc_mcu7t3v3__buff_8_old
+Xnew vddn vddn 0 0 a yn gf180mcu_as_sc_mcu7t3v3__buff_8_new
+CLo yo 0 50f
+CLn yn 0 50f
+.control
+set wr_singlescale
+foreach va 0 3.3
+  alter VA dc = $va
+  op
+  echo "A=$va  old: I(VDD)=" $&@VDDO[i] " Y=" $&v(yo) " int=" $&v(xold.a_172_68#) "   new: I(VDD)=" $&@VDDN[i] " Y=" $&v(yn) " int=" $&v(xnew.a_28_68#)
+end
+* drive check: transient, 0->3.3 V step on A, 1 pF load
+.endc
+.end

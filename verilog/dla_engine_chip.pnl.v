@@ -121182,7 +121182,7 @@ module dla_engine_chip (CS_N_CS,
     .VNW(DVDD),
     .VPW(DVSS),
     .VSS(DVSS));
- gf180mcu_as_sc_mcu7t3v3__fillcap_4 FILLER_121_1969 (.VDD(DVDD),
+ gf180mcu_as_sc_mcu7t3v3__fill_2 FILLER_121_1969 (.VDD(DVDD),
     .VNW(DVDD),
     .VPW(DVSS),
     .VSS(DVSS));
@@ -414789,6 +414789,11 @@ module dla_engine_chip (CS_N_CS,
     .VPW(DVSS),
     .VSS(DVSS),
     .DIODE(_11944_));
+ gf180mcu_as_sc_mcu7t3v3__diode_2 eco_diode_2 (.VDD(DVDD),
+    .VNW(DVDD),
+    .VPW(DVSS),
+    .VSS(DVSS),
+    .DIODE(net202));
  gf180mcu_as_sc_mcu7t3v3__dlybuff_2 hold1775 (.VDD(DVDD),
     .VNW(DVDD),
     .VPW(DVSS),

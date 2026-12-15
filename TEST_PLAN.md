@@ -180,6 +180,10 @@ All on `main`, all bit-exact against Python goldens:
   (`formal/dla_link_sel.sby`); the receiver's own verification over 45 corners and Monte Carlo, before
   and after layout (`analog/lvds_rx/LVDS_RX_DESIGN_RECORD.md`); layout reports of the Mode A layout
   (run `acv_lvds7b`) in `signoff/A56_lvds_phase3/`.
+- Standard-cell fix (run `acv_mb_esd5ca`, 2026-12-15; `verification/2026-12-15/`): the organizers' device-level LVS
+  (their scripts, upstream standard cells) "Circuits match uniquely"; DRC, antenna, LVS, XOR, 9-corner timing and the
+  three gate-level tests (Mode B chip test, four images over Mode B, CMOS pad test) pass again on the re-routed
+  layout (`signoff/A56_modeb_esd_cellfix/`).
 - Mode B + secondary-ESD layout (branch `lvds-mode-b`, run `acv_mb_esd5e`, 2026-12-02): DRC, foundry deck,
   antenna, LVS and XOR clean; 9-corner timing met, including the 200 Mb/s DDR capture. On the routed netlist, the
   Mode B chip test, the four-image GAN over Mode B (3,136/3,136 pixels) and the CMOS pad test all pass

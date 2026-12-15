@@ -19,7 +19,13 @@ After a phase-2 run, the power-welded database is `runs/<tag>/final/odb/_connect
 each state file's own name; the signed-off `acv_ring6` has the same pair). Every sign-off step reads the welded
 one. Timing on the welded design: resume the same run tag `--from OpenROAD.RCX --to OpenROAD.STAPostPNR`.
 
-**Branch `lvds-mode-b` (2026-12-02):** the layout of record is run `acv_mb_esd5e` (Mode B link + six secondary-ESD
+**Branch `lvds-mode-b` (2026-12-15):** the layout of record is run `acv_mb_esd5ca` (`signoff/A56_modeb_esd_cellfix/`):
+run `acv_mb_esd5e` below with upstream's corrected `buff_8` / `clkbuff_8` / `dlybuff_2` (the organizers' integrated
+LVS compares against them) and one more antenna ECO diode, re-routed from the same placement:
+`ECO_DIODES=max_length201/A bash verification/2026-12-15/scripts/eco_cells_run.sh acv_mb_esd5ca` (record:
+`verification/2026-12-15/README.md`).
+
+**Branch `lvds-mode-b` (2026-12-02):** the layout of record was run `acv_mb_esd5e` (Mode B link + six secondary-ESD
 cells; `signoff/A56_modeb_esd/`): `bash lvds/build_acv_lvds_connected.sh acv_mb_esd5`, then
 `bash verification/2026-11-30/scripts/eco_antenna_esd5.sh` (two antenna ECO diodes, re-route, weld, sign-off).
 

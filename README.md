@@ -19,9 +19,20 @@ serial host bridge.
 > [`signoff/A56_lvds_phase3/`](signoff/A56_lvds_phase3/), record in
 > [`analog/lvds_rx/LVDS_INTEGRATION.md`](analog/lvds_rx/LVDS_INTEGRATION.md), details in section VIII.
 
+> **Revision 2026-12-15: standard-cell fix after the organizers' integrated LVS.** The organizers' LVS of the
+> chip `SSCS_2026_09` (layout v8-4) failed on A56 because three cells of our 2026-06-12 snapshot of
+> `gf180mcu_as_sc_mcu7t3v3` differ from the current upstream library their PDK carries: `buff_8` and `clkbuff_8`
+> (upstream's 2026-07-14 hotfix: one output finger was a diode-connected pair, ~0.3–0.4 mA static per cell, ≈ 0.5 W
+> over the 438 instances) and `dlybuff_2` (two transistors resized). `3V3lib/` now has upstream's version of the
+> three cells, and the layout was re-routed from the same placement with them (run **`acv_mb_esd5ca`**; one more
+> antenna ECO diode). The organizers' own LVS now gives "Circuits match uniquely" in every case
+> (31,166 devices). `gds/` and `verilog/` on this branch are this layout. Record: [`verification/2026-12-15/`](verification/2026-12-15/README.md);
+> reports: [`signoff/A56_modeb_esd_cellfix/`](signoff/A56_modeb_esd_cellfix/). Everything below about
+> `acv_mb_esd5e` (floorplan, Mode B, ESD) still holds, except that its GDS is superseded.
+
 > **Revision 2026-11-30 / 12-02 (branch `lvds-mode-b`): Mode B, batch 4, CEN fix, secondary ESD. Layout
 > rebuilt and signed off** (run `acv_mb_esd5e`; reports in [`signoff/A56_modeb_esd/`](signoff/A56_modeb_esd/)).
-> `gds/` and `verilog/` on this branch are this layout:
+> Until 2026-12-15 `gds/` and `verilog/` on this branch were this layout:
 > - **Layout checks:** Magic DRC 0, KLayout foundry deck 0, antenna 0 (both checkers), LVS "Circuits match uniquely",
 >   XOR 0, IR drop ≤ 0.9 %, 39 mW.
 > - **Timing, 9 corners:** setup +0.665 ns and hold +0.117 ns; the 200 Mb/s DDR capture has ≥ +0.915 / +0.175 ns.

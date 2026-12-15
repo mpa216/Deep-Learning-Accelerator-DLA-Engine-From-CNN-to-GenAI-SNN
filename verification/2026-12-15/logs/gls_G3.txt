@@ -1,0 +1,16 @@
+test      : G3 tb/dla_engine_chip_tb.sv (-DGLS)
+expected  : PASS; simulation ends at 1,664,076 ns as at RTL
+netlist   : librelane/runs/acv_mb_esd5ca/09-openroad-fillinsertion/dla_engine_chip.nl.v sha256 2237d661b0081aabf24c07a8f7214f9163f3987e5941f68a2e0061fc1c82b4bc
+cells     : 88033 standard-cell instances; macros: 15
+iverilog  : Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+start     : 2026-12-15T05:14:47+01:00
+compile   : OK (0 warning lines)
+---- simulator output (filtered tail) ----
+PASS: all 4 rows match expected via dla_engine_chip (SRAM+Core+Bridge)
+tb/dla_engine_chip_tb.sv:210: $finish called at 1664076000 (1ps)
+------------------------------------------
+SRAM CEN check lines: 0 (expected 0)
+vvp rc    : 0
+wall      : 340 s
+end       : 2026-12-15T05:20:36+01:00
+GLS_G3_EXIT 0

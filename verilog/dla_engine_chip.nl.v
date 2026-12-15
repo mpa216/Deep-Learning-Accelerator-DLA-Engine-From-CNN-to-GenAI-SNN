@@ -38942,7 +38942,7 @@ module dla_engine_chip (CS_N_CS,
  gf180mcu_as_sc_mcu7t3v3__fill_1 FILLER_121_1959 ();
  gf180mcu_as_sc_mcu7t3v3__fill_1 FILLER_121_1962 ();
  gf180mcu_as_sc_mcu7t3v3__fill_2 FILLER_121_1965 ();
- gf180mcu_as_sc_mcu7t3v3__fillcap_4 FILLER_121_1969 ();
+ gf180mcu_as_sc_mcu7t3v3__fill_2 FILLER_121_1969 ();
  gf180mcu_as_sc_mcu7t3v3__fill_2 FILLER_121_197 ();
  gf180mcu_as_sc_mcu7t3v3__fill_2 FILLER_121_1979 ();
  gf180mcu_as_sc_mcu7t3v3__fill_2 FILLER_121_1999 ();
@@ -139076,6 +139076,7 @@ module dla_engine_chip (CS_N_CS,
  gf180mcu_as_sc_mcu7t3v3__tiel_4 dla_engine_chip_994 (.ZERO(net994));
  gf180mcu_as_sc_mcu7t3v3__diode_2 eco_diode_0 (.DIODE(net2022));
  gf180mcu_as_sc_mcu7t3v3__diode_2 eco_diode_1 (.DIODE(_11944_));
+ gf180mcu_as_sc_mcu7t3v3__diode_2 eco_diode_2 (.DIODE(net202));
  gf180mcu_as_sc_mcu7t3v3__dlybuff_2 hold1775 (.Y(net1775),
     .A(net1777));
  gf180mcu_as_sc_mcu7t3v3__dlybuff_2 hold1776 (.Y(net1776),

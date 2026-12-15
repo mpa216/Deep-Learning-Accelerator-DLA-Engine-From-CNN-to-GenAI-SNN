@@ -100,6 +100,13 @@ Removed as stale on 2026-12-03 (still in git history):
 
 ## Standard-cell netlist: a question for the organizers (rule 5)
 
+> **Answered by their integrated LVS of 2026-12-15** (chip `SSCS_2026_09` v8-4): their PDK carries the current
+> upstream library and their run compared our layout against it, so `buff_8`, `clkbuff_8` (upstream hotfix of
+> 2026-07-14) and `dlybuff_2` failed. Fixed the other way round: `3V3lib/` now has upstream's version of those cells
+> and the layout was re-routed with them (run `acv_mb_esd5ca`). Our copy is identical to upstream for every cell the
+> design uses, so the read order below no longer matters (`verification/2026-12-15/README.md`). The question need
+> not be sent.
+
 The organizers' LVS (`d-m-bailey/extra_be_checks`, `tech/gf180mcuD/lvs_config.base.json`, branches `main`,
 `chipathon2025` and `wafer.space-run1`) works like this:
 

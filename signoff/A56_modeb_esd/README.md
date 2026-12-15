@@ -1,5 +1,9 @@
 # A56 / ACV, Mode B LVDS + secondary ESD: sign-off reports (`dla_engine_chip`, branch `lvds-mode-b`)
 
+> **Superseded on 2026-12-15** by [`../A56_modeb_esd_cellfix/`](../A56_modeb_esd_cellfix/) (run `acv_mb_esd5ca`): this
+> layout's `buff_8`, `clkbuff_8` and `dlybuff_2` are the outdated 2026-06-12 versions, which fail the organizers'
+> integrated LVS (`verification/2026-12-15/README.md`). The reports below stay as the record of `acv_mb_esd5e`.
+
 This folder holds the sign-off reports for the layout rebuilt on 2026-12-01/02. The owner approved the rebuild on
 2026-11-30: "go ahead with the layout rebuild, add the organizer ESD cells". It contains:
 

@@ -1,0 +1,68 @@
+######## esd5ca_up_only  (config /foss/designs/.claude/worktrees/lvs-as-cell-fix/verification/2026-12-15/organizer_lvs/lvs_config_upstream_only.json, PDK root /tmp/obc/pdk_up, layout /tmp/obc/uprj_esd5ca/gds)
+LVS Done.
+run_full_lvs exit 0 end 05:56:08
+== spice files read by netgen (in order)
+== netgen messages about cells defined more than once
+== result
+      1 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+      1 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+      1 Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+      1 Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+      1 Final result: Circuits match uniquely.
+-- top cell:
+-- cells that do not match / have property errors (SRAM-internal *_3v256x8m81 cells resolve inside the SRAM):
+      1 Circuit 1: din_3v256x8m81
+      1 Circuit 1: mux821_3v256x8m81
+      1 Circuit 1: sacntl_2_3v256x8m81
+      1 Circuit 1: wen_wm1_3v256x8m81
+      1 Circuit 1: xpredec0_3v256x8m81
+      1 Circuit 1: ypass_gate_3v256x8m81
+      1 Circuit 1: ypredec1_ys_3v256x8m81
+######## esd5ca_up_cfg  (config /tmp/obc/uprj_esd5ca/lvs_config.json, PDK root /tmp/obc/pdk_up, layout /tmp/obc/uprj_esd5ca/gds)
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xnor2_4 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xnor2_2 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tiel_4 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tieh_4 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tap_2 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__or2_4 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__or2_2 in file
+      1 /tmp/obc/esd5ca_up_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__oai211_2 in file
+== result
+      1 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+      1 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+      1 Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+      1 Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+      1 Final result: Circuits match uniquely.
+-- top cell:
+-- cells that do not match / have property errors (SRAM-internal *_3v256x8m81 cells resolve inside the SRAM):
+      1 Circuit 1: din_3v256x8m81
+      1 Circuit 1: mux821_3v256x8m81
+      1 Circuit 1: sacntl_2_3v256x8m81
+      1 Circuit 1: wen_wm1_3v256x8m81
+      1 Circuit 1: xpredec0_3v256x8m81
+      1 Circuit 1: ypass_gate_3v256x8m81
+      1 Circuit 1: ypredec1_ys_3v256x8m81
+######## esd5ca_old_cfg  (config /tmp/obc/uprj_esd5ca/lvs_config.json, PDK root /foss/pdks, layout /tmp/obc/uprj_esd5ca/gds)
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xnor2_4 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__xnor2_2 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tiel_4 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tieh_4 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__tap_2 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__or2_4 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__or2_2 in file
+      1 /tmp/obc/esd5ca_old_cfg/work/lvs.log:Duplicate cell gf180mcu_as_sc_mcu7t3v3__oai211_2 in file
+== result
+      1 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+      1 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+      1 Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+      1 Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+      1 Final result: Circuits match uniquely.
+-- top cell:
+-- cells that do not match / have property errors (SRAM-internal *_3v256x8m81 cells resolve inside the SRAM):
+      1 Circuit 1: din_3v256x8m81
+      1 Circuit 1: mux821_3v256x8m81
+      1 Circuit 1: sacntl_2_3v256x8m81
+      1 Circuit 1: wen_wm1_3v256x8m81
+      1 Circuit 1: xpredec0_3v256x8m81
+      1 Circuit 1: ypass_gate_3v256x8m81
+      1 Circuit 1: ypredec1_ys_3v256x8m81

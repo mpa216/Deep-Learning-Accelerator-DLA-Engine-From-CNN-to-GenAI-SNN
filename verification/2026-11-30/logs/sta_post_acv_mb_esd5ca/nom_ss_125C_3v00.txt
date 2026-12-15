@@ -1,0 +1,466 @@
+Warning 198: librelane/runs/acv_mb_esd5ca/09-openroad-fillinsertion/dla_engine_chip.nl.v line 80860, module gf180mcu_as_sc_mcu7t3v3__tap_2 not found. Creating black box for PHY_EDGE_ROW_0_Left_123.
+
+#### WORST SLACK (corner nom_ss_125C_3v00)
+worst slack max 0.789
+worst slack min 0.335
+tns max 0.000
+max_delay/setup group path delay
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27327_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.594    6.443    3.151 (MET)
+
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_26930_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)   40.705   25.012   15.693 (MET)
+
+max_delay/setup group lclk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+MISO_OUT (output)                       4.500    3.711    0.789 (MET)
+
+min_delay/hold group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27474_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    1.450    1.874    0.424 (MET)
+
+min_delay/hold group lclk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27468_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    1.289    1.624    0.335 (MET)
+
+
+#### DDR CAPTURE (input delays on u_rxbuf_data/Y, u_rxbuf_frm/Y; both edges)
+max_delay/setup group lclk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27511_/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)   10.340    9.247    1.093 (MET)
+_27508_/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)    5.380    4.195    1.185 (MET)
+_27511_/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)   10.422    9.195    1.227 (MET)
+_27512_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)   10.186    8.906    1.280 (MET)
+_27508_/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)    5.551    4.247    1.305 (MET)
+_27512_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)   10.298    8.907    1.392 (MET)
+
+min_delay/hold group lclk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27512_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    1.316    1.506    0.190 (MET)
+_27508_/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)    6.520    6.795    0.274 (MET)
+_27512_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    1.216    1.507    0.291 (MET)
+_27511_/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)    1.389    1.847    0.458 (MET)
+_27511_/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)    1.290    1.795    0.504 (MET)
+_27508_/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)    6.302    6.847    0.545 (MET)
+
+Startpoint: u_rxbuf_data/Y (internal path startpoint clocked by lclk)
+Endpoint: _27511_ (rising edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     5.000    5.000   clock lclk (fall edge)
+                     0.000    5.000   clock network delay (propagated)
+                     3.900    8.900 ^ input external delay
+   0.006    0.037    0.000    8.900 ^ u_rxbuf_data/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_4)
+   0.071    0.291    0.338    9.238 ^ wire2034/Y (gf180mcu_as_sc_mcu7t3v3__buff_2)
+            0.292    0.009    9.247 ^ _27511_/D (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)
+                              9.247   data arrival time
+
+                    10.000   10.000   clock lclk (rise edge)
+                     0.000   10.000   clock source latency
+   0.006    0.000    0.000   10.000 ^ u_lvds/RX0_O (lvds_rx_x3)
+   0.094    0.205    0.317   10.317 ^ u_rxbuf_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_4)
+   0.067    0.060    0.227   10.545 ^ clkbuf_0_rx_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_12)
+   0.207    0.153    0.266   10.810 ^ clkbuf_1_0__f_rx_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_12)
+   0.219    0.163    0.286   11.097 ^ clkbuf_leaf_9_rx_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_12)
+            0.163    0.005   11.102 ^ _27511_/CLK (gf180mcu_as_sc_mcu7t3v3__dfxtp_2)
+                    -0.500   10.602   clock uncertainty
+                     0.000   10.602   clock reconvergence pessimism
+                    -0.262   10.340   library setup time
+                             10.340   data required time
+---------------------------------------------------------------------------
+                             10.340   data required time
+                             -9.247   data arrival time
+---------------------------------------------------------------------------
+                              1.093   slack (MET)
+
+
+Startpoint: u_rxbuf_data/Y (internal path startpoint clocked by lclk)
+Endpoint: _27508_ (falling edge-triggered flip-flop clocked by lclk)
+Path Group: lclk
+Path Type: min
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     5.000    5.000   clock lclk (fall edge)
+                     0.000    5.000   clock network delay (propagated)
+                     1.500    6.500 v input external delay
+   0.007    0.039    0.000    6.500 v u_rxbuf_data/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_4)
+   0.072    0.186    0.285    6.785 v wire2034/Y (gf180mcu_as_sc_mcu7t3v3__buff_2)
+            0.187    0.009    6.795 v _27508_/D (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)
+                              6.795   data arrival time
+
+                     5.000    5.000   clock lclk (fall edge)
+                     0.000    5.000   clock source latency
+   0.007    0.000    0.000    5.000 v u_lvds/RX0_O (lvds_rx_x3)
+   0.094    0.176    0.319    5.319 v u_rxbuf_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_4)
+   0.067    0.055    0.240    5.559 v clkbuf_0_rx_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_12)
+   0.208    0.137    0.268    5.826 v clkbuf_1_0__f_rx_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_12)
+   0.253    0.153    0.306    6.132 v clkbuf_leaf_9_rx_lclk/Y (gf180mcu_as_sc_mcu7t3v3__clkbuff_12)
+            0.154    0.006    6.139 v _27508_/CLK (gf180mcu_as_sc_mcu7t3v3__dfxtn_2)
+                     0.200    6.339   clock uncertainty
+                     0.000    6.339   clock reconvergence pessimism
+                     0.182    6.520   library hold time
+                              6.520   data required time
+---------------------------------------------------------------------------
+                              6.520   data required time
+                             -6.795   data arrival time
+---------------------------------------------------------------------------
+                              0.274   slack (MET)
+
+
+
+#### RECEIVER OUTPUT BUFFERS: arc delays (SDC bound for data/frame: 0.00 .. 0.40 ns)
+Library: gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00
+Cell: gf180mcu_as_sc_mcu7t3v3__clkbuff_4
+Arc sense: positive_unate
+Arc type: combinational
+A ^ -> Y ^
+Pi model C2=0.016 Rpi=186.289 C1=0.078, Ceff=0.081
+P = 1.000 V = 3.000 T = 125.000
+------- total_output_net_capacitance = 0.081
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.080 | 0.317     0.319
+0.450 | 0.937     0.938
+Table value = 0.317
+PVT scale factor = 1.000
+Delay = 0.317
+
+------- total_output_net_capacitance = 0.081
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.080 | 0.141     0.141
+0.450 | 0.693     0.693
+Table value = 0.142
+PVT scale factor = 1.000
+Slew = 0.142
+Driver waveform slew = 0.205
+
+.............................................
+
+A v -> Y v
+Pi model C2=0.016 Rpi=186.472 C1=0.078, Ceff=0.079
+P = 1.000 V = 3.000 T = 125.000
+------- total_output_net_capacitance = 0.079
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.046 | 0.268     0.270
+0.080 | 0.322     0.323
+Table value = 0.319
+PVT scale factor = 1.000
+Delay = 0.319
+
+------- total_output_net_capacitance = 0.079
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.046 | 0.084     0.084
+0.080 | 0.120     0.120
+Table value = 0.119
+PVT scale factor = 1.000
+Slew = 0.119
+Driver waveform slew = 0.176
+
+.............................................
+
+Library: gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00
+Cell: gf180mcu_as_sc_mcu7t3v3__clkbuff_4
+Arc sense: positive_unate
+Arc type: combinational
+A ^ -> Y ^
+Pi model C2=0.000 Rpi=11.070 C1=0.006, Ceff=0.006
+P = 1.000 V = 3.000 T = 125.000
+------- total_output_net_capacitance = 0.006
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.002 | 0.170     0.171
+0.012 | 0.193     0.194
+Table value = 0.177
+PVT scale factor = 1.000
+Delay = 0.177
+
+------- total_output_net_capacitance = 0.006
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.002 | 0.033     0.033
+0.012 | 0.047     0.047
+Table value = 0.038
+PVT scale factor = 1.000
+Slew = 0.038
+Driver waveform slew = 0.037
+
+.............................................
+
+A v -> Y v
+Pi model C2=0.000 Rpi=11.070 C1=0.007, Ceff=0.007
+P = 1.000 V = 3.000 T = 125.000
+------- total_output_net_capacitance = 0.007
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.002 | 0.182     0.183
+0.012 | 0.205     0.206
+Table value = 0.191
+PVT scale factor = 1.000
+Delay = 0.191
+
+------- total_output_net_capacitance = 0.007
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.002 | 0.035     0.034
+0.012 | 0.047     0.047
+Table value = 0.040
+PVT scale factor = 1.000
+Slew = 0.040
+Driver waveform slew = 0.039
+
+.............................................
+
+Library: gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00
+Cell: gf180mcu_as_sc_mcu7t3v3__clkbuff_4
+Arc sense: positive_unate
+Arc type: combinational
+A ^ -> Y ^
+Pi model C2=0.005 Rpi=95.013 C1=0.061, Ceff=0.061
+P = 1.000 V = 3.000 T = 125.000
+------- total_output_net_capacitance = 0.061
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.046 | 0.258     0.260
+0.080 | 0.317     0.319
+Table value = 0.283
+PVT scale factor = 1.000
+Delay = 0.283
+
+------- total_output_net_capacitance = 0.061
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.046 | 0.093     0.093
+0.080 | 0.141     0.141
+Table value = 0.114
+PVT scale factor = 1.000
+Slew = 0.114
+Driver waveform slew = 0.147
+
+.............................................
+
+A v -> Y v
+Pi model C2=0.005 Rpi=95.166 C1=0.062, Ceff=0.060
+P = 1.000 V = 3.000 T = 125.000
+------- total_output_net_capacitance = 0.060
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.046 | 0.268     0.270
+0.080 | 0.322     0.323
+Table value = 0.289
+PVT scale factor = 1.000
+Delay = 0.289
+
+------- total_output_net_capacitance = 0.060
+|       input_net_transition = 0.000
+|        0.010     0.023
+v      --------------------
+0.046 | 0.084     0.084
+0.080 | 0.120     0.120
+Table value = 0.099
+PVT scale factor = 1.000
+Slew = 0.099
+Driver waveform slew = 0.134
+
+.............................................
+
+
+#### RECEIVER OUTPUT NETS: load on each RXk_O (Liberty max_capacitance 0.030 pF)
+Net LVDS_RX0_O
+ Pin capacitance: 0.0045-0.0052
+ Wire capacitance: 0.0014
+ Total capacitance: 0.0059-0.0066
+ Number of drivers: 1
+ Number of loads: 1
+ Number of pins: 2
+
+Driver pins
+ u_lvds/RX0_O output (lvds_rx_x3)
+
+Load pins
+ u_rxbuf_lclk/A input (gf180mcu_as_sc_mcu7t3v3__clkbuff_4) 0.0045-0.0052
+
+Net LVDS_RX1_O
+ Pin capacitance: 0.0045-0.0052
+ Wire capacitance: 0.0023-0.0023
+ Total capacitance: 0.0068-0.0075
+ Number of drivers: 1
+ Number of loads: 1
+ Number of pins: 2
+
+Driver pins
+ u_lvds/RX1_O output (lvds_rx_x3)
+
+Load pins
+ u_rxbuf_data/A input (gf180mcu_as_sc_mcu7t3v3__clkbuff_4) 0.0045-0.0052
+
+Net LVDS_RX2_O
+ Pin capacitance: 0.0045-0.0052
+ Wire capacitance: 0.0026-0.0026
+ Total capacitance: 0.0070-0.0078
+ Number of drivers: 1
+ Number of loads: 1
+ Number of pins: 2
+
+Driver pins
+ u_lvds/RX2_O output (lvds_rx_x3)
+
+Load pins
+ u_rxbuf_frm/A input (gf180mcu_as_sc_mcu7t3v3__clkbuff_4) 0.0045-0.0052
+
+
+#### LCLK TREE: latency to the DDR capture flops and the clock-tree summary
+report_clock_skew: can't read "clks": no such variable
+Clock lclk
+rise -> rise
+    min     max
+  0.000   0.000 source latency
+  1.053         network latency _27509_/CLK
+          1.109 network latency _26261_/CLK
+---------------
+  1.053   1.109 latency
+          0.056 skew
+
+fall -> fall
+    min     max
+  0.000   0.000 source latency
+  1.088         network latency _26263_/CLK
+          1.146 network latency _26261_/CLK
+---------------
+  1.088   1.146 latency
+          0.058 skew
+
+
+
+#### SRAM CEN HOLD (all eight SRAMs)
+min_delay/hold group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[2].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.308    4.863    0.555 (MET)
+u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[3].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.348    5.646    1.298 (MET)
+u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[1].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.263    5.783    1.520 (MET)
+u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[0].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.483    6.326    1.843 (MET)
+u_dla.u_b_buffer.GEN_SRAM.GEN_B_COLS[0].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.346    6.538    2.192 (MET)
+u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[1].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.453    6.768    2.315 (MET)
+u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[2].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.191    6.600    2.409 (MET)
+u_dla.u_a_buffer.GEN_SRAM.GEN_A_ROWS[3].u_sram.u_sram/CEN (gf180mcu_ocd_ip_sram__sram256x8m8wm1)    4.195    6.774    2.579 (MET)
+
+
+#### CLOCK-DOMAIN CROSSINGS (set_max_delay 10 ns, -ignore_clock_latency)
+max_delay/setup group path delay
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27327_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.594    6.443    3.151 (MET)
+_27328_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.716    6.470    3.246 (MET)
+_27326_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.573    6.234    3.339 (MET)
+_27325_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.580    6.105    3.476 (MET)
+_26740_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.711    6.165    3.546 (MET)
+
+max_delay/setup group path delay
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+_27365_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.710    1.968    7.742 (MET)
+_27370_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.709    1.965    7.744 (MET)
+_27371_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.708    1.958    7.750 (MET)
+_27369_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.709    1.947    7.762 (MET)
+_27368_/D (gf180mcu_as_sc_mcu7t3v3__dfsrtp_2)    9.710    1.945    7.765 (MET)
+
+
+#### MISO_OUT (clk->clk and lclk->lclk output checks; cross-clock ones are false paths)
+max_delay/setup group clk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+MISO_OUT (output)                      31.750    6.970   24.780 (MET)
+MISO_OUT (output)                      31.750    6.861   24.889 (MET)
+MISO_OUT (output)                      31.750    6.561   25.189 (MET)
+MISO_OUT (output)                      31.750    6.305   25.445 (MET)
+
+max_delay/setup group lclk
+
+                                     Required   Actual
+Endpoint                                Delay    Delay    Slack
+---------------------------------------------------------------
+MISO_OUT (output)                       4.500    3.711    0.789 (MET)
+MISO_OUT (output)                       4.500    3.619    0.881 (MET)
+
+
+#### UNCONSTRAINED ENDPOINTS
+Warning: There are 9 unconstrained endpoints.
+
+#### MAX SLEW / MAX CAPACITANCE VIOLATORS
+max slew
+
+Pin                                     Limit     Slew    Slack
+---------------------------------------------------------------
+_13941_/B                               1.500    1.532   -0.032 (VIOLATED)
+_13865_/A                               1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13941__B/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13865__A/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13868__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13864__Y/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13866__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13867__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13869__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13870__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13871__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13872__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+ANTENNA__13873__S/DIODE                 1.500    1.532   -0.032 (VIOLATED)
+_13864_/Y                               1.500    1.532   -0.032 (VIOLATED)
+_13866_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13867_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13868_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13869_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13870_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13871_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13872_/S                               1.500    1.532   -0.032 (VIOLATED)
+_13873_/S                               1.500    1.532   -0.032 (VIOLATED)
+
+
+STA_CORNER_DONE nom_ss_125C_3v00

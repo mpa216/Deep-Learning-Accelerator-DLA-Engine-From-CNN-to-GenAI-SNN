@@ -1,0 +1,112 @@
+OpenSTA: 3.1.0; netlist librelane/runs/acv_mb_esd5ca/09-openroad-fillinsertion/dla_engine_chip.nl.v; SPEF librelane/runs/acv_mb_esd5ca/11-openroad-rcx; SDC constraints/dla_engine_chip_modeb.sdc
+
+==== OpenSTA 3.1 post-layout summary (expected vs actual per corner)
+  nom_tt_025C_3v30
+    PASS setup WNS >= 0: 1.703
+    PASS hold WNS >= 0: 0.202
+    PASS DDR setup >= 0: 0.987
+    PASS DDR hold >= 0: 0.463
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.137..0.219
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.942
+    PASS CDC max_delay >= 0: 4.968
+    PASS MISO_OUT setup >= 0: 1.703
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+  min_tt_025C_3v30
+    PASS setup WNS >= 0: 1.790
+    PASS hold WNS >= 0: 0.203
+    PASS DDR setup >= 0: 0.988
+    PASS DDR hold >= 0: 0.474
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.137..0.213
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.904
+    PASS CDC max_delay >= 0: 5.042
+    PASS MISO_OUT setup >= 0: 1.790
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+  max_tt_025C_3v30
+    PASS setup WNS >= 0: 1.600
+    PASS hold WNS >= 0: 0.202
+    PASS DDR setup >= 0: 0.985
+    PASS DDR hold >= 0: 0.449
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.137..0.225
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.994
+    PASS CDC max_delay >= 0: 4.880
+    PASS MISO_OUT setup >= 0: 1.600
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+  nom_ss_125C_3v00
+    PASS setup WNS >= 0: 0.789
+    PASS hold WNS >= 0: 0.335
+    PASS DDR setup >= 0: 1.093
+    PASS DDR hold >= 0: 0.190
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.177..0.289
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.555
+    PASS CDC max_delay >= 0: 3.151
+    PASS MISO_OUT setup >= 0: 0.789
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    FAIL max slew / max cap violators = 0: 22
+  min_ss_125C_3v00
+    PASS setup WNS >= 0: 0.906
+    PASS hold WNS >= 0: 0.335
+    PASS DDR setup >= 0: 1.096
+    PASS DDR hold >= 0: 0.206
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.177..0.282
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.498
+    PASS CDC max_delay >= 0: 3.246
+    PASS MISO_OUT setup >= 0: 0.906
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+  max_ss_125C_3v00
+    PASS setup WNS >= 0: 0.652
+    PASS hold WNS >= 0: 0.335
+    PASS DDR setup >= 0: 1.090
+    PASS DDR hold >= 0: 0.171
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.177..0.298
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.626
+    PASS CDC max_delay >= 0: 3.037
+    PASS MISO_OUT setup >= 0: 0.652
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    FAIL max slew / max cap violators = 0: 64
+  nom_ff_n40C_3v60
+    PASS setup WNS >= 0: 2.265
+    PASS hold WNS >= 0: 0.116
+    PASS DDR setup >= 0: 0.918
+    PASS DDR hold >= 0: 0.629
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.111..0.172
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.984
+    PASS CDC max_delay >= 0: 6.056
+    PASS MISO_OUT setup >= 0: 2.265
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+  min_ff_n40C_3v60
+    PASS setup WNS >= 0: 2.334
+    PASS hold WNS >= 0: 0.116
+    PASS DDR setup >= 0: 0.920
+    PASS DDR hold >= 0: 0.639
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.111..0.168
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 0.955
+    PASS CDC max_delay >= 0: 6.118
+    PASS MISO_OUT setup >= 0: 2.334
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+  max_ff_n40C_3v60
+    PASS setup WNS >= 0: 2.184
+    PASS hold WNS >= 0: 0.116
+    PASS DDR setup >= 0: 0.917
+    PASS DDR hold >= 0: 0.618
+    PASS data/frame buffer delay in [0.00, 0.40] ns: 0.111..0.179
+    PASS RXk_O load <= 0.030 pF: 0.007
+    PASS SRAM CEN hold >= 0: 1.018
+    PASS CDC max_delay >= 0: 5.983
+    PASS MISO_OUT setup >= 0: 2.184
+    PASS unconstrained endpoints = 9 (6 LVDS pads + 3 synchroniser D pins): 9
+    PASS max slew / max cap violators = 0: 0
+STA_SUMMARY FAIL (2 failed checks)

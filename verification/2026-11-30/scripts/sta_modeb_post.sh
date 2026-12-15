@@ -4,7 +4,7 @@
 #   TAG=acv_mb_esd3 bash verification/2026-11-30/scripts/sta_modeb_post.sh
 # Output: verification/2026-11-30/logs/sta_post_<TAG>/<corner>.txt and summary.txt (expected vs actual per check).
 set -u
-ROOT=/foss/designs/.claude/worktrees/lvds-main-review
+ROOT=${ROOT:-/foss/designs/.claude/worktrees/lvds-main-review}
 cd "$ROOT" || exit 9
 TAG=${TAG:-acv_mb_esd3}
 R=librelane/runs/$TAG

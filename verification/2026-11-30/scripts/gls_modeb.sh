@@ -12,13 +12,13 @@
 set -u
 command -v iverilog >/dev/null 2>&1 || export PATH="/foss/tools/bin:$PATH"
 id=${1:?G1, G2 or G3}
-ROOT=/foss/designs/.claude/worktrees/lvds-main-review
+ROOT=${ROOT:-/foss/designs/.claude/worktrees/lvds-main-review}
 cd "$ROOT" || exit 9
 TAG=${TAG:-acv_mb_esd3}
 NL=${NL:-$(ls librelane/runs/$TAG/*-openroad-fillinsertion/dla_engine_chip.nl.v | tail -1)}
 CELLS=3V3lib/gf180mcu_as_sc_mcu7t3v3-main/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/verilog/gf180mcu_as_sc_mcu7t3v3.v
 MODELS="rtl/gf180_sram_1rw_256x8.v rtl/lvds_rx_x3.v rtl/a56_sec_esd.v"
-V=verification/2026-11-30; W=$V/work/gls_$id; mkdir -p $W $V/logs
+V=${V:-verification/2026-11-30}; W=$V/work/gls_$id; mkdir -p $W $V/logs
 LOG=$V/logs/gls_${id}.txt
 case $id in
   G1) TB=tb/dla_engine_chip_modeb_tb.sv; TOP=dla_engine_chip_modeb_tb; DEFS="-DGLS"; PASSRE="PASS: Mode B link"
