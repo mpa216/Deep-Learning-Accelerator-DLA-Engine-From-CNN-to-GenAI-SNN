@@ -1,0 +1,31 @@
+# 2026-12-19: the organizers' run_full_lvs (d-m-bailey/extra_be_checks wafer.space-run1 @22e8ccf, 2026-12-16)
+# with lvs_config.json = d-m-bailey's file of 2026-12-16, on GitHub main 3c88b45 (GDS sha256 ad394f2e, run acv_mb_esd5ca).
+# IP_ROOT = upstream gf180mcu_as_sc_mcu7t3v3 4f50a39 + gf180mcu_ocd_ip_sram d41c744 SPICE; PDK_ROOT = /tmp/obc/pdk_up (upstream AS SPICE).
+# command: docker exec apic_headless bash /tmp/a56chk/run_dmb_lvs.sh   (scripts/run_dmb_lvs.sh)
+
+start 05:04:25  PDK_ROOT=/tmp/obc/pdk_up
+run_full_lvs exit 0 end 05:35:35
+
+== spice files read by netgen (in order)
+/tmp/a56chk/ebc_22e8ccf/spice/gf180mcu_dummy.spice
+/tmp/obc/pdk_up/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+/tmp/a56chk/ip_root/gf180mcu_ocd_ip_sram/cells/gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice
+/tmp/a56chk/ip_root/gf180mcu_as_sc_mcu7t3v3/pdk/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+/tmp/a56chk/uprj/macros/lvds_rx_x3/spice/lvds_rx_x3_lvs.spice
+/tmp/a56chk/uprj/macros/a56_sec_esd/spice/a56_sec_esd.spice
+== result
+      1 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+      1 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+      1 Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+      1 Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+      1 Final result: Circuits match uniquely.
+exit 0
+
+== expected messages (benign)
+  grep: /tmp/a56chk/ebc_22e8ccf/tech/gf180mcuD/gf180mcuD.tech: No such file or directory
+  ls: cannot access '/tmp/obc/pdk_up/gf180mcuD/libs.ref/gf180mcu_fd_ip_sram/spice/gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice': No such file or directory
+  -> first: their run_extract compares the PDK's magic tech file with a copy their repo does not ship (version print only);
+     second: lvs_config.sram.json's gf180mcu_fd_ip_sram path does not exist for the ocd SRAM; run_full_lvs lists files with ls, skips it.
+== top cell: 16410 nets, 4 disconnected pins = MISO_IN, busy_IN, done_IN, wb_done_IN (input terminals of the four
+   output pads, unused by the core), the same in layout and source; filler cells: 0 devices, 4 disconnected pins (VDD/VSS/VNW/VPW).
+== lvs.report: 0 'property errors' lines, 0 'do not match' lines (12-15 run: 7 SRAM sub-cells first unmatched, resolved by flattening).

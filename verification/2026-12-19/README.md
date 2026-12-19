@@ -57,13 +57,16 @@ standard cells `4f50a39` (2026-12-09), SRAM `d41c744` (2026-10-30), the organize
 | SRAM inside our chip GDS vs upstream's GDS | identical | **identical**: every drawn layer XOR-clean, 589 sub-cells each, all labels equal (`logs/gds_sram_vs_upstream.txt`) |
 | Our own netlists contain no shared-IP definitions | only our cells | `lvds_rx_x3_lvs.spice`: `lvds_rx_x3`, `lvds_lane`, `lvds_bias`; `a56_sec_esd.spice`: `a56_sec_esd`; `pnl.v`: only `dla_engine_chip`. No library names, no `.include` |
 | The organizers' script changes since our last PASS of their LVS (`781de0c` → `22e8ccf`) | nothing that touches A56 | 3 files: dummy-nmos subcircuit renamed `dummy_nmos_3v3` (no such cell in A56); known-abstract filter + `fill_16/32/64`, `ppolyf_s`; base flatglob + `*__chipathon_logo__nfet*`, and the dummy SPICE file name fixed. `lvs_config.sram.json` already existed at `781de0c` |
-| **The organizers' LVS (`22e8ccf`) with this config on this GDS** | "Circuits match uniquely" | **NOT RUN.** In the 2026-12-19 session, auto mode blocked running the downloaded organizer scripts (owner approval needed, as on 2026-12-03). Inputs staged; command below |
+| **The organizers' LVS (`22e8ccf`) with this config on this GDS** | "Circuits match uniquely", exit 0 | **PASS: "Circuits match uniquely"**: 31,166 = 31,166 devices, 16,410 = 16,410 nets, 0 property errors, 0 unmatched cells, `run_full_lvs` exit 0, 31 min. On 2026-12-15 seven SRAM sub-cells first mismatched and resolved only by flattening; their SRAM flatten list now matches them directly. Run on GitHub `main` `3c88b45` after the owner approved it (auto mode had blocked it before) (`organizer_lvs/dmb_cfg_22e8ccf.*`) |
 
 **Conclusion.** The layout already obeys both rules: it is hierarchical, and every shared cell in it (standard cells,
 SRAM) matches the common-area version. The only change needed was `lvs_config.json`. With it, the reference netlists
 come from the common area, and they are identical to the ones our 2026-12-15 PASS of their LVS used (31,166 devices
 matched, 0 property errors). The one new element is their `lvs_config.sram.json` flatten list replacing our two
-patterns. Their own LVS run with this config confirms it (pending, above).
+patterns. Their own LVS with this config, run on GitHub `main` (`3c88b45`) on 2026-12-19, confirms it: "Circuits
+match uniquely", exit 0. The log's two "No such file" lines are expected (`organizer_lvs/dmb_cfg_22e8ccf.txt`). So are
+the 4 disconnected top-level pins: `MISO_IN`, `busy_IN`, `done_IN`, `wb_done_IN`, the input terminals of our four
+output pads, unused by the core, the same in layout and source.
 
 ## Not changed
 
@@ -91,6 +94,8 @@ patterns. Their own LVS run with this config confirms it (pending, above).
 - `logs/organizer_rules_check_upstream_ip_root.log`: the same, with `$IP_ROOT` = the upstream files.
 - `logs/spice_std_cells_vs_upstream.txt`, `logs/gds_std_cells_vs_upstream.txt`, `logs/gds_sram_vs_upstream.txt`,
   `logs/used_cells.txt`: the library comparisons.
+- `organizer_lvs/dmb_cfg_22e8ccf.lvs.report.gz` and `.txt`: their LVS with this config (netgen report; spice files
+  read in order, result, the expected messages explained).
 - `scripts/cmp_spice.py` (host Python), `scripts/compare_cells.py` (KLayout Python),
   `scripts/run_dmb_lvs.sh` (the organizers' LVS with this config, below).
 
@@ -115,5 +120,7 @@ paths his config names), `/tmp/a56chk/uprj/` (`git archive` of `main`'s GDS, `pn
 `lvs_config.json`), PDK root `/tmp/obc/pdk_up` (upstream standard-cell SPICE, as on 2026-12-15):
 
 ```
-docker exec apic_headless bash /tmp/a56chk/run_dmb_lvs.sh      # ~15-30 min; work and report in /tmp/a56chk/run/
+docker exec apic_headless bash /tmp/a56chk/run_dmb_lvs.sh      # 31 min on 2026-12-19; work and report in /tmp/a56chk/run/
 ```
+
+Result on 2026-12-19: PASS (`organizer_lvs/dmb_cfg_22e8ccf.txt`).
