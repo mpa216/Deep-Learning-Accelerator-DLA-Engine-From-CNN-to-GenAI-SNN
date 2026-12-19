@@ -1,0 +1,27 @@
+# window.py v8-8.gds 655 885 705 925  (chip um; the LU.4c markers sit at 674.8-684.5 x 900.8-911.3)
+# shapes from the A56 SRAM cells (prefix A56:A56__), summed per layer:
+#   0/0      2
+#   21/0     240
+#   22/0     267
+#   30/0     816
+#   31/0     448
+#   32/0     476
+#   33/0     2887
+#   34/0     1602
+#   34/10    4
+#   35/0     936
+#   36/0     418
+#   36/10    4
+#   38/0     769
+#   41/0     18
+#   42/0     226
+#   42/10    17
+#   46/0     4
+#   81/0     4
+# every shape NOT from the SRAM:
+0/0        A56:A56_dla_engine_chip                                      1
+0/0        SSCS_2026_09_lvs                                             1
+34/4       METAL1_FILL/Metal1_fill_cell                                 1
+46/0       A56:A56_dla_engine_chip                                      6
+81/0       A56:A56_dla_engine_chip                                      7
+81/4       METAL5_FILL/Metal5_fill_cell                                 12

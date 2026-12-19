@@ -124,3 +124,9 @@ docker exec apic_headless bash /tmp/a56chk/run_dmb_lvs.sh      # 31 min on 2026-
 ```
 
 Result on 2026-12-19: PASS (`organizer_lvs/dmb_cfg_22e8ccf.txt`).
+
+## Later the same day: the organizers' Calibre DRC of v8-8
+
+d-m-bailey's Calibre run on `SSCS_2026_09.v8-8.gds` lists 14 `LU.4c_LV` (latch-up, N-well tap distance) markers
+for A56. All 14 are inside the common-area OCD SRAM macro, not in A56's own layout, and nothing in A56 needs to
+change: `drc_v8-8/README.md`.
