@@ -1,0 +1,34 @@
+{
+	"STD_CELL_LIBRARY": "gf180mcu_as_sc_mcu7t3v3",
+	"SRAM_MACRO": "gf180mcu_ocd_ip_sram__sram256x8m8wm1",
+	"INCLUDE_CONFIGS": [
+		"$LVS_ROOT/tech/$PDK/lvs_config.sram.json",
+		"$LVS_ROOT/tech/$PDK/lvs_config.base.json"
+	],
+	"TOP_SOURCE": "dla_engine_chip",
+	"TOP_LAYOUT": "dla_engine_chip",
+	"EXTRACT_FLATGLOB": [
+	],
+	"EXTRACT_ABSTRACT": [
+		""
+	],
+	"LVS_FLATTEN": [
+		""
+	],
+	"LVS_NOFLATTEN": [
+		""
+	],
+	"LVS_IGNORE": [
+		""
+	],
+	"LVS_SPICE_FILES": [
+		"$IP_ROOT/gf180mcu_ocd_ip_sram/cells/$SRAM_MACRO/$SRAM_MACRO.spice",
+		"$IP_ROOT/$STD_CELL_LIBRARY/pdk/libs.ref/$STD_CELL_LIBRARY/spice/$STD_CELL_LIBRARY.spice",
+		"$UPRJ_ROOT/macros/lvds_rx_x3/spice/lvds_rx_x3_lvs.spice",
+		"$UPRJ_ROOT/macros/a56_sec_esd/spice/a56_sec_esd.spice"
+	],
+	"LVS_VERILOG_FILES": [
+		"$UPRJ_ROOT/verilog/dla_engine_chip.pnl.v"
+	],
+	"LAYOUT_FILE": "$UPRJ_ROOT/gds/$TOP_LAYOUT.gds"
+}

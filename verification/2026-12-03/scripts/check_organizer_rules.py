@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Check the submission against the organizers' rules of 2026-12-01 (chipathon Discord).
+"""Check the submission against the organizers' rules of 2026-12-01 (chipathon Discord) and 2026-12-16.
 
-    python3 verification/2026-12-03/scripts/check_organizer_rules.py [--template DEF] [--json OUT]
+    python3 verification/2026-12-03/scripts/check_organizer_rules.py [--template DEF] [--json OUT] [--ip-root DIR]
 
 Run inside apic_headless (it needs the klayout Python module).  It reads lvs_config.json, info.yaml, the GDS that
-lvs_config.json names and the netlists it lists, and prints expected next to actual for each rule:
+lvs_config.json names and the netlists it lists, and prints expected next to actual for each rule.  Netlists the
+config takes from the organizers' common IP area ($IP_ROOT) are read from --ip-root (default: the IP_ROOT
+environment variable); without either, from our local mirrors of those libraries (IP_MIRRORS below), which are
+byte-identical to upstream for every file the design uses (verification/2026-12-19/README.md).
 
   R1 devices    the device types in the layout (they are frozen once the final configuration forms go out):
                 PDK marker layers per block, and the leaf device models in the LVS netlists
@@ -12,6 +15,7 @@ lvs_config.json names and the netlists it lists, and prints expected next to act
   R3 PR_bndry   exactly one PR_bndry (0/0) shape in the top cell, equal to the template's DIEAREA, and nothing
                 drawn outside it
   R4 hierarchy  the GDS is hierarchical: standard cells and macros are cell instances, not flattened shapes
+                (repeated on 2026-12-16: "DO NOT flatten digital layouts")
   R5 netlists   no cell is defined twice in the netlists lvs_config.json lists (within a file or across files)
   R6 names      the top-level names match by case: TOP_SOURCE, TOP_LAYOUT, the GDS top cell, the GDS file
                 name and the Verilog top module
@@ -21,9 +25,14 @@ lvs_config.json names and the netlists it lists, and prints expected next to act
                 (A56_ACV_interface.yaml: SCLK -> SCLK_CS, SCLK_SL, ..., SCLK_IN) has a text label in the top cell
   R9 cell names our own cells (outside the shared standard-cell and SRAM IP) without the a56_ prefix, which
                 could clash with another team's cells when the chip GDS is merged (information only)
+  and, from 2026-12-16 (Mitch Bailey on Discord; d-m-bailey's lvs_config.json on the A56 issue):
+  R10 common IP standard cells and IP come from the organizers' common area ($IP_ROOT), not from our repo or our
+                own spice files; only our own macros and netlist come from $UPRJ_ROOT; and lvs_config.json is
+                the file the organizers posted (verification/2026-12-19/lvs_config_organizers_2026-12-16.json)
 """
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -36,6 +45,13 @@ ROOT = Path(__file__).resolve().parents[3]
 TEMPLATE = ROOT / "layout_announcement/A56.def_2026-12-02/A56/project_defs/ACV/A56_ACV.def"
 INTERFACE = TEMPLATE.parent / "A56_ACV_interface.yaml"
 SHARED_IP = ("gf180mcu_as_sc_mcu7t3v3__", "gf180mcu_ocd_ip_sram__")   # libraries every team may use
+SHARED_LIBS = ("gf180mcu_as_sc_mcu7t3v3", "gf180mcu_ocd_ip_sram")      # their names in netlist paths
+# Local stand-ins for the organizers' $IP_ROOT (layout of their paths: $IP_ROOT/<library repo>/...).
+IP_MIRRORS = {
+    "gf180mcu_as_sc_mcu7t3v3/": ROOT / "3V3lib/gf180mcu_as_sc_mcu7t3v3-main",   # upstream repo layout
+    "gf180mcu_ocd_ip_sram/cells/": ROOT,          # cells/<macro>/<file> -> <macro>/<file> at the repo root
+}
+ORGANIZERS_CFG = ROOT / "verification/2026-12-19/lvs_config_organizers_2026-12-16.json"
 GITHUB_LIMIT = 100 * 1024 ** 2      # GitHub rejects files above 100 MB
 GITHUB_WARN = 50 * 1024 ** 2        # and warns above 50 MB
 
@@ -86,6 +102,26 @@ def expand(value, env):
             break
         value = new
     return value
+
+
+def resolve(value, env):
+    """A path of lvs_config.json -> Path.  $IP_ROOT (the organizers' common IP area) is env["IP_ROOT"] when given;
+    otherwise $IP_ROOT/<library>/... maps onto our local mirror of that library (IP_MIRRORS)."""
+    path = expand(value, env)
+    if path.startswith("$IP_ROOT/"):
+        rest = path[len("$IP_ROOT/"):]
+        for prefix, local in IP_MIRRORS.items():
+            if rest.startswith(prefix):
+                return local / rest[len(prefix):]
+    return Path(path)
+
+
+def rel(path):
+    """Path relative to the repo when inside it, else absolute (files of the common IP area)."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def read_template(path):
@@ -150,28 +186,38 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--template", default=str(TEMPLATE))
     ap.add_argument("--json", default=None, help="write the results here")
+    ap.add_argument("--ip-root", default=os.environ.get("IP_ROOT"),
+                    help="the organizers' common IP area (default: $IP_ROOT; without it, our local mirrors)")
     args = ap.parse_args()
 
     cfg_path = ROOT / "lvs_config.json"
     cfg = json.loads(cfg_path.read_text())
     env = {"UPRJ_ROOT": str(ROOT), "PDK": "gf180mcuD"}
-    env["TOP_SOURCE"] = cfg["TOP_SOURCE"]
-    env["TOP_LAYOUT"] = expand(cfg["TOP_LAYOUT"], env)
-    gds_path = Path(expand(cfg["LAYOUT_FILE"], env))
-    spice_files = [Path(expand(f, env)) for f in cfg.get("LVS_SPICE_FILES", []) if f]
-    verilog_files = [Path(expand(f, env)) for f in cfg.get("LVS_VERILOG_FILES", []) if f]
+    if args.ip_root:
+        env["IP_ROOT"] = args.ip_root
+    # Scalar keys in file order, as the organizers' set_lvs_env.py reads them (STD_CELL_LIBRARY, SRAM_MACRO,
+    # TOP_SOURCE, TOP_LAYOUT, LAYOUT_FILE).  Their INCLUDE_CONFIGS also set TOP_SOURCE / TOP_LAYOUT / LAYOUT_FILE
+    # (lvs_config.sram.json), but ours come after the include and win; R10 checks that order.
+    for key, value in cfg.items():
+        if isinstance(value, str):
+            env[key] = expand(value, env)
+    gds_path = resolve(cfg["LAYOUT_FILE"], env)
+    spice_cfg = [f for f in cfg.get("LVS_SPICE_FILES", []) if f]
+    spice_files = [resolve(f, env) for f in spice_cfg]
+    verilog_files = [resolve(f, env) for f in cfg.get("LVS_VERILOG_FILES", []) if f]
+    common = [p for f, p in zip(spice_cfg, spice_files) if f.startswith("$IP_ROOT/")]   # not part of our submission
     design, units, die = read_template(Path(args.template))
     print(f"repo      {ROOT}\ntemplate  {args.template} (DESIGN {design}, {units}/um, DIEAREA {die} um)\n"
-          f"layout    {gds_path}\n")
+          f"layout    {gds_path}\n$IP_ROOT  {args.ip_root or 'unset: our local mirrors (IP_MIRRORS)'}\n")
 
     # ---------------------------------------------------------------- R2 file sizes
-    files = [gds_path] + spice_files + verilog_files + [cfg_path, ROOT / "info.yaml"]
+    files = [gds_path] + [p for p in spice_files if p not in common] + verilog_files + [cfg_path, ROOT / "info.yaml"]
     missing = [str(f) for f in files if not f.exists()]
-    big = [(str(f.relative_to(ROOT)), f.stat().st_size) for f in files if f.exists()]
+    big = [(rel(f), f.stat().st_size) for f in files if f.exists()]
     worst = max(big, key=lambda x: x[1])
     over = [b for b in big if b[1] > GITHUB_LIMIT]
     warn = [b for b in big if GITHUB_WARN < b[1] <= GITHUB_LIMIT]
-    record("R2", "files the submission needs exist and fit GitHub (no file > 100 MB; gzip if bigger)",
+    record("R2", "files the submission needs (in our repo) exist and fit GitHub (no file > 100 MB; gzip if bigger)",
            "all present, each < 100 MB (GitHub warns > 50 MB)",
            f"{len(files) - len(missing)}/{len(files)} present{' MISSING: ' + ', '.join(missing) if missing else ''};"
            f" largest {worst[0]} = {worst[1] / 1024 ** 2:.1f} MB",
@@ -335,18 +381,20 @@ def main():
            "PASS" if not dups else "FAIL")
     # The organizers' base config (extra_be_checks tech/gf180mcuD/lvs_config.base.json, every branch) also reads
     #     $PDK_ROOT/$PDK/libs.ref/$STD_CELL_LIBRARY/spice/*.spice
-    # before our list, so a standard-cell library we list ourselves is read twice if their PDK carries it.
+    # before our list, so a standard-cell library the config lists as well is read twice if their PDK carries it.
     lib = cfg.get("STD_CELL_LIBRARY", "")
-    ours_std = [f for f in spice_files if lib and (f"/{lib}/" in str(f) or f.name.startswith(lib))]
-    if ours_std:
-        n_std = len(parse_spice(ours_std[0])[0])
+    listed_std = [(f, p) for f, p in zip(spice_cfg, spice_files)
+                  if lib and (f"/{lib}/" in str(p) or p.name.startswith(lib))]
+    if listed_std:
+        raw, path = listed_std[0]
+        n_std = len(parse_spice(path)[0])
+        src = "the common-area copy" if raw.startswith("$IP_ROOT/") else "our copy"
         record("R5", "the organizers' base config also reads $PDK_ROOT/$PDK/libs.ref/$STD_CELL_LIBRARY/spice/*.spice",
                "each cell read once",
-               f"we also list our copy of {lib} ({n_std} cells, {ours_std[0].relative_to(ROOT)}): if the organizers' "
-               f"PDK carries {lib}, netgen reads those {n_std} cells twice ('Duplicate cell', the copy read last = "
-               "ours wins). Harmless since 2026-12-15: every cell the design uses is identical in our copy and in "
-               "the current upstream library their PDK carries, so either copy gives the same netlist "
-               "(verification/2026-12-15/README.md)",
+               f"lvs_config.json also lists {src} of {lib} ({n_std} cells, {raw}): if the organizers' PDK carries "
+               f"{lib}, netgen reads those {n_std} cells twice ('Duplicate cell'; the copy read last, the listed "
+               "one, wins). Harmless: every cell the design uses is identical in upstream (their PDK and common "
+               "area) and in our mirror (verification/2026-12-15/README.md, verification/2026-12-19/README.md)",
                "INFO")
     incs = {p.name: i for p, (_, i) in per_file.items() if i}
     record("R5", ".include / .lib statements inside those netlists (could pull in a second copy)",
@@ -377,6 +425,32 @@ def main():
            f"TOP_LAYOUT = \"{cfg['TOP_SOURCE']}\" (literally)",
            f"TOP_LAYOUT = \"{cfg['TOP_LAYOUT']}\" -> '{env['TOP_LAYOUT']}'",
            "PASS" if literal else ("WARN" if env["TOP_LAYOUT"] == cfg["TOP_SOURCE"] else "FAIL"))
+
+    # ---------------------------------------------------------------- R10 common IP area (2026-12-16)
+    own = [f for f in spice_cfg if not f.startswith("$IP_ROOT/")] + [f for f in cfg.get("LVS_VERILOG_FILES", []) if f]
+    shared_elsewhere = [f for f in own if any(lib_ in expand(f, env) for lib_ in SHARED_LIBS)]
+    not_uprj = [f for f in own if not f.startswith("$UPRJ_ROOT/")]
+    common_missing = [rel(p) for p in common if not p.exists()]
+    record("R10", "standard-cell / IP netlists come from the organizers' common area ($IP_ROOT), not from our repo",
+           "every standard-cell and SRAM netlist under $IP_ROOT; only our own macros and netlist under $UPRJ_ROOT",
+           f"$IP_ROOT: {', '.join(f for f in spice_cfg if f.startswith('$IP_ROOT/')) or 'none'}; "
+           f"$UPRJ_ROOT: {', '.join(own)}; shared IP from elsewhere: {', '.join(shared_elsewhere) or 'none'}; "
+           f"other roots: {', '.join(not_uprj) or 'none'}; $IP_ROOT files read from "
+           f"{args.ip_root or 'our local mirrors'}{': MISSING ' + ', '.join(common_missing) if common_missing else ''}",
+           "PASS" if common and not shared_elsewhere and not not_uprj and not common_missing else "FAIL")
+    if ORGANIZERS_CFG.exists():
+        ref = json.loads(ORGANIZERS_CFG.read_text())
+        same_order = list(cfg.items()) == list(ref.items())
+        diff_keys = sorted(k for k in set(cfg) | set(ref) if cfg.get(k) != ref.get(k))
+        record("R10", "lvs_config.json is the file the organizers run (d-m-bailey, A56 issue, 2026-12-16)",
+               f"same keys, values and key order as {rel(ORGANIZERS_CFG)} (order matters to their set_lvs_env.py: "
+               "SRAM_MACRO before INCLUDE_CONFIGS, our TOP_* and LAYOUT_FILE after it)",
+               "identical, same key order" if same_order else
+               ("same content, different key order" if cfg == ref else f"differs in {', '.join(diff_keys)}"),
+               "PASS" if same_order else ("WARN" if cfg == ref else "FAIL"))
+    else:
+        record("R10", "lvs_config.json is the file the organizers run (d-m-bailey, A56 issue, 2026-12-16)",
+               f"{rel(ORGANIZERS_CFG)} present", "reference copy missing", "WARN")
 
     counts = Counter(r["verdict"] for r in results)
     print("\nsummary:", dict(counts))

@@ -537,8 +537,11 @@ The **submission** files (`info.yaml`, `lvs_config.json`, `gds/dla_engine_chip.g
 `verilog/dla_engine_chip.nl.v`, `verilog/dla_engine_chip.pnl.v`) are the LVDS version: 18 pins in
 `info.yaml`; `lvs_config.json` names the **powered** netlist `dla_engine_chip.pnl.v` — the one Netgen
 LVS matched, with every cell and both macros wired to DVDD/DVSS (until 2026-11-30 it named the
-unpowered `nl.v`, which suits simulation only) — and also lists the receiver's SPICE
-(`macros/lvds_rx_x3/spice/lvds_rx_x3.spice`, the netlist its layout matched in strict LVS).
+unpowered `nl.v`, which suits simulation only) — and lists our two macros' SPICE
+(`macros/lvds_rx_x3/spice/lvds_rx_x3_lvs.spice`, the receiver netlist with its layout's dummy devices, and
+`macros/a56_sec_esd/spice/a56_sec_esd.spice`). Since 2026-12-19 `lvs_config.json` is the file the organizers run
+(posted by d-m-bailey on the A56 issue, 2026-12-16): the standard-cell and SRAM netlists come from their common
+IP area (`$IP_ROOT`), not from our repo (`verification/2026-12-19/README.md`).
 `EXPORT=1 bash lvds/build_acv_lvds_connected.sh <tag>` copies the GDS, `nl.v` and `pnl.v` of one run together. The signed-off all-digital chip's files are at commit `9be761d`. Predecessors are
 preserved for reference: the nine-macro *tiny* chip (`config_tiny1.yaml` → `c9_tiny1`) and the
 eleven-macro chip with its full Stage-2 padring (`chip_top`, chip-level LVS 0 over 71,668 devices, on
