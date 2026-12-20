@@ -1,0 +1,20 @@
+{
+ "b2_main/a56_main_main.lyrdb": {
+  "top_cell": "dla_engine_chip",
+  "categories": 660,
+  "items_total": 0,
+  "items_by_category": {}
+ },
+ "b2_patched/a56_patched_main.lyrdb": {
+  "top_cell": "dla_engine_chip",
+  "categories": 660,
+  "items_total": 0,
+  "items_by_category": {}
+ },
+ "delta": {
+  "nonzero": {},
+  "categories_only_in_A": [],
+  "categories_only_in_B": [],
+  "new_items_in_B": []
+ }
+}

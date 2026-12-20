@@ -1,0 +1,12 @@
+ 04:21:09 up 40 min,  0 user,  load average: 2.13, 2.45, 1.95
+Mem:           15421       10325        1226         204        5139        5095
+REF  /tmp/a56fix/sram256_fix_pr6.gds cells 590 dbu 0.001 top cells ['gf180mcu_ocd_ip_sram__sram256x8m8wm1']
+TEST /tmp/a56fix/a56_patched.gds cells 742 dbu 0.001 top cells ['dla_engine_chip']
+
+REF cells compared: 590
+  identical in TEST          : 590
+  differing in TEST          : 0
+  missing in TEST            : 0
+  identical but stored differently (arrays/shape types/text presentation): 0
+wall 1.30 s, maxrss 100636 kB
+exit 0

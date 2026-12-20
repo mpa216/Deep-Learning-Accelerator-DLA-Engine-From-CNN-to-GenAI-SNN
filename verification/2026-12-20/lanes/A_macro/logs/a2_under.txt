@@ -1,0 +1,58 @@
+added NWELL area (fix - orig) 62.56778 um2 in 2 polys; full PR6 rects area 62.68240 um2
+
+-- layers under the added N-well (fix, flattened). Columns: overlap with added area | with the full PR6 rects
+  COMP       22/0: present in macro: True  | added-area overlap   0 polys   0.00000 um2 | full-rect overlap   0 polys   0.00000 um2
+  NPLUS      32/0: present in macro: True  | added-area overlap   0 polys   0.00000 um2 | full-rect overlap   0 polys   0.00000 um2
+  PPLUS      31/0: present in macro: True  | added-area overlap   0 polys   0.00000 um2 | full-rect overlap   0 polys   0.00000 um2
+  POLY2      30/0: present in macro: True  | added-area overlap   8 polys  10.67680 um2 | full-rect overlap   8 polys  10.67680 um2
+       shape (122.765,39.85;124.645,47.25)  part under rect (122.765,40.005;124.645,41.34)
+       shape (128.48,39.85;130.36,47.25)  part under rect (128.48,40.005;130.36,41.34)
+       shape (130.88,39.85;132.76,47.25)  part under rect (130.88,40.005;132.76,41.34)
+       shape (134.2,39.85;136.08,47.25)  part under rect (134.2,40.005;136.08,41.34)
+       shape (136.6,39.85;138.48,47.25)  part under rect (136.6,40.005;138.48,41.34)
+       shape (139.92,39.85;141.8,47.25)  part under rect (139.92,40.005;141.8,41.34)
+       shape (125.165,39.85;127.045,47.25)  part under rect (125.165,40.005;127.045,41.34)
+       shape (142.32,39.85;144.2,47.25)  part under rect (142.32,40.005;144.2,41.34)
+  CONTACT    33/0: present in macro: True  | added-area overlap  16 polys   0.47520 um2 | full-rect overlap  16 polys   0.47520 um2
+       shape (143.45,39.92;143.67,40.14)  part under rect (143.45,40.005;143.67,40.14)
+       shape (131.54,39.92;131.76,40.14)  part under rect (131.54,40.005;131.76,40.14)
+       shape (135.2,39.92;135.42,40.14)  part under rect (135.2,40.005;135.42,40.14)
+       shape (132.01,39.92;132.23,40.14)  part under rect (132.01,40.005;132.23,40.14)
+       shape (140.92,39.92;141.14,40.14)  part under rect (140.92,40.005;141.14,40.14)
+       shape (123.765,39.92;123.985,40.14)  part under rect (123.765,40.005;123.985,40.14)
+       shape (137.73,39.92;137.95,40.14)  part under rect (137.73,40.005;137.95,40.14)
+       shape (123.295,39.92;123.515,40.14)  part under rect (123.295,40.005;123.515,40.14)
+       shape (137.26,39.92;137.48,40.14)  part under rect (137.26,40.005;137.48,40.14)
+       shape (126.295,39.92;126.515,40.14)  part under rect (126.295,40.005;126.515,40.14)
+       shape (125.825,39.92;126.045,40.14)  part under rect (125.825,40.005;126.045,40.14)
+       shape (129.01,39.92;129.23,40.14)  part under rect (129.01,40.005;129.23,40.14)
+       shape (142.98,39.92;143.2,40.14)  part under rect (142.98,40.005;143.2,40.14)
+       shape (134.73,39.92;134.95,40.14)  part under rect (134.73,40.005;134.95,40.14)
+       shape (140.45,39.92;140.67,40.14)  part under rect (140.45,40.005;140.67,40.14)
+       shape (129.48,39.92;129.7,40.14)  part under rect (129.48,40.005;129.7,40.14)
+  DNWELL     12/0: present in macro: False | added-area overlap   0 polys   0.00000 um2 | full-rect overlap   0 polys   0.00000 um2
+  DUALGATE   55/0: present in macro: False | added-area overlap   0 polys   0.00000 um2 | full-rect overlap   0 polys   0.00000 um2
+  LVPWELL   204/0: present in macro: True  | added-area overlap   0 polys   0.00000 um2 | full-rect overlap   0 polys   0.00000 um2
+  METAL1     34/0: present in macro: True  | added-area overlap  40 polys  18.12460 um2 | full-rect overlap  40 polys  18.16700 um2
+  VIA1       35/0: present in macro: True  | added-area overlap  44 polys   1.91880 um2 | full-rect overlap  44 polys   1.93440 um2
+  METAL2     36/0: present in macro: True  | added-area overlap  26 polys   8.69360 um2 | full-rect overlap  26 polys   8.72000 um2
+  PRBNDRY     0/0: present in macro: True  | added-area overlap   2 polys  62.56778 um2 | full-rect overlap   2 polys  62.68240 um2
+  contacts under rect: on POLY2 16, on COMP 0, total 16
+
+-- COMP within 3.0 um of the full PR6 rects (fix). type, bbox, min distance to rects, in which N-well
+   PCOMP  (119.03,33.845;120.19,40.195)          dist  1.835 um | N-well orig: inside fix: inside
+   NCOMP  (122,38.925;144.965,39.485)            dist  0.515 um | N-well orig: inside fix: inside
+   PCOMP  (122.325,33.955;127.485,36.6)          dist  0.425 um | N-well orig: inside fix: inside
+   PCOMP  (122.325,41.77;127.485,44.46)          dist  0.430 um | N-well orig: inside fix: inside
+   PCOMP  (128.04,33.955;133.2,36.6)             dist  0.425 um | N-well orig: inside fix: inside
+   PCOMP  (128.04,41.77;133.2,44.46)             dist  0.430 um | N-well orig: inside fix: inside
+   PCOMP  (133.76,33.955;138.92,36.6)            dist  0.425 um | N-well orig: inside fix: inside
+   PCOMP  (133.76,41.77;138.92,44.46)            dist  0.430 um | N-well orig: inside fix: inside
+   PCOMP  (139.48,33.955;144.64,36.6)            dist  0.425 um | N-well orig: inside fix: inside
+   PCOMP  (139.48,41.77;144.64,44.46)            dist  0.430 um | N-well orig: inside fix: inside
+   PCOMP  (146.975,33.115;173.165,38.135)        dist  2.437 um | N-well orig: outside fix: outside
+
+-- NCOMP in Psub spacing to fixed N-well, pairs touching the added rects (< 3 um): 0
+-- PCOMP in Psub spacing to fixed N-well, pairs touching the added rects (< 3 um): 1
+      (145.07,37.823;145.07,33.525)/(146.975,33.115;146.975,35.505)  dist 1.905
+-- LVPWELL spacing to fixed N-well, pairs touching the added rects (< 3 um): 0  | LVPWELL overlapping added area: 0

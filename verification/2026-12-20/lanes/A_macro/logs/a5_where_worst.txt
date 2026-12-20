@@ -1,0 +1,6 @@
+COMP   at (8.130,58.425): gf180mcu_ocd_ip_sram__sram256x8m8wm1 / lcol4_256_3v256x8m81 / col_256a_3v256x8m81 / saout_m2_3v256x8m81 / din_3v256x8m81 / pmos_1p2$$46887980_3v256x8m81 / pmos_5p0431059130204_3v256x8m81 / pmos_5p0431059130204_3v256x8m81  shape bbox(top) (8.13,58.425;9.29,64.775)
+NWELL  at (8.130,58.425): gf180mcu_ocd_ip_sram__sram256x8m8wm1 / lcol4_256_3v256x8m81 / col_256a_3v256x8m81 / saout_m2_3v256x8m81 / din_3v256x8m81 / pmos_1p2$$46887980_3v256x8m81 / pmos_1p2$$46887980_3v256x8m81  shape bbox(top) (7.975,58.095;9.44,65.1)
+NWELL  at (8.130,58.425): gf180mcu_ocd_ip_sram__sram256x8m8wm1 / lcol4_256_3v256x8m81 / col_256a_3v256x8m81 / saout_m2_3v256x8m81 / din_3v256x8m81 / pmos_1p2$$46887980_3v256x8m81 / pmos_5p0431059130204_3v256x8m81 / pmos_5p0431059130204_3v256x8m81  shape bbox(top) (7.7,57.995;9.72,65.205)
+N-tap (COMP&NPLUS&NWELL) (17.1,60.41;17.955,60.97): straight distance 9.187 um
+N-tap (COMP&NPLUS&NWELL) (12.945,66.935;13.965,67.295): straight distance 9.778 um
+N-tap (COMP&NPLUS&NWELL) (8.08,45.82;8.62,46.95): straight distance 11.475 um

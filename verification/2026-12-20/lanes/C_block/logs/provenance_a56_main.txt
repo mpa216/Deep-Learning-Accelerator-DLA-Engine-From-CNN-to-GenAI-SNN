@@ -1,0 +1,9 @@
+Provenance of a56_main.gds (read-only git query, 2026-12-20T03:23:46Z)
+origin/main = e3d42c7edc289376e24f1b1badd37148728eb2e8  (verification/2026-12-19: the organizers' LVS with their lvs_config.json passes on main)
+HEAD (this worktree, branch lvs-config-common-ip) = 8c571bff261b102b33925cc211a94d79ef220564
+origin/main:gds/dla_engine_chip.gds sha256 = ad394f2ee22066a4e6f2dcfeb3c01cd0dda4436eb426ce2e3b455f4865ef83db
+HEAD:gds/dla_engine_chip.gds sha256 = ad394f2ee22066a4e6f2dcfeb3c01cd0dda4436eb426ce2e3b455f4865ef83db
+a56_main.gds         sha256 = ad394f2ee22066a4e6f2dcfeb3c01cd0dda4436eb426ce2e3b455f4865ef83db
+250a7f6 2026-12-15 Fix A56's failure in the organizers' integrated LVS (SSCS_2026_09 v8-4): upstream buff_8 / clkbuff_8 / dlybuff_2, layout re-routed (run acv_mb_esd5ca)
+4eaf97a 2026-12-02 Layout rebuilt with Mode B and the six secondary-ESD cells: run acv_mb_esd5e signed off
+78ee816 2026-11-26 LVDS integration, phase 3: the organizers' official 18-pin template (2026-11-26) and the layout of record on it, run acv_lvds7b

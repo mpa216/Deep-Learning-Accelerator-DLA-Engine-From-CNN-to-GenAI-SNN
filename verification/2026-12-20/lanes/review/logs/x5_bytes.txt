@@ -1,0 +1,46 @@
+### A56: main -> patched
+old gds/a56_main.gds 26617760 B sha256 ad394f2ee22066a4
+new gds/a56_patched.gds 26617888 B sha256 f2af101d26bac0fa
+size delta +128 B; common prefix 1918920 B; common suffix 24698840 B
+NEW = OLD with 128 B inserted at record boundary 1918918: True
+inserted records:
+   BOUNDARY  len 4
+   LAYER     21
+   DATATYPE  0
+   XY        [(20.2, 19.605), (20.2, 20.99), (43.245, 20.99), (43.245, 19.605), (20.2, 19.605)]
+   ENDEL     len 4
+   BOUNDARY  len 4
+   LAYER     21
+   DATATYPE  0
+   XY        [(20.2, 22.585), (20.2, 23.92), (43.245, 23.92), (43.245, 22.585), (20.2, 22.585)]
+   ENDEL     len 4
+enclosing structure: ypredec1_3v256x8m81; record right after the block: ENDSTR
+block found byte-for-byte in gds/sram256_fix_pr6.gds: 1 time(s)
+structures in NEW: 742, unique 742, 'ypredec1_3v256x8m81' x1
+
+### upstream SRAM: d41c744 -> PR#6
+old gds/sram256_orig_d41c744.gds 2002994 B sha256 2cb69608eca8f739
+new gds/sram256_fix_pr6.gds 2003122 B sha256 76a9cf37507569bb
+size delta +128 B; common prefix 271070 B; common suffix 1731924 B
+NEW = OLD with 128 B inserted at record boundary 271068: True
+inserted records:
+   BOUNDARY  len 4
+   LAYER     21
+   DATATYPE  0
+   XY        [(20.2, 19.605), (20.2, 20.99), (43.245, 20.99), (43.245, 19.605), (20.2, 19.605)]
+   ENDEL     len 4
+   BOUNDARY  len 4
+   LAYER     21
+   DATATYPE  0
+   XY        [(20.2, 22.585), (20.2, 23.92), (43.245, 23.92), (43.245, 22.585), (20.2, 22.585)]
+   ENDEL     len 4
+enclosing structure: ypredec1_3v256x8m81; record right after the block: ENDSTR
+block found byte-for-byte in gds/a56_patched.gds: 1 time(s)
+structures in NEW: 590, unique 590, 'ypredec1_3v256x8m81' x1
+
+### host vs container copies + repo layout of record
+ad394f2ee22066a4  gds/a56_main.gds
+f2af101d26bac0fa  gds/a56_patched.gds
+76a9cf37507569bb  gds/sram256_fix_pr6.gds
+2cb69608eca8f739  gds/sram256_orig_d41c744.gds
+ad394f2ee22066a4  /home/mpa216/Desktop/APIC_Return/.claude/worktrees/lvs-config-common-ip/gds/dla_engine_chip.gds

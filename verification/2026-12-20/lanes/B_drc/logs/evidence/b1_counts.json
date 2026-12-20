@@ -1,0 +1,20 @@
+{
+ "b1_orig/sram256_orig_d41c744_main.lyrdb": {
+  "top_cell": "gf180mcu_ocd_ip_sram__sram256x8m8wm1",
+  "categories": 660,
+  "items_total": 0,
+  "items_by_category": {}
+ },
+ "b1_fix/sram256_fix_pr6_main.lyrdb": {
+  "top_cell": "gf180mcu_ocd_ip_sram__sram256x8m8wm1",
+  "categories": 660,
+  "items_total": 0,
+  "items_by_category": {}
+ },
+ "delta": {
+  "nonzero": {},
+  "categories_only_in_A": [],
+  "categories_only_in_B": [],
+  "new_items_in_B": []
+ }
+}

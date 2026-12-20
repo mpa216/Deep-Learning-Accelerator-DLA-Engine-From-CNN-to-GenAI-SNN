@@ -1,0 +1,14 @@
+REF  /tmp/a56fix/sram256_orig_d41c744.gds cells 590 dbu 0.001 top cells ['gf180mcu_ocd_ip_sram__sram256x8m8wm1']
+TEST /tmp/a56fix/sram256_fix_pr6.gds cells 590 dbu 0.001 top cells ['gf180mcu_ocd_ip_sram__sram256x8m8wm1']
+
+REF cells compared: 590
+  identical in TEST          : 589
+  differing in TEST          : 1
+  missing in TEST            : 0
+  identical but stored differently (arrays/shape types/text presentation): 0
+
+DIFF cell ypredec1_3v256x8m81
+    layer 21/0: XOR 2 piece(s), area 62.682400 um2; only-in-TEST 2 piece(s), only-in-REF 0 piece(s)
+         only in TEST: (20.2,19.605;20.2,20.99;43.245,20.99;43.245,19.605)
+         only in TEST: (20.2,22.585;20.2,23.92;43.245,23.92;43.245,22.585)
+exit 1

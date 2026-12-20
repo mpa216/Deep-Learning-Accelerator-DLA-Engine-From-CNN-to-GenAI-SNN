@@ -1,0 +1,38 @@
+[1] ypredec1_3v256x8m81: NWELL drawn shapes orig=7 fix=9; area added=62.6824 um2 removed=0.0000 um2
+    added shape (cell-local um): (20.2,19.605;43.245,20.99)
+    added shape (cell-local um): (20.2,22.585;43.245,23.92)
+    NOTE layer NWELL differs in ypredec1_3v256x8m81 (drawn shapes)
+[2] top cell: orig=gf180mcu_ocd_ip_sram__sram256x8m8wm1 fix=gf180mcu_ocd_ip_sram__sram256x8m8wm1
+    placements of ypredec1_3v256x8m81 in gf180mcu_ocd_ip_sram__sram256x8m8wm1: 1
+    #0: trans=r0 *1 101825,17420 -> added-rects bbox in top (um) (122.025,37.025;145.07,41.34)
+[3] placement #0: window (um) (119.025,34.025;148.07,44.34)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (122.025,37.025;145.07,38.41) area 31.8027
+      new-NWELL piece (um): (122.025,40.005;145.07,41.34) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (145.274,38.41;144.746,38.41)/(144.95,37.025;145.07,37.025) d=1.385
+       space<1.4 pair: (145.186,38.41;122.025,38.41)/(122.025,37.03;144.95,37.03) d=1.380
+       space<1.4 pair: (145.07,41.34;122.025,41.34)/(122.025,40.005;145.465,40.005) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0

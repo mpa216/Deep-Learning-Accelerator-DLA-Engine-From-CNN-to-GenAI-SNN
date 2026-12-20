@@ -1,0 +1,4 @@
+== sram256_fix_pr6.gds
+bridges: none
+violating PCOMP edge pieces (in-well distance > 15 um): 0
+wall 10.04 s, maxrss 87704 kB

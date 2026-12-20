@@ -1,0 +1,36 @@
+dbu 0.001 | top gf180mcu_ocd_ip_sram__sram256x8m8wm1 | cells orig 590 fix 590
+top bbox orig (0,0;301.3,224.93) fix (0,0;301.3,224.93)
+layers: orig 17, fix 17, union 17; only-in-orig []; only-in-fix []
+layer   0/0   polys(merged) orig      1 fix      1 area_um2 orig   67771.4090 fix   67771.4090 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  21/0   polys(merged) orig     95 fix     95 area_um2 orig   24755.6144 fix   24818.1822 | xor polys 2 area 62.5678 | texts orig 0 fix 0, text-diff 0 -> DIFFERS
+layer  22/0   polys(merged) orig   5098 fix   5098 area_um2 orig   20927.2031 fix   20927.2031 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  30/0   polys(merged) orig   6336 fix   6336 area_um2 orig   10737.8139 fix   10737.8139 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  31/0   polys(merged) orig   1267 fix   1267 area_um2 orig   18266.8060 fix   18266.8060 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  32/0   polys(merged) orig   1167 fix   1167 area_um2 orig   15300.3426 fix   15300.3426 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  33/0   polys(merged) orig  71065 fix  71065 area_um2 orig    3439.5460 fix    3439.5460 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  34/0   polys(merged) orig  12043 fix  12043 area_um2 orig   29313.4147 fix   29313.4147 | xor polys 0 area 0.0000 | texts orig 6212 fix 6212, text-diff 0 -> IDENTICAL
+layer  34/10  polys(merged) orig      0 fix      0 area_um2 orig       0.0000 fix       0.0000 | xor polys 0 area 0.0000 | texts orig 582 fix 582, text-diff 0 -> IDENTICAL
+layer  35/0   polys(merged) orig  21492 fix  21492 area_um2 orig    1452.8592 fix    1452.8592 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  36/0   polys(merged) orig   3756 fix   3756 area_um2 orig   29367.0572 fix   29367.0572 | xor polys 0 area 0.0000 | texts orig 256 fix 256, text-diff 0 -> IDENTICAL
+layer  36/10  polys(merged) orig      0 fix      0 area_um2 orig       0.0000 fix       0.0000 | xor polys 0 area 0.0000 | texts orig 900 fix 900, text-diff 0 -> IDENTICAL
+layer  38/0   polys(merged) orig  14053 fix  14053 area_um2 orig     949.9828 fix     949.9828 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer  42/0   polys(merged) orig    382 fix    382 area_um2 orig   43968.0526 fix   43968.0526 | xor polys 0 area 0.0000 | texts orig 7 fix 7, text-diff 0 -> IDENTICAL
+layer  42/10  polys(merged) orig      0 fix      0 area_um2 orig       0.0000 fix       0.0000 | xor polys 0 area 0.0000 | texts orig 1504 fix 1504, text-diff 0 -> IDENTICAL
+layer 108/5   polys(merged) orig      2 fix      2 area_um2 orig   17361.7657 fix   17361.7657 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layer 204/0   polys(merged) orig     36 fix     36 area_um2 orig   11031.0995 fix   11031.0995 | xor polys 0 area 0.0000 | texts orig 0 fix 0, text-diff 0 -> IDENTICAL
+layers that differ: 1 -> [(21, 0)]
+
+== layer (21, 0) detail
+  fix-only (added) polys: 2 orig-only (removed) polys: 0
+   added    (144.95,37.025;144.95,37.03;122.025,37.03;122.025,38.41;145.07,38.41;145.07,37.025)  bbox (122.025,37.025;145.07,38.41)  area 31.80270 um2
+   added    (122.025,40.005;122.025,41.34;145.07,41.34;145.07,40.005)  bbox (122.025,40.005;145.07,41.34)  area 30.76508 um2
+
+== placements of ypredec1_3v256x8m81 in gf180mcu_ocd_ip_sram__sram256x8m8wm1
+  orig: 1 placement(s)
+    total transform r0 *1 101.825,17.42  path gf180mcu_ocd_ip_sram__sram256x8m8wm1 / control_3v256x8_3v256x8m81 / ypredec1_3v256x8m81
+  parent cells of ypredec1_3v256x8m81: ['control_3v256x8_3v256x8m81']
+  fix: 1 placement(s)
+    total transform r0 *1 101.825,17.42  path gf180mcu_ocd_ip_sram__sram256x8m8wm1 / control_3v256x8_3v256x8m81 / ypredec1_3v256x8m81
+     PR6 rect cell-local (20.2, 19.605, 43.245, 20.99) -> top (122.025,37.025;145.07,38.41)
+     PR6 rect cell-local (20.2, 22.585, 43.245, 23.92) -> top (122.025,40.005;145.07,41.34)
+  parent cells of ypredec1_3v256x8m81: ['control_3v256x8_3v256x8m81']

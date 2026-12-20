@@ -1,0 +1,28 @@
+Lane B / negative control - can the deck see an N-well error at the PR #6 spot?
+==============================================================================
+Why: B1 and B2 report 0 items. A 0 is only meaningful if the same flow (deep mode, connectivity
+on) flags a deliberately bad N-well in exactly this place.
+
+Mutant (scripts/make_mutant.py, 0.3 um):
+  input  sram256_fix_pr6.gds; in ypredec1_3v256x8m81 the two PR #6 rectangles
+         (20.2,19.605)-(43.245,20.99) and (20.2,22.585)-(43.245,23.92)   (cell-local um)
+  become (20.2,19.605)-(43.245,20.69) and (20.2,22.885)-(43.245,23.92)
+  i.e. each leaves a 0.3 um gap to the tap finger (same N-well net, NW.2a_LV needs >= 0.6 um).
+  output /tmp/a56fix/laneB/mut/sram256_mut_gap03.gds (container only; a test article, not a deliverable)
+Run: scripts/run_deck.sh, identical options to B1 (variant D, deep, thr 3, mp 1); 108 s, 579 MB.
+     "nwell has 6591 polygons" (same count as the fix).
+
+  check                               expected                               actual                                  pass
+  ---------------------------------------------------------------------------------------------------------------------------
+  NW.2a_LV items                      >= 1, all inside the two 0.3 um gaps   18, all with y in 38.109..38.411 or     PASS
+                                      (SRAM-local y 38.11..38.41 and          40.004..40.306 and x in
+                                      40.005..40.305, x 122.0..145.5)         122.024..145.466 (SRAM-local um)
+  any other category                  0                                      0 (only NW.2a_LV is non-zero)           PASS
+
+(18 items rather than 2: the check reports one edge pair per facing edge piece, and each 23 um
+gap is reported as several overlapping pieces.)
+
+Evidence: logs/evidence/nc_counts.txt (all 18 item polygons), nc_counts.json,
+          logs/evidence/nc_mut_gap03/{run_meta.txt,run_stdout.log.gz,sram256_mut_gap03_main.lyrdb}
+Verdict: the deck's N-well spacing check is live at the PR #6 location; the 0 NW.* items on the
+real fix (B1, B2) are a real pass, not a blind spot.

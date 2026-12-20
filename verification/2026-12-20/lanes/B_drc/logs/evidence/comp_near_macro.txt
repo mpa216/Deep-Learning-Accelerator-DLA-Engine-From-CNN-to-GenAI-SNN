@@ -1,0 +1,20 @@
+window (um) (119.025,34.025;148.07,44.34); added rects (top um): (122.025,37.025;145.07,38.41); (122.025,40.005;145.07,41.34)
+orig NWELL polygons in window: 2
+  orig NWELL poly bbox (147.84,40.135;148.07,42.88) points=4
+     horiz edge y=40.135 x=147.840..148.070
+  orig NWELL poly bbox (119.025,34.025;145.465,44.34) points=16
+     horiz edge y=41.340 x=122.025..145.070
+     horiz edge y=40.005 x=122.025..145.465
+     horiz edge y=38.410 x=122.025..145.465
+     horiz edge y=37.030 x=122.025..144.950
+     horiz edge y=37.025 x=144.950..145.070
+COMP pieces within 1.0 um of the added rectangles: 9
+  PCOMP inside orig NWELL  bbox (122.325,34.025;127.485,36.6)  dist to added = 0.425
+  PCOMP inside orig NWELL  bbox (133.76,34.025;138.92,36.6)  dist to added = 0.425
+  PCOMP inside orig NWELL  bbox (139.48,34.025;144.64,36.6)  dist to added = 0.425
+  PCOMP inside orig NWELL  bbox (122.325,41.77;127.485,44.34)  dist to added = 0.43
+  PCOMP inside orig NWELL  bbox (128.04,41.77;133.2,44.34)  dist to added = 0.43
+  PCOMP inside orig NWELL  bbox (128.04,34.025;133.2,36.6)  dist to added = 0.425
+  PCOMP inside orig NWELL  bbox (133.76,41.77;138.92,44.34)  dist to added = 0.43
+  NCOMP inside orig NWELL  bbox (122,38.925;144.965,39.485)  dist to added = 0.515
+  PCOMP inside orig NWELL  bbox (139.48,41.77;144.64,44.34)  dist to added = 0.43

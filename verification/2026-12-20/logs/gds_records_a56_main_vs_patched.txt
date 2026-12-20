@@ -1,0 +1,7 @@
+A records 2725172 UNITS user/db 0.001 1e-09 LIBNAME ['LIB']
+B records 2725182 UNITS user/db 0.001 1e-09 LIBNAME ['LIB']
+structures A 742 B 742 only in A [] only in B []
+DIFF ypredec1_3v256x8m81: elements A 489 B 491; only-in-A 0; only-in-B 2
+   +B [('BOUNDARY', ''), ('LAYER', 21), ('DATATYPE', 0), ('XY', (20200, 19605, 20200, 20990, 43245, 20990, 43245, 19605, 20200, 19605)), ('ENDEL', '')]
+   +B [('BOUNDARY', ''), ('LAYER', 21), ('DATATYPE', 0), ('XY', (20200, 22585, 20200, 23920, 43245, 23920, 43245, 22585, 20200, 22585)), ('ENDEL', '')]
+structures with element differences: 1

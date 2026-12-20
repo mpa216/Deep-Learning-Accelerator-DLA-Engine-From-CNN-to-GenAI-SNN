@@ -1,0 +1,32 @@
+Lane B summary - open-PDK KLayout DRC deck vs SRAM PR #6 (two NWELL rectangles in ypredec1_3v256x8m81)
+=======================================================================================================
+Deck: gf180mcuD run_drc.py (ciel 7b70722e), --variant=D --run_mode=deep --thr=3 --mp=1, no --table
+      (all tables except antenna/density), connectivity ON; klayout 0.30.8; one deck file for every run
+      (main.drc sha256 feaed0ac...).
+
+ id   check                                   expected                         actual                                   pass  evidence
+ -------------------------------------------------------------------------------------------------------------------------------------------------
+ B1a  macro original, all rules               0 items (clean)                  0 items, 660 categories, 108 s           PASS  B1_macro_drc.txt
+ B1b  macro PR #6, all rules                  0 items, = original              0 items, 660 categories, 110 s           PASS  B1_macro_drc.txt
+ B1c  macro delta per rule (fix - orig)       0 in every category              0 in all 660; nwell polygons 6589->6591  PASS  evidence/b1_counts.txt
+ B1d  NW.* near the added rectangles          none                             0 NW.* items anywhere (orig and fix)     PASS  evidence/b1_counts.txt
+ NC   negative control: rectangles 0.3 um     NW.2a_LV > 0, inside the gaps    18 NW.2a_LV, all inside the 2 gaps,      PASS  NC_negative_control.txt
+      short (same-net gap 0.3 < 0.6)                                           nothing else
+ B2a  block main, all rules                   0 items (signed-off record)      0 items, 660 categories, 1071 s          PASS  B2_block_drc.txt
+ B2b  block patched, all rules                0 items, = main                  0 items, 660 categories, 1013 s          PASS  B2_block_drc.txt
+ B2c  block delta per rule (patched - main)   0 in every category              0 in all 660; nwell 140803->140819 (+16) PASS  evidence/b2_counts.txt
+ B2d  new items to locate                     none                             none                                     PASS  evidence/b2_counts.txt
+ B3   N-well rules that could involve the     none violated                    none at risk (width 1.335/1.385 >= 0.86; PASS  B3_nwell_rules.txt
+      new shapes (deck source review +                                         ends flush, no new space; no DNWELL;
+      geometry at all 8 placements)                                            no LVPWELL/DUALGATE/marker within 1 um;
+                                                                               no COMP under them; NCOMP in P-sub > 3 um)
+ 45m  full-block runtime cap                  < 45 min, else clip to SRAMs     17:51 and 16:53 -> full block covered,   PASS  evidence/b2_*/run_meta.txt
+                                                                               no clipping needed
+
+Limits: this deck has no LU.* (latch-up) rule, so it cannot confirm the LU.4c fix itself; its nearest
+relative DF.13_LV was 0 before and after. Antenna and density tables were not run (not requested; the fix
+adds no metal/poly and N-well has no density rule).
+
+Scripts (scripts/): run_deck.sh (deck run + timing), count_lyrdb.py (per-rule counts / delta / new items),
+geom_context.py (geometry around the rectangles, orig vs fix, every placement), comp_near.py (COMP and
+finger edges next to the rectangles), make_mutant.py (negative-control GDS).

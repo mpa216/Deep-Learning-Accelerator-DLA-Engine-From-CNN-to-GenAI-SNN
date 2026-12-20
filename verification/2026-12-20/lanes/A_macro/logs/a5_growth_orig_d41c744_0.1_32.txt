@@ -1,0 +1,29 @@
+sram256_orig_d41c744.gds | wells used: qualifying (NCOMP-in-Psub < 1.0 um) (75 of 95 N-well islands) | PCOMP-in-well polygons: 1825 | N-taps in these wells: 394 | step 0.100 um, 32-gon
+wells (used) without any N-tap: 0, holding 0 PCOMP polygons
+  step 50 (5.0 um): uncovered PCOMP edge pieces 11133, 56 s
+  step 100 (10.0 um): uncovered PCOMP edge pieces 22, 81 s
+  step 150 (15.0 um): uncovered PCOMP edge pieces 14, 97 s
+  step 200 (20.0 um): uncovered PCOMP edge pieces 6, 113 s
+growth finished at step 247 (24.70 um), uncovered edge pieces left: 0, 128 s
+PCOMP polygons never fully covered within 40.0 um: 0
+PCOMP polygons whose farthest boundary point is > 15 um (certain): 4; straddling 15 um within the step bounds: 0
+worst 12 PCOMP polygons (farthest boundary point to nearest N-tap, in-well):
+   PCOMP (139.48,41.77;144.64,44.46)              farthest 24.482 < d <= 24.700 um (margin to 15: >= -9.700) | nearest approach <= 19.300 um
+   PCOMP (139.48,33.955;144.64,36.6)              farthest 24.482 < d <= 24.700 um (margin to 15: >= -9.700) | nearest approach <= 19.400 um
+   PCOMP (133.76,41.77;138.92,44.46)              farthest 18.909 < d <= 19.100 um (margin to 15: >= -4.100) | nearest approach <= 13.600 um
+   PCOMP (133.76,33.955;138.92,36.6)              farthest 18.909 < d <= 19.100 um (margin to 15: >= -4.100) | nearest approach <= 13.700 um
+   PCOMP (128.04,41.77;133.2,44.46)               farthest 13.335 < d <= 13.500 um (margin to 15: >=  1.500) | nearest approach <=  7.900 um
+   PCOMP (128.04,33.955;133.2,36.6)               farthest 13.335 < d <= 13.500 um (margin to 15: >=  1.500) | nearest approach <=  7.900 um
+   PCOMP (8.13,58.425;9.29,64.775)                farthest  9.753 < d <=  9.900 um (margin to 15: >=  5.100) | nearest approach <=  4.300 um
+   PCOMP (45.15,58.425;46.31,64.775)              farthest  9.753 < d <=  9.900 um (margin to 15: >=  5.100) | nearest approach <=  4.300 um
+   PCOMP (46.96,58.425;48.12,64.775)              farthest  9.753 < d <=  9.900 um (margin to 15: >=  5.100) | nearest approach <=  4.300 um
+   PCOMP (83.98,58.425;85.14,64.775)              farthest  9.753 < d <=  9.900 um (margin to 15: >=  5.100) | nearest approach <=  4.300 um
+   PCOMP (213.435,58.425;214.595,64.775)          farthest  9.753 < d <=  9.900 um (margin to 15: >=  5.100) | nearest approach <=  4.300 um
+   PCOMP (250.455,58.425;251.615,64.775)          farthest  9.753 < d <=  9.900 um (margin to 15: >=  5.100) | nearest approach <=  4.300 um
+formerly flagged PCOMP (from a3_flagged_pcomp.txt):
+   PCOMP (139.48,33.955;144.64,36.6)              farthest 24.482 < d <= 24.700 um (margin >= -9.700) | nearest approach 19.207 < d <= 19.400 um
+   PCOMP (133.76,33.955;138.92,36.6)              farthest 18.909 < d <= 19.100 um (margin >= -4.100) | nearest approach 13.535 < d <= 13.700 um
+   PCOMP (139.48,41.77;144.64,44.46)              farthest 24.482 < d <= 24.700 um (margin >= -9.700) | nearest approach 19.108 < d <= 19.300 um
+   PCOMP (133.76,41.77;138.92,44.46)              farthest 18.909 < d <= 19.100 um (margin >= -4.100) | nearest approach 13.435 < d <= 13.600 um
+table: sram256_orig_d41c744_growth_0.1_32.tsv
+orig_d41c744 wall 129.21 s maxrss 95280 kB

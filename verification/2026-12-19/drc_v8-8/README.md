@@ -1,5 +1,16 @@
 # Organizers' Calibre DRC of SSCS_2026_09 v8-8 (2026-12-19): A56's 14 `LU.4c_LV` markers
 
+> **Update 2026-12-20.** Option 2 below happened upstream:
+> - The SRAM's author confirmed the N-well over the two gaps "got deleted accidentally when porting to the 3.3V
+>   version".
+> - The organizers asked teams to fill the gaps.
+> - The fix is [RTimothyEdwards/gf180mcu_ocd_ip_sram#6](https://github.com/RTimothyEdwards/gf180mcu_ocd_ip_sram/pull/6):
+>   two N-well rectangles in `ypredec1_3v256x8m81`, at SRAM coordinates (122.025, 37.025)–(145.07, 38.41) and
+>   (122.025, 40.005)–(145.07, 41.34). The rectangles proposed below start at 121.5.
+>
+> A56's GDS and its SRAM copy now carry that fix; see [`../../2026-12-20/README.md`](../../2026-12-20/README.md).
+> The text below is the 12-19 analysis as written. Its "Not done" and "no upstream issue" describe 12-19.
+
 **Source.** d-m-bailey's comment on the A56 issue, 2026-12-19: "Calibre DRC results for
 SSCS_2026_09.v8-8.gds. Note that these rules may differ from the fabs rules." His tally:
 

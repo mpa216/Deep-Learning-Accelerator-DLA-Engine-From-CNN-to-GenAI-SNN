@@ -1,0 +1,3 @@
+sram256_fix_pr6.gds: N-taps 505, with >=1 CONTACT inside 505, without 0
+tap near (122.0, 38.925, 144.965, 39.485): 1 tap polygon(s), contacts inside: 24
+tap near (12.945, 66.935, 13.965, 67.295): 1 tap polygon(s), contacts inside: 2

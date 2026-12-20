@@ -1,0 +1,53 @@
+Lane B / B1 - open-PDK KLayout main DRC deck on the bare SRAM macro, before and after PR #6
+=========================================================================================
+Date: 2026-12-20 (container apic_headless)
+Deck: /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/run_drc.py
+      PDK = ciel gf180mcu 7b70722e33c03fcb5dabcf4d479fb0822d9251c9 (gf180mcuD)
+      generated deck main.drc sha256 feaed0acf58bbdfa3f7bd566d860a005b9d8385955f804be9548bae0bf9d8051
+      (identical in every lane-B run); klayout binary 0.30.8 (python module 0.30.6, used only for counting)
+Command (scripts/run_deck.sh):
+  python3 run_drc.py --path=<gds> --variant=D --topcell=gf180mcu_ocd_ip_sram__sram256x8m8wm1
+                     --run_dir=<dir> --run_mode=deep --thr=3 --mp=1
+  (no --table: every rule table except antenna and density; connectivity rules ON, offgrid ON,
+   FEOL and BEOL ON - all confirmed in run_stdout.log)
+Counting: scripts/count_lyrdb.py (klayout.rdb API; per-category item count, delta, new items)
+
+Inputs
+  A  sram256_orig_d41c744.gds  sha256 2cb69608eca8f7393dd665f6134952ef82e9ab6f7f0e51e01812f5d616c96a21
+  B  sram256_fix_pr6.gds       sha256 76a9cf37507569bba383a11b8ba514585ca3b0ea5c2ecbaffcd5e6f8720d399d
+
+Run facts (from run_stdout.log / time -v)
+                         A (original)          B (PR #6)
+  wall time              108 s                 110 s
+  peak RSS               574 MB                583 MB
+  design area            67771.409 um2         67771.409 um2
+  "nwell has N polygons" 6589                  6591   (= +2, the two PR #6 rectangles)
+  dnwell / dualgate      0 / 0                 0 / 0
+  sramcore (108/5)       2618                  2618
+  rules executed         598 "Executing rule" lines in each run (incl. NW.1a..NW.6, DF.4c/4d/13/14/16/17)
+  run_drc.py verdict     "Klayout DRC run is clean"  "Klayout DRC run is clean"
+
+Per-rule counts
+  check                                expected                        actual                           pass
+  ------------------------------------------------------------------------------------------------------------
+  categories in report                 same in A and B                 A 660, B 660, none only-in-one   PASS
+  items, all categories, A             0 (ideally)                     0                                PASS
+  items, all categories, B             0, = A                          0                                PASS
+  per-category delta B - A             0 for every category            0 for all 660 categories          PASS
+  NW.* items near the added rectangles none                            0 NW.* items anywhere (A and B)  PASS
+  (NW.1a_LV/MV NW.1b_LV/MV NW.2a_LV/MV NW.2b_LV/MV NW.3 NW.4 NW.5_LV/MV NW.6, nwell_OFFGRID, nwell_angle)
+
+Sensitivity (negative control, see NC_negative_control.txt): the same command on a copy of B in
+which each PR #6 rectangle is shortened by 0.3 um (leaving a 0.3 um same-net gap to the tap finger)
+gives 18 NW.2a_LV items, all inside the two gaps. So the 0 above is not a vacuous pass: the deck's
+N-well spacing check is live at exactly this spot.
+
+Evidence
+  logs/evidence/b1_orig/{run_meta.txt,run_stdout.log.gz,sram256_orig_d41c744_main.lyrdb}
+  logs/evidence/b1_fix/{run_meta.txt,run_stdout.log.gz,sram256_fix_pr6_main.lyrdb}
+  logs/evidence/b1_counts.txt, b1_counts.json
+  container copies: /tmp/a56fix/laneB/b1_orig, /tmp/a56fix/laneB/b1_fix
+
+Verdict B1: PASS - identical per-rule counts (0 in all 660 categories) before and after PR #6.
+Note: this deck has no LU.* rule; its closest relative, DF.13_LV (20 um tap reach, flags only
+PCOMP that no part of is reached), was 0 in both A and B.

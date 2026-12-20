@@ -1,0 +1,9 @@
+START 2026-12-20T04:39:42+01:00
+gds=/tmp/a56fix/a56_patched.gds
+sha256=f2af101d26bac0fa0fe162a3d34814943bf8fb0bc090401a4afae15222a530c1
+topcell=dla_engine_chip
+klayout_binary=KLayout 0.30.8
+cmd=python3 run_drc.py --path=/tmp/a56fix/a56_patched.gds --variant=D --topcell=dla_engine_chip --run_dir=/tmp/a56fix/laneB/b2_patched --run_mode=deep --thr=3 --mp=1
+END 2026-12-20T04:56:35+01:00 rc=0 elapsed_s=1013
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:52.74
+	Maximum resident set size (kbytes): 2361456

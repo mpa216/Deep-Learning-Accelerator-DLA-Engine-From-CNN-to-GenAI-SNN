@@ -1,0 +1,6 @@
+f2af101d26bac0fa0fe162a3d34814943bf8fb0bc090401a4afae15222a530c1  gds/dla_engine_chip.gds
+bridges: none
+violating PCOMP edge pieces (in-well distance > 15 um): 0
+real	3m48.935s
+user	3m47.114s
+sys	0m1.558s

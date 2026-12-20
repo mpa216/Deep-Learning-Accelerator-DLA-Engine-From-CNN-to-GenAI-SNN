@@ -1,0 +1,10 @@
+7.99 s 152224 KB
+8.08 s 151904 KB
+orig_d41c744: 18307 lines, devices: pfet 7198 nfet 11107; body-stripped sha 208ae7e2da4725a0
+fix_pr6: 18307 lines, devices: pfet 7198 nfet 11107; body-stripped sha 208ae7e2da4725a0
+mag_orig_d41c744.log:101
+mag_fix_pr6.log:101
+diff lines: 0
+orig_d41c744 pfet bulk nets: {'VDD': 7198}
+fix_pr6 pfet bulk nets: {'VDD': 7198}
+23M	/tmp/a56fix/challenge

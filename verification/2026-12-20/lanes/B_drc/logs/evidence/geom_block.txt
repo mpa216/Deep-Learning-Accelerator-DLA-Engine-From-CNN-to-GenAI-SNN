@@ -1,0 +1,263 @@
+[1] ypredec1_3v256x8m81: NWELL drawn shapes orig=7 fix=9; area added=62.6824 um2 removed=0.0000 um2
+    added shape (cell-local um): (20.2,19.605;43.245,20.99)
+    added shape (cell-local um): (20.2,22.585;43.245,23.92)
+    NOTE layer NWELL differs in ypredec1_3v256x8m81 (drawn shapes)
+[2] top cell: orig=dla_engine_chip fix=dla_engine_chip
+    placements of ypredec1_3v256x8m81 in dla_engine_chip: 8
+    #0: trans=r0 *1 648025,532200 -> added-rects bbox in top (um) (668.225,551.805;691.27,556.12)
+    #1: trans=r0 *1 648025,220910 -> added-rects bbox in top (um) (668.225,240.515;691.27,244.83)
+    #2: trans=r0 *1 1360625,532200 -> added-rects bbox in top (um) (1380.825,551.805;1403.87,556.12)
+    #3: trans=r0 *1 1004325,532200 -> added-rects bbox in top (um) (1024.525,551.805;1047.57,556.12)
+    #4: trans=r0 *1 291725,532200 -> added-rects bbox in top (um) (311.925,551.805;334.97,556.12)
+    #5: trans=r0 *1 291725,220910 -> added-rects bbox in top (um) (311.925,240.515;334.97,244.83)
+    #6: trans=r0 *1 1004325,220910 -> added-rects bbox in top (um) (1024.525,240.515;1047.57,244.83)
+    #7: trans=r0 *1 1360625,220910 -> added-rects bbox in top (um) (1380.825,240.515;1403.87,244.83)
+[3] placement #0: window (um) (665.225,548.805;694.27,559.12)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (668.225,551.805;691.27,553.19) area 31.8027
+      new-NWELL piece (um): (668.225,554.785;691.27,556.12) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (691.474,553.19;690.946,553.19)/(691.15,551.805;691.27,551.805) d=1.385
+       space<1.4 pair: (691.386,553.19;668.225,553.19)/(668.225,551.81;691.15,551.81) d=1.380
+       space<1.4 pair: (691.27,556.12;668.225,556.12)/(668.225,554.785;691.665,554.785) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #1: window (um) (665.225,237.515;694.27,247.83)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (668.225,240.515;691.27,241.9) area 31.8027
+      new-NWELL piece (um): (668.225,243.495;691.27,244.83) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (691.474,241.9;690.946,241.9)/(691.15,240.515;691.27,240.515) d=1.385
+       space<1.4 pair: (691.386,241.9;668.225,241.9)/(668.225,240.52;691.15,240.52) d=1.380
+       space<1.4 pair: (691.27,244.83;668.225,244.83)/(668.225,243.495;691.665,243.495) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #2: window (um) (1377.825,548.805;1406.87,559.12)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (1380.825,551.805;1403.87,553.19) area 31.8027
+      new-NWELL piece (um): (1380.825,554.785;1403.87,556.12) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (1404.074,553.19;1403.546,553.19)/(1403.75,551.805;1403.87,551.805) d=1.385
+       space<1.4 pair: (1403.986,553.19;1380.825,553.19)/(1380.825,551.81;1403.75,551.81) d=1.380
+       space<1.4 pair: (1403.87,556.12;1380.825,556.12)/(1380.825,554.785;1404.265,554.785) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #3: window (um) (1021.525,548.805;1050.57,559.12)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (1024.525,551.805;1047.57,553.19) area 31.8027
+      new-NWELL piece (um): (1024.525,554.785;1047.57,556.12) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (1047.774,553.19;1047.246,553.19)/(1047.45,551.805;1047.57,551.805) d=1.385
+       space<1.4 pair: (1047.686,553.19;1024.525,553.19)/(1024.525,551.81;1047.45,551.81) d=1.380
+       space<1.4 pair: (1047.57,556.12;1024.525,556.12)/(1024.525,554.785;1047.965,554.785) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #4: window (um) (308.925,548.805;337.97,559.12)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (311.925,551.805;334.97,553.19) area 31.8027
+      new-NWELL piece (um): (311.925,554.785;334.97,556.12) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (335.174,553.19;334.646,553.19)/(334.85,551.805;334.97,551.805) d=1.385
+       space<1.4 pair: (335.086,553.19;311.925,553.19)/(311.925,551.81;334.85,551.81) d=1.380
+       space<1.4 pair: (334.97,556.12;311.925,556.12)/(311.925,554.785;335.365,554.785) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #5: window (um) (308.925,237.515;337.97,247.83)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (311.925,240.515;334.97,241.9) area 31.8027
+      new-NWELL piece (um): (311.925,243.495;334.97,244.83) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (335.174,241.9;334.646,241.9)/(334.85,240.515;334.97,240.515) d=1.385
+       space<1.4 pair: (335.086,241.9;311.925,241.9)/(311.925,240.52;334.85,240.52) d=1.380
+       space<1.4 pair: (334.97,244.83;311.925,244.83)/(311.925,243.495;335.365,243.495) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #6: window (um) (1021.525,237.515;1050.57,247.83)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (1024.525,240.515;1047.57,241.9) area 31.8027
+      new-NWELL piece (um): (1024.525,243.495;1047.57,244.83) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (1047.774,241.9;1047.246,241.9)/(1047.45,240.515;1047.57,240.515) d=1.385
+       space<1.4 pair: (1047.686,241.9;1024.525,241.9)/(1024.525,240.52;1047.45,240.52) d=1.380
+       space<1.4 pair: (1047.57,244.83;1024.525,244.83)/(1024.525,243.495;1047.965,243.495) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+[3] placement #7: window (um) (1377.825,237.515;1406.87,247.83)
+    merged NWELL polygons in window: orig=2 fix=2
+    fix NWELL - orig NWELL area = 62.5678 um2 (added rect area 62.6824); orig-fix area = 0.0000
+      new-NWELL piece (um): (1380.825,240.515;1403.87,241.9) area 31.8027
+      new-NWELL piece (um): (1380.825,243.495;1403.87,244.83) area 30.7651
+    layer DNWELL: none within 1 um of the added rectangles
+    layer LVPWELL: none within 1 um of the added rectangles
+    layer DUALGATE: none within 1 um of the added rectangles
+    layer COMP: overlap-with-added=0.0000 um2, shapes within 1 um of added=9
+    layer NPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=1
+    layer PPLUS: overlap-with-added=0.0000 um2, shapes within 1 um of added=2
+    layer POLY2: overlap-with-added=10.6768 um2, shapes within 1 um of added=32
+    layer sramcore: none within 1 um of the added rectangles
+    layer v5_xtor: none within 1 um of the added rectangles
+    layer ymtp_mk: none within 1 um of the added rectangles
+    layer res_mk: none within 1 um of the added rectangles
+    layer NAT: none within 1 um of the added rectangles
+    layer ESD: none within 1 um of the added rectangles
+    layer guard_ring_mk: none within 1 um of the added rectangles
+    layer CONTACT: overlap-with-added=0.4752 um2, shapes within 1 um of added=96
+    layer METAL1: overlap-with-added=18.1670 um2, shapes within 1 um of added=48
+    min dist added-rect -> COMP: 0.425 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside orig NWELL: none in window
+    min dist added-rect -> PCOMP outside orig NWELL: 2.437 um; overlap area 0.0000 um2
+    min dist added-rect -> NCOMP outside fixed NWELL: none in window
+    min dist added-rect -> PCOMP outside fixed NWELL: 2.437 um; overlap area 0.0000 um2
+    orig: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 3 (smallest 1.335 um)
+       space<1.4 pair: (1404.074,241.9;1403.546,241.9)/(1403.75,240.515;1403.87,240.515) d=1.385
+       space<1.4 pair: (1403.986,241.9;1380.825,241.9)/(1380.825,240.52;1403.75,240.52) d=1.380
+       space<1.4 pair: (1403.87,244.83;1380.825,244.83)/(1380.825,243.495;1404.265,243.495) d=1.335
+    fix: NWELL width<0.86: 0; space/notch<0.6: 0; space/notch<1.4: 0
+wall=1.09 s maxrss=120320 KB

@@ -1,0 +1,12 @@
+bare-macro reference (c4_bare_orig_only.txt): 14 edges (count line says 14)
+full-block run (c4_full_main.txt): 112 edges parsed, count line says 112; wall 220.28 s, maxrss 254528 kB | exit status: 0
+SRAM#0 @ 189.9,203.49: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#1 @ 546.2,203.49: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#2 @ 902.5,203.49: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#3 @ 1258.8,203.49: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#4 @ 189.9,514.78: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#5 @ 546.2,514.78: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#6 @ 902.5,514.78: 14 edges; SRAM-local set == bare-macro set: True
+SRAM#7 @ 1258.8,514.78: 14 edges; SRAM-local set == bare-macro set: True
+edges inside SRAM footprints: 112 (expected 14 x 8 = 112 for an unfixed block, 0 for a fixed one)
+edges OUTSIDE every SRAM footprint: 0

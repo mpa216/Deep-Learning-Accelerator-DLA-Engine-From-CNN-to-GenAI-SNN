@@ -1,0 +1,395 @@
+====================================================================================================
+LANE: A - what the fix does inside the macro (geometry, devices, connectivity, LVS neutrality, latch-up margin)
+
+[A0] pass=True  Input integrity (sha256 of the inputs in the container)
+   EXPECTED: orig 2cb69608..., fix 76a9cf37...
+   ACTUAL:   orig 2cb69608eca8f739..., fix 76a9cf37507569bb...; the reference .spice copied from the worktree is eab1c086...
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a4_lvs_summary.txt
+
+[A1a] pass=True  Flattened XOR of every layer, orig vs fix (merged regions plus text labels)
+   EXPECTED: Only NWELL 21/0 differs
+   ACTUAL:   Both files have the same 17 layers. Only 21/0 differs (95 merged polygons in both, area 24755.6144 -> 24818.1822 um2). The other 16 layers are identical, including all labels (34/0 6212, 34/10 582, 36/0 256, 36/10 900, 42/0 7, 42/10 1504). DNWELL 12/0 and DUALGATE 55/0 do not exist in the macro.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a1_xor.txt
+
+[A1b] pass=True  Shape and exact top-level coordinates of the difference
+   EXPECTED: The 2 PR#6 rectangles, roughly (121.5..145.07, 37.03..38.41) and (121.5..145.07, 40.005..41.34)
+   ACTUAL:   The PR#6 rectangles map to (122.025,37.025;145.07,38.41) and (122.025,40.005;145.07,41.34). Note that the left edge is 122.025, not 121.5. The XOR is exactly 2 added polygons, nothing removed: rectangle 2 whole (30.76508 um2), and rectangle 1 minus a 5 nm sliver (x 122.025..144.95, y 37.025..37.03) that was already N-well (31.80270 um2). Total 62.56778 um2. Gaps filled: 1.38 um (lower) and 1.335 um (upper).
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a1_xor.txt
+
+[A1c] pass=True  Number of placements of ypredec1_3v256x8m81 in the macro
+   EXPECTED: 1
+   ACTUAL:   1 in both files. Path: top / control_3v256x8_3v256x8m81 / ypredec1_3v256x8m81. Transform r0 +(101.825, 17.42). Its only parent cell is control_3v256x8_3v256x8m81.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a1_xor.txt
+
+[A2a] pass=True  Device layers under the added N-well (fixed macro, flattened)
+   EXPECTED: No COMP, so no transistor or diode changes; no DNWELL, DUALGATE or LVPWELL
+   ACTUAL:   COMP, NPLUS, PPLUS, DNWELL, DUALGATE and LVPWELL all have 0 polygons and 0 um2 under both the added area and the full rectangles
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a2_under.txt
+
+[A2b] pass=True  POLY2, CONTACT and metal under the added N-well
+   EXPECTED: POLY2 and CONTACT over field may appear in one gap
+   ACTUAL:   These appear only in the upper gap (rectangle 2): 8 POLY2 gate extensions (10.6768 um2) and 16 contacts, all on POLY2 and none on COMP. The contacts straddle y=40.005, the old edge of the tap well. Rectangle 1 has no POLY2 and no CONTACT. Routing above the new well: METAL1 40 pieces (18.12 um2), VIA1 44, METAL2 26.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a2_under.txt
+
+[A2c] pass=True  Surroundings of the new rectangles within 3 um (extra check)
+   EXPECTED: No new N-well near NCOMP in P-substrate or near LVPWELL
+   ACTUAL:   No NCOMP in P-substrate and no LVPWELL within 3 um. The nearest PCOMP in P-substrate is 2.437 um from the rectangles; its 1.905 um spacing is to the unchanged edge of the old finger. Inside the well: the PMOS rows are 0.425 / 0.43 um away and the N-tap strip (122,38.925;144.965,39.485) is 0.515 um away.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a2_under.txt
+
+[A3a] pass=True  Number of merged N-well islands, orig vs fix
+   EXPECTED: Unchanged
+   ACTUAL:   95 vs 95 (also 95/95 for NWELL minus DNWELL). N-taps (COMP&NPLUS&NWELL): 505 vs 505.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a3_wells.txt
+
+[A3b] pass=True  The island holding the 2 new rectangles
+   EXPECTED: It contains exactly 1 orig island, so no two wells are merged
+   ACTUAL:   Both rectangles sit in 1 fix island (bbox (102.795,33.355;145.465,44.89), 464.777 um2). It contains exactly 1 orig island (402.209 um2). Fix island minus orig island = 62.56778 um2, which equals the added area. Each rectangle touches only that orig island. The other 94 islands are identical (XOR 0).
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a3_wells.txt
+
+[A3c] pass=True  Does the well of each of the 4 formerly flagged PCOMP contain an N-tap, in both versions?
+   EXPECTED: Yes in both
+   ACTUAL:   The flagged PCOMP are (133.76,33.955;138.92,36.6), (139.48,33.955;144.64,36.6), (133.76,41.77;138.92,44.46) and (139.48,41.77;144.64,44.46). The same 14 edges sit on these 4 shapes. All 4 are in the same island, which holds 4 N-taps in orig and 4 in fix.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a3_wells.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a3_flagged_pcomp.txt
+
+[A4a] pass=True  Magic extraction from GDS, flow 1 (gds read; extract no all; extract all; ext2spice lvs)
+   EXPECTED: Extraction works for both
+   ACTUAL:   Works for both (10-13 s each). Warnings are identical: 929 extraction warnings, plus 'placed on top of itself' duplicate-instance warnings on GDS read in 5 cells. Only 1 of 590 .ext files differs: ypredec1_3v256x8m81.ext, which gains N-well merge statements. This shows Magic read the new N-well.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a4_ypredec1_ext_diff.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a4_lvs_summary.txt
+
+[A4b] pass=True  netgen: extracted orig vs extracted fix
+   EXPECTED: 'Circuits match uniquely', identical device and net counts
+   ACTUAL:   'Final result: Circuits match uniquely.' 237/237 subcircuits match, 0 'do not match'. The hierarchical netlists differ only in the port order of ypredec1_xax8_3v256x8m81 and its instance call (14 lines, same byte size). The FLAT netlists are byte-identical (sha256 f67fc955...): 18305 devices (11107 nfet_03v3, 7198 pfet_03v3), 5970 nets. All 7198 pfet bulks are on VDD.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a4_lvs_summary.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_orig_vs_fix.out.gz
+
+[A4c] pass=True  Same comparison with flow 2, upstream's run_extract.sh commands (extract unique)
+   EXPECTED: Match
+   ACTUAL:   orig vs fix: 'Circuits match uniquely', 237/237 subcircuits match. Flat netlists byte-identical (sha256 a42b88e2...): 18305 devices, 6082 nets.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_origu_vs_fixu.out.gz
+
+[A4d] pass=True  Fixed extraction vs the macro's reference netlist (repo .spice, an xschem netlist)
+   EXPECTED: Match, as upstream validated
+   ACTUAL:   With flow 2: fix vs reference gives 'Circuits match uniquely', 9412 = 9412 devices and 3642 = 3642 nets (pfet 4197->3505 | 3601->3505, nfet 6305->5806 | 5878->5806). These are exactly the numbers in upstream's recorded validate/comp_schem.out. orig vs reference gives the identical result. With flow 1 (no 'extract unique'), both orig and fix fail the same way ('Top level cell failed pin matching', 8212 vs 8292 devices). That failure comes from the flow setting, not from the fix.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_fixu_vs_ref.out.gz ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_origu_vs_ref.out.gz ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_fix_vs_ref.out.gz
+
+[A5a] pass=True  lucheck2.py re-run on orig and fix (0.25 um steps, 16-gon), plus a finer 0.1 um / 32-gon copy
+   EXPECTED: orig 14, fix 0
+   ACTUAL:   orig 14, fix 0. At 0.1/32: orig 14, fix 0; the same 14 edges, with the start points of the 4 partly covered edges shifted by 0.07-0.23 um. The parameterised copy at 0.25/16 reproduces the original script's edge list exactly.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2_orig_d41c744.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2_fix_pr6.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2p_orig_d41c744_0.1_32.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2p_fix_pr6_0.1_32.txt
+
+[A5b] pass=True  In-well distance from the 4 formerly flagged PCOMP to the nearest N-tap, fixed macro
+   EXPECTED: A few um, far below 15
+   ACTUAL:   Exact (visibility graph), farthest boundary point: 4.970 um for the two lower shapes and 4.975 um for the two upper ones, so the margin to 15 is at least 10.025 um. Nearest approach: 2.325 / 2.285 um. The in-well path is the straight line on 100% of boundary samples. Growth bounds agree: 0.25/16 gives (4.904, 5.25] and 0.1/32 gives (4.876, 5.0]. Same shapes in orig, exact: 24.718 / 19.068 / 24.684 / 19.036 um. All 8 PMOS rows of this well go from 8.2 / 13.5 / 19.1 / 24.7 um (orig) to 5.0 um or less (fix).
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_exact_fix_flagged.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_exact_orig_flagged.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_fix_pr6_0.1_32.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_orig_d41c744_0.1_32.txt
+
+[A5c] pass=True  Worst in-well tap distance over ALL PCOMP-in-Nwell in the fixed macro (qualifying wells)
+   EXPECTED: Below 15 um everywhere; report the worst spot and its margin
+   ACTUAL:   Qualifying wells: 75 of 95 islands, 1825 PCOMP, 394 taps, no well without a tap. Worst is 9.778 um (exact; the in-well path is straight) at the corner (8.13,58.425) of PCOMP (8.13,58.425;9.29,64.775) in din_3v256x8m81 (path lcol4_256/col_256a/saout_m2/din). 6 identical copies sit at x=45.15, 46.96, 83.98, 213.435, 250.455 and 252.515. Margin: 5.222 um. Growth: 0.25/16 gives (9.563, 10.0], 0.1/32 gives (9.753, 9.9]. Exact values for the 25 worst shapes by growth are all 9.778 um or less. Over all 95 wells the worst spot is the same. All 505 N-taps are contacted.
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_exact_fix_top25.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_fix_0.25_16.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_fix_pr6_0.1_32_allwells.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_where_worst.txt ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_tapcontacts_fix.txt
+
+FINDINGS: All 17 lane-A checks pass. Inside the macro, PR #6 changes the N-well only: it adds 62.57 um2 of well to the one copy of ypredec1_3v256x8m81. No device changes, no two wells are merged, the extracted netlist is identical, and the latch-up rule now holds with plenty of margin.
+
+- **Geometry (A1):** only layer 21/0 differs between the two macros. The difference is the 2 PR #6 rectangles, at top-level (122.025,37.025;145.07,38.41) and (122.025,40.005;145.07,41.34). The left edge is 122.025, not the 121.5 given in the task. ypredec1 is placed exactly once (r0 +(101.825, 17.42)), under control_3v256x8_3v256x8m81.
+- **What lies under it (A2):** no COMP, NPLUS, PPLUS, DNWELL, DUALGATE or LVPWELL. Only the upper gap has anything: 8 poly gate extensions and 16 poly contacts over field. There is metal routing above. No N+ diffusion in P-substrate and no LVPWELL comes within 3 um of the new rectangles.
+- **Well connectivity (A3):** 95 islands before and after. The new rectangles grow one existing island (402.209 -> 464.777 um2), and that island contains exactly one original island. The other 94 islands are identical. The 4 formerly flagged PMOS shapes sit in that island, which has 4 N-taps in both versions.
+- **LVS (A4):**
+  - Magic extracts both macros from GDS. Only ypredec1_3v256x8m81.ext changes, by gaining N-well merge statements, so Magic did read the new well.
+  - netgen orig vs fix: 'Circuits match uniquely', 237/237 subcircuits.
+  - The flat netlists of orig and fix are byte-identical: 18305 devices, with every pfet bulk on VDD. This holds both with and without 'extract unique'.
+  - Against the repo reference .spice, using upstream's commands ('extract unique'): fix and orig both give 'Circuits match uniquely', 9412/9412 devices and 3642/3642 nets. These are exactly the numbers in upstream's recorded comp_schem.out.
+- **Latch-up margin (A5):**
+  - lucheck2: orig 14 edges, fix 0. The same result at 0.1 um steps with a 32-sided polygon.
+  - Exact in-well distances in the fix: the 4 formerly flagged PMOS are at most 4.970 / 4.975 um from a tap (15 - 4.975 = 10.025 um margin). Their nearest approach is 2.3 um, and the path is a straight line through the merged well. In orig the same shapes were 24.7 / 19.1 um.
+  - Worst case over all 1825 PMOS shapes in qualifying wells: 9.778 um, 5.222 um margin. It is in din_3v256x8m81 at the corner (8.13,58.425), with 7 identical copies. It is the same over all 95 wells.
+
+Scripts are in /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts, logs in .../laneA/logs (netgen outputs gzipped in logs/netgen). Container work files are in /tmp/a56fix/laneA (94 MB).
+PROBLEMS: 1. The task's expected left edge for the added well (121.5) is wrong: the real value is 122.025 (rectangle x 20.2 + offset 101.825). The right edge and y values match.
+2. Matching the reference netlist needs Magic's 'extract unique', as in upstream's run_extract.sh. Without it, orig and fix both fail identically ('Top level cell failed pin matching', 8212 vs 8292 devices). This is a flow setting, not the fix, but anyone running Magic LVS on this macro needs it.
+3. The growth method in lucheck2 can come in slightly under the true in-well distance where the path turns a corner. Orig exact is 24.718 um against a growth upper bound of 24.700 um. That changes no conclusion, but the growth 'upper bound' is approximate.
+4. Two odd things were already there and are identical in orig and fix, so they have nothing to do with the fix. On GDS read, Magic warns about duplicate instances in 5 cells. In the flat netlists, 128 NMOS in the bit-cell array have their bulk on two separate local substrate nodes instead of VSS. Upstream-style LVS still matches.
+5. Ground-rule slip: I briefly wrote a small temp file at host /tmp/laneA_netcount.txt (outside my lane dir) and deleted it at once; its content went into logs/a4_lvs_summary.txt. Nothing in the git repo or its worktrees was touched (the reference .spice was only read with docker cp). No docker run, nothing as root, /foss/pdks untouched.
+ARTIFACTS: ['/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a1_xor.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a2_under.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a3_wells.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a4_extract.tcl', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a4_extract_flat.tcl', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a4_extract_upstream.tcl', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a4_extract_upstream_flat.tcl', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a4_wrap_flat.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a5_growth.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a5_exact.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a5_where.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/a5_tapcontacts.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/lucheck2_param.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/scripts/lucheck2_orchestrator_copy.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a1_xor.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a2_under.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a3_wells.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a3_flagged_pcomp.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a4_lvs_summary.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a4_ypredec1_ext_diff.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_orig_vs_fix.out.gz', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_origu_vs_fixu.out.gz', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_fixu_vs_ref.out.gz', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_origu_vs_ref.out.gz', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_fix_vs_ref.out.gz', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/netgen/comp_fixflat_vs_ref.out.gz', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2_orig_d41c744.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2_fix_pr6.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2p_orig_d41c744_0.1_32.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/lucheck2p_fix_pr6_0.1_32.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_fix_0.25_16.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_fix_pr6_0.1_32.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_orig_d41c744_0.1_32.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_growth_fix_pr6_0.1_32_allwells.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_exact_fix_flagged.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_exact_orig_flagged.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_exact_fix_top25.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_where_worst.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneA/logs/a5_tapcontacts_fix.txt', '/tmp/a56fix/laneA (container work dir: Magic .ext/.spice for orig and fix in mag_*, magflat_*, magu_*, maguf_*; netgen outputs in lvs/)']
+====================================================================================================
+LANE: B - design-rule checks with the open-PDK GF180MCU KLayout deck (run_drc.py, variant D, deep mode, 3 threads, connectivity on, PDK ciel 7b70722e, klayout 0.30.8)
+
+[B1a] pass=True  Main deck on the bare SRAM, original (sram256_orig_d41c744.gds, top gf180mcu_ocd_ip_sram__sram256x8m8wm1)
+   EXPECTED: 0 items (clean)
+   ACTUAL:   0 items in all 660 categories; 108 s, 574 MB; 598 rules executed incl. NW.1a..NW.6, DF.4c/4d/13/14/16/17
+   EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/B1_macro_drc.txt ; logs/evidence/b1_orig/
+
+[B1b] pass=True  Main deck on the bare SRAM with PR #6 (sram256_fix_pr6.gds)
+   EXPECTED: 0 items, the same as the original
+   ACTUAL:   0 items in all 660 categories; 110 s, 583 MB
+   EVIDENCE: logs/B1_macro_drc.txt ; logs/evidence/b1_fix/
+
+[B1c] pass=True  Per-rule delta on the macro (fix minus original)
+   EXPECTED: 0 in every category
+   ACTUAL:   0 in all 660 categories, no category found in only one report; the deck log shows N-well polygons 6589 -> 6591 (+2), so the fix was read
+   EVIDENCE: logs/evidence/b1_counts.txt, b1_counts.json
+
+[B1d] pass=True  NW.* items (width / space / enclosure, plus nwell_OFFGRID and nwell_angle) near the added rectangles
+   EXPECTED: none
+   ACTUAL:   0 NW.* items anywhere in either macro run
+   EVIDENCE: logs/evidence/b1_counts.txt
+
+[NC] pass=True  Negative control: the same deck on a copy of the fixed macro with each PR #6 rectangle 0.3 um shorter, leaving a 0.3 um gap on the same net to the tap finger
+   EXPECTED: NW.2a_LV > 0 (minimum 0.6 um), all of it inside the two gaps; nothing else
+   ACTUAL:   18 NW.2a_LV items, all at SRAM-local y 38.109..38.411 or 40.004..40.306 and x 122.024..145.466; every other category 0
+   EVIDENCE: logs/NC_negative_control.txt ; logs/evidence/nc_counts.txt ; logs/evidence/nc_mut_gap03/
+
+[B2a] pass=True  Main deck on the A56 block, main (a56_main.gds, top dla_engine_chip)
+   EXPECTED: 0 items (signed off clean with this deck: 660 categories, 0 items)
+   ACTUAL:   0 items in all 660 categories; 1071 s (17:51), 2.31 GB. This reproduces the signoff/A56_modeb_esd_cellfix record
+   EVIDENCE: logs/B2_block_drc.txt ; logs/evidence/b2_main/
+
+[B2b] pass=True  Main deck on the A56 block, patched (a56_patched.gds)
+   EXPECTED: 0 items, the same as main
+   ACTUAL:   0 items in all 660 categories; 1013 s (16:53), 2.25 GB
+   EVIDENCE: logs/B2_block_drc.txt ; logs/evidence/b2_patched/
+
+[B2c] pass=True  Per-rule delta on the block (patched minus main)
+   EXPECTED: 0 in every category
+   ACTUAL:   0 in all 660 categories; N-well polygons 140803 -> 140819 (+16 = 8 SRAM instances x 2 rectangles), so the fix is present in all 8 SRAMs
+   EVIDENCE: logs/evidence/b2_counts.txt, b2_counts.json
+
+[B2d] pass=True  New block items with coordinates, and whether they fall inside an SRAM footprint
+   EXPECTED: none to list
+   ACTUAL:   none (the delta is zero)
+   EVIDENCE: logs/evidence/b2_counts.txt
+
+[B2e] pass=True  45-minute cap per full-block run (otherwise clip to the 8 SRAM footprints + 10 um)
+   EXPECTED: under 45 min, so the full block is covered
+   ACTUAL:   17:51 and 16:53. The full block was covered and no clipping was needed
+   EVIDENCE: logs/evidence/b2_main/run_meta.txt, b2_patched/run_meta.txt
+
+[B3a] pass=True  NW.1a_LV/MV width >= 0.86 um; NW.1b resistor width
+   EXPECTED: not violated
+   ACTUAL:   The rectangles are 1.385 and 1.335 um tall and merge with the fingers into one solid block. In a 3 um window there is no N-well narrower than 0.86 before or after. No res_mk or DUALGATE nearby. The deck gives 0
+   EVIDENCE: logs/B3_nwell_rules.txt ; logs/evidence/geom_macro.txt, geom_block.txt
+
+[B3b] pass=True  NW.2a_LV (same net, >= 0.6 um) and NW.2b_LV (different net, >= 1.4 um) spacing
+   EXPECTED: not violated
+   ACTUAL:   The rectangles exactly fill the two same-net gaps (1.38/1.385 and 1.335 um). Their ends are flush with existing well (x=122.025 closed end, x=145.07 finger ends). Spaces/notches < 1.4 um in the window: 3 before (all legal under NW.2a), 0 after. The nearest other N-well is 2.77 um away, and the closest approach (2.375 um, at the tap finger) is unchanged. The deck gives 0
+   EVIDENCE: logs/B3_nwell_rules.txt ; logs/evidence/geom_*.txt, comp_near_macro.txt
+
+[B3c] pass=True  Overlap or space with DNWELL / LVPWELL / DUALGATE (NW.3, NW.4, NW.5, NW.6, LPW.12, DV.9)
+   EXPECTED: not violated
+   ACTUAL:   No DNWELL anywhere in the macro or the block. No LVPWELL, DUALGATE, sramcore, v5_xtor, ymtp_mk, res_mk, NAT or guard-ring marker within 1 um of the rectangles, at all 8 placements. The deck gives 0
+   EVIDENCE: logs/B3_nwell_rules.txt ; logs/evidence/geom_block.txt
+
+[B3d] pass=True  COMP-to-N-well rules: DF.16_LV (NCOMP in P-substrate >= 0.43), DF.17_LV, DF.4c/4d (enclosure), DF.13/14 (tap reach)
+   EXPECTED: not violated
+   ACTUAL:   No COMP under the rectangles. No NCOMP outside N-well within 3 um. Nearest substrate PCOMP is 2.437 um away. PMOS enclosure was exactly 0.43 um at the gap-side edges and can now only grow; N-tap enclosure is 0.515 um and grows. The PMOS-to-tap path inside the well drops from about 25 um to about 2.3 um. The deck gives 0
+   EVIDENCE: logs/B3_nwell_rules.txt ; logs/evidence/comp_near_macro.txt
+
+[B3e] pass=True  Implant rules keyed to the N-well edge (NP.3c/5d/11, PP.3c/5d/11, with 0.429 um bands)
+   EXPECTED: no COMP changes class
+   ACTUAL:   The only new boundary is the two end pieces at x=145.07. The nearest COMP corners are 0.526 um (N-tap) and >= 0.605 um (PCOMP) from them, so outside the band. No class changes. The deck gives 0
+   EVIDENCE: logs/B3_nwell_rules.txt
+
+[B3f] pass=True  nwell_OFFGRID / nwell_angle
+   EXPECTED: vertices on the 0.005 um grid, 90-degree edges only
+   ACTUAL:   Plain rectangles, all vertices on the grid in the cell and at all 8 A56 offsets. The deck gives 0
+   EVIDENCE: logs/B3_nwell_rules.txt
+
+FINDINGS: The open-PDK KLayout deck finds no problem with PR #6, either in the bare SRAM or in A56.
+
+B1 (bare SRAM, original vs PR #6): 0 items in all 660 categories in both runs, so the delta is 0. No NW.* item anywhere. The deck's polygon count rose by exactly 2 (6589 to 6591), so the fixed GDS was really read. A 0 could also mean the check never looked at that spot, so I ran a control: the same run on a copy where each rectangle is 0.3 um shorter gives 18 NW.2a_LV items, all inside the two gaps. The N-well spacing check is live exactly there, so the real 0 is a genuine pass.
+
+B2 (A56 block): main gives 0 items in 660 categories in 17:51, matching the signed-off record. Patched gives 0 items in 660 categories in 16:53. The delta is 0, so there are no new items to locate. The N-well count rose by 16 (140803 to 140819), which is 8 SRAMs times 2 rectangles. Both runs were well under the 45-minute cap, so the whole block was checked and no clipping was needed.
+
+B3 (which N-well rules the rectangles could touch):
+- The rectangles (1.385 and 1.335 um tall, 23.045 um wide) exactly fill the two same-net gaps of 1.38 and 1.335 um between the PMOS fingers and the tap finger.
+- In SRAM-local um they sit at (122.025,37.025)-(145.07,38.41) and (122.025,40.005)-(145.07,41.34). In A56 the first one starts at x0 = 311.925, 668.225, 1024.525 or 1380.825 and y0 = 240.515 or 551.805; the second sits 2.98 um higher.
+- Both ends are flush with existing well, so the only new boundary is two short end pieces at x=145.07. No narrow part and no new space are created.
+- The nearest other N-well is 2.77 um away; the closest approach between wells (2.375 um, at the tap finger) does not change.
+- There is no DNWELL anywhere in the macro or the block. No LVPWELL, DUALGATE or marker layer lies within 1 um.
+- No COMP lies under the rectangles, and no NCOMP outside N-well lies within 3 um. The nearest substrate tap is 2.437 um away.
+- PMOS enclosure was exactly 0.43 um at the edges facing the gaps and now only grows. No COMP changes its classification under the implant rules that depend on distance to the well edge.
+- The geometry is the same at all 8 A56 placements.
+
+Limits:
+- This deck has no LU.* rule, so it cannot confirm the LU.4c fix itself. Its nearest relative, DF.13_LV (tap within 20 um), was 0 before and after.
+- The antenna and density decks were not run. They were not requested, and the fix adds no metal or poly.
+PROBLEMS: 1. My first launch of the control run and the patched-block run used `bash -c` instead of `bash -lc`, so klayout was not on PATH and both failed within a second without producing results. I deleted those two empty run folders and reran both from a login shell; the results above come from the reruns. run_deck.sh now refuses to start without klayout on PATH and returns the real exit code. The B1 runs and the main-block run used the earlier version of the script, which differs only by those two lines.
+2. The klayout program in the container is 0.30.8, not 0.30.6; its Python module is 0.30.6 and was only used for counting and geometry.
+3. Nothing was blocked. Total disk use is about 5 MB in the container and 0.8 MB on the host. Nothing in the git repo was touched.
+ARTIFACTS: ['/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/SUMMARY.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/B1_macro_drc.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/B2_block_drc.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/B3_nwell_rules.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/NC_negative_control.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/logs/evidence/', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/scripts/run_deck.sh', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/scripts/count_lyrdb.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/scripts/geom_context.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/scripts/comp_near.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneB/scripts/make_mutant.py', 'container: /tmp/a56fix/laneB/{b1_orig,b1_fix,b2_main,b2_patched,nc_mut_gap03,mut}']
+====================================================================================================
+LANE: C - is the patched A56 GDS exactly the layout of record plus the fixed SRAM, and nothing else? Host lane dir /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC (scripts/, logs/); container dir /tmp/a56fix/laneC
+
+[C0] pass=True  Supporting check: byte-level relation between a56_main.gds and a56_patched.gds (pure Python, no KLayout)
+   EXPECTED: patched = main plus one inserted block that holds only the 2 PR #6 NWELL boundaries, inside ypredec1_3v256x8m81
+   ACTUAL:   patched (26,617,888 B) = main[:1918918] + 128 B + main[1918918:], checked byte for byte. The insertion offset is the ENDSTR of ypredec1_3v256x8m81, the only structure with that name. The block holds exactly 2 BOUNDARY elements on 21/0, both plain rectangles: (20.2,19.605)-(43.245,20.99) and (20.2,22.585)-(43.245,23.92). Every other byte is identical, including headers and time stamps.
+   EVIDENCE: logs/c0_bytes_main_vs_patched.txt; scripts/c0_bytes.py
+
+[C1] pass=True  Flattened XOR of main vs patched over every layer, top cell dla_engine_chip (strmxor, 200 um tiles, 3 threads, -l missing layer = empty, -m heal), then an exact comparison with the expected shapes
+   EXPECTED: Only NWELL 21/0 differs, as exactly 16 rectangles (2 per SRAM x 8 instances), each at the instance offset plus the macro-local position; nothing else anywhere
+   ACTUAL:   Both files have the same 28 layers, and only 21/0 differs. There are 16 pieces, 2 inside each of the 8 SRAM footprints. In every instance they sit at SRAM-local (122.025,37.025)-(145.07,38.41) and (122.025,40.005)-(145.07,41.34), which is the ypredec1 origin (101.825,17.42) under control_3v256x8_3v256x8m81 plus the PR #6 rectangles. Nuance: 8 pieces (the upper rectangle) are full rectangles. The other 8 are the lower rectangle minus a 5 nm x 22.925 um sliver (ypredec1-local (20.2,19.605)-(43.125,19.61)) that the existing N-well finger already covers, because the XOR compares merged layers. The XOR equals (16 PR #6 rectangles minus the pre-existing N-well) exactly at dbu level. No difference on any other layer. Run time 50 s, 186 MB.
+   EVIDENCE: logs/c1_strmxor_raw.txt; logs/c1_xor_analysis.txt; logs/c1_xor_main_vs_patched.gds; scripts/c1_run_strmxor.sh; scripts/c1_xor_analyze.py
+
+[C2a] pass=True  Cell by cell: the 590 cells of the fixed upstream SRAM (sram256_fix_pr6.gds) vs the same-named cells in a56_patched.gds. Compared: own shapes per layer as merged regions, texts, and child placements (cell name + integer transformation, arrays expanded)
+   EXPECTED: 590/590 identical
+   ACTUAL:   590 identical, 0 differing, 0 missing. No representation-only differences either (arrays, shape types, text presentation) at KLayout level.
+   EVIDENCE: logs/c2_fix_pr6_vs_a56_patched.txt; scripts/c2_cellcmp.py
+
+[C2b] pass=True  Cell by cell: the 590 cells of the original upstream SRAM (sram256_orig_d41c744.gds) vs a56_main.gds
+   EXPECTED: 590/590 identical
+   ACTUAL:   590 identical, 0 differing, 0 missing
+   EVIDENCE: logs/c2_sram256_orig_d41c744_vs_a56_main.txt
+
+[C2c] pass=True  Sensitivity controls for the comparator (crossed pairs)
+   EXPECTED: Each crossed pair shows only ypredec1_3v256x8m81 differing, by the 2 PR #6 rectangles
+   ACTUAL:   upstream orig vs upstream fix: 589 identical, and ypredec1 has 21/0 XOR = 2 rectangles, 62.6824 um2. orig vs a56_patched: the same. fix vs a56_main: the same, with the rectangles on the REF side. So the comparator does detect the change.
+   EVIDENCE: logs/c2_ctrl_upstream_orig_vs_fix.txt; logs/c2_ctrl_sram256_orig_d41c744_vs_a56_patched.txt; logs/c2_ctrl_sram256_fix_pr6_vs_a56_main.txt
+
+[C2d] pass=True  Hierarchical comparison of all 742 cells, main vs patched (same comparator)
+   EXPECTED: Only ypredec1_3v256x8m81 differs, by +2 NWELL rectangles
+   ACTUAL:   741 identical. ypredec1 differs by exactly the 2 rectangles, present only in patched.
+   EVIDENCE: logs/c2_hier_a56_main_vs_a56_patched.txt
+
+[C2e] pass=True  Record-level cross-check without KLayout: why the byte encodings of the 590 SRAM structures differ between upstream and A56
+   EXPECTED: Geometry identical, so after normalising the representation all 590 structures should match, for both pairs
+   ACTUAL:   As stored, 0/590 structures are byte-identical. After normalising, 590/590 are identical for both orig vs main and fix vs patched. The differences are: BGNSTR time stamps (all 590); identity STRANS records dropped (4555 -> 2216); polygon vertex order; TEXT MAG of 990 device labels rounded to integer dbu (e.g. 0.11625 -> 0.116 um, 0.058125 -> 0.058 um); 12 AREFs anchored at the other end with a negative pitch (same placements). None of these changes geometry.
+   EVIDENCE: logs/c2b_record_level.txt; logs/c2b_residual.txt; logs/c2b_example_power_a.txt; scripts/c2b_record_level.py; scripts/c2b_residual.py; scripts/c2b_show_struct.py
+
+[C3] pass=True  Submission invariants, main vs patched: top cell, cell count, SRAM hierarchy, PR boundary, top-cell labels, DBU, library name
+   EXPECTED: All identical: top dla_engine_chip, 742 cells, SRAM is one cell placed 8 times, PR boundary 0/0 = one rectangle 0,0-1620,1110, same pin labels, same DBU and LIBNAME
+   ACTUAL:   All identical. Top cell dla_engine_chip, the only top cell. 742 cells, no duplicate structure names, one ypredec1. The SRAM is one cell (246 direct children, 589 called cells), placed 8 times, only in the top cell, R0 at x 189.9/546.2/902.5/1258.8 and y 203.49/514.78; its bbox lower-left equals the origin. PR boundary 0/0 in the top cell is one shape (0,0;1620,1110). The 83 top-cell labels on 36/10 match in string, position, orientation and size. The 250,415 top-cell instances are identical. DBU is 0.001 um, LIBNAME is LIB, and the BGNLIB stamps (2026-12-15 05:17:10) match.
+   EVIDENCE: logs/c3_invariants.txt; scripts/c3_invariants.py
+
+[C3b] pass=True  Provenance: is a56_main.gds the layout of record on GitHub main? (read-only git query)
+   EXPECTED: sha256 equal to origin/main:gds/dla_engine_chip.gds
+   ACTUAL:   Equal (ad394f2e...) at origin/main e3d42c7 and at worktree HEAD 8c571bf. The file last changed in 250a7f6 (2026-12-15, run acv_mb_esd5ca).
+   EVIDENCE: logs/provenance_a56_main.txt; logs/inputs_sha256.txt
+
+[C4a] pass=True  Latch-up emulation lucheck2.py (unmodified, sha256 a0b73cce) on the WHOLE block a56_main.gds, cell dla_engine_chip, no clipping
+   EXPECTED: 112 edges = 14 in each of the 8 SRAM instances, none outside the SRAMs
+   ACTUAL:   112 edges, 14 in each of the 8 SRAM footprints. For every instance, the SRAM-local edge set equals the 14 edges of the bare unfixed macro. 0 edges outside the SRAMs: nothing in the std-cell area, lvds_rx_x3 or the 6 a56_sec_esd cells. Run time 220 s, 254 MB, single thread.
+   EVIDENCE: logs/c4_full_block_main_lucheck2_raw.txt; logs/c4_full_block_main_binned.txt; scripts/c4_run_full.sh; scripts/c4_bin.py; scripts/lucheck2_as_used.py
+
+[C4b] pass=True  lucheck2.py on the WHOLE block a56_patched.gds, cell dla_engine_chip
+   EXPECTED: 0 edges
+   ACTUAL:   0 edges in total (0 in the SRAMs, 0 outside), which matches the bare fixed macro. Run time 208 s.
+   EVIDENCE: logs/c4_full_block_patched_lucheck2_raw.txt; logs/c4_full_block_patched_binned.txt
+
+[C4c] pass=True  Baseline: lucheck2.py on the bare upstream macros, rerun in this lane as the reference for C4a/C4b
+   EXPECTED: orig 14 edges, fix 0
+   ACTUAL:   orig 14 edges (SRAM-local x 134.715..144.64, y 33.955..44.46); fix 0. About 10 s each.
+   EVIDENCE: logs/c4_bare_macro_lucheck2.txt
+
+FINDINGS: Lane C verdict: PASS. a56_patched.gds is the layout of record (a56_main.gds, which is byte-identical to origin/main:gds/dla_engine_chip.gds at e3d42c7) plus exactly the PR #6 change, and nothing else. Four independent methods agree:
+(1) Bytes (C0): patched = main + 128 bytes inserted at the ENDSTR of ypredec1_3v256x8m81. Those bytes are 2 BOUNDARY elements on 21/0, both plain rectangles.
+(2) Flat XOR over all 28 layers (C1): only 21/0 differs. It shows 16 pieces, 2 per SRAM x 8, at SRAM-local (122.025,37.025)-(145.07,38.41) and (122.025,40.005)-(145.07,41.34). That is the ypredec1 origin (101.825,17.42) plus the PR #6 rectangles, and the XOR equals the expected shapes exactly at dbu level.
+(3) Cell by cell (C2): the 590 fixed-upstream cells are identical to A56-patched, and the 590 original-upstream cells are identical to A56-main. Crossed controls show only ypredec1 with the 2 rectangles, so the comparator is sensitive. Across all 742 cells, main vs patched differs only in ypredec1 (+2 rectangles).
+(4) Invariants (C3): top cell, 742 cells, SRAM = one cell placed 8 times (R0, hierarchy kept), PR boundary (0,0;1620,1110), 83 top labels, 250,415 top instances, DBU 0.001, LIBNAME LIB and time stamps are all identical.
+A record-level check without KLayout (C2e) explains why upstream and A56 SRAM bytes differ: time stamps, dropped identity STRANS, polygon vertex order, label MAG rounded to integer dbu, and 12 re-anchored AREFs. After normalising these, all 590 structures match.
+Latch-up on the whole block, no clipping (C4): main = 112 edges, 14 per SRAM instance, with SRAM-local sets identical to the bare macro and 0 outside the SRAMs. Patched = 0. About 3.5 min and 254 MB per run.
+PROBLEMS: Nothing blocks. Points for the reviewer:
+(a) C1 expected "16 rectangles". Actually 8 pieces are full rectangles and 8 are the lower PR #6 rectangle minus a 5 nm sliver, ypredec1-local (20.2,19.605)-(43.125,19.61). The rectangle overlaps the existing PMOS N-well finger by 5 nm, and an XOR of merged layers cancels the overlap. The drawn elements are plain rectangles (C0). The upper rectangle (22.585-23.92) only abuts existing wells.
+(b) KLayout stores label size in integer dbu. So the KLayout comparisons (C2a-d) cannot see that 990 SRAM device labels were already rewritten from MAG 0.11625 to 0.116 um, and from 0.058125 to 0.058 um, when the flow built the layout of record. This is presentation only, the same in main and patched, and it was found by the record-level check (C2e).
+(c) Cosmetic: the parent's host helper scripts/gdsrec.py has GDS record names off by one for 0x2B-0x30. Its table says 0x2C PROPATTR, 0x2D PROPVALUE, 0x2E BOX, 0x2F BOXTYPE, 0x30 PLEX; the GDSII spec has 0x2B PROPATTR, 0x2C PROPVALUE, 0x2D BOX, 0x2E BOXTYPE, 0x2F PLEX. Only the printed labels are affected. Its comparison logic and patch_nwell.py (which checks LAYER 0x0D / DATATYPE 0x0E) are correct. I fixed the same slip in my own scripts.
+(d) lucheck2 is an emulation, not Calibre. The 16-gon growth reaches 14.71 to 15 um, so it can only over-flag. In-well paths are approximated in 0.25 um steps. Its agreement with Calibre (14 edges per SRAM, nothing else in A56) is consistent, but it is not a sign-off.
+The lane changed nothing in the repo or in /foss/pdks. Disk use is 192 KB on the host and 64 KB in the container.
+ARTIFACTS: ['/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c0_bytes.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c1_run_strmxor.sh', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c1_xor_analyze.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c2_cellcmp.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c2b_record_level.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c2b_residual.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c2b_show_struct.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c3_invariants.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c4_run_full.sh', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/c4_bin.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/scripts/lucheck2_as_used.py', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/inputs_sha256.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/provenance_a56_main.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c0_bytes_main_vs_patched.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c1_strmxor_raw.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c1_xor_analysis.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c1_xor_main_vs_patched.gds', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2_fix_pr6_vs_a56_patched.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2_sram256_orig_d41c744_vs_a56_main.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2_ctrl_upstream_orig_vs_fix.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2_ctrl_sram256_orig_d41c744_vs_a56_patched.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2_ctrl_sram256_fix_pr6_vs_a56_main.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2_hier_a56_main_vs_a56_patched.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2b_record_level.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2b_residual.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c2b_example_power_a.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c3_invariants.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c4_bare_macro_lucheck2.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c4_full_block_main_lucheck2_raw.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c4_full_block_main_binned.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c4_full_block_patched_lucheck2_raw.txt', '/home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/laneC/logs/c4_full_block_patched_binned.txt']
+====================================================================================================
+CHALLENGE
+
+* refuted=False  CLAIM: 1. PR #6 removes all of A56's LU.4c_LV markers (the 14 Calibre edges disappear in all 8 instances) with margin, so Calibre's own algorithm would also pass.
+  REASONING: Not refuted. The fix only works if Calibre counts the horizontal N+ strip as a tap. Lanes A and C assumed this without testing it, so I tested it with my own method (a raster in-well distance search, not lucheck2 and not a visibility graph). On the original macro, counting the strip reproduces Calibre's 14 edges exactly: 10 identical, 4 starting 0.12-0.24 um further west, nothing extra. Ignoring the strip predicts 22 edges, 8 of which Calibre did not report. So Calibre counts the strip. That matters: if the strip were ignored, the fix would change nothing (22 edges before and after).
+
+Fixed macro, counting the strip: 0 edges. Max in-well distance for all 8 PMOS rows is 4.99 um, so the margin is at least 10 um. Even a Manhattan (L1) metric stays under 4.99 x 1.414 = 7.1 um.
+
+I bracketed Calibre's possible growth methods on all N-wells, without the 1 um NW-to-NCOMP filter. L1 diamond steps are the strictest possible; L-infinity square steps are Calibre's default SIZE.
+- Macro: original 20 / 14 pieces, all in this one well. The L-infinity set is exactly Calibre's 14 edges. Fixed: 0 / 0.
+- Whole A56 block: main 160 / 112 (= 8 x 20 and 8 x 14, all inside SRAM footprints, so the detector works). Patched: 0 / 0.
+
+Context: in A56, no shapes from outside the SRAM sit near any of the 8 placements on well, diffusion, poly, contact or Metal1 layers. In the organizers' v8-8 chip only metal and metal fill sit there.
+
+Caveat: this is an emulation. The final proof is the organizers' Calibre re-run.
+  EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x1_geodesic.txt ; .../challenge/logs/x10_metric_bracket.txt ; .../challenge/logs/x10_block_main_vs_patched.txt ; .../challenge/logs/x6_context.txt ; .../challenge/logs/x9_chip_fill_v8-8.txt
+
+* refuted=False  CLAIM: 2. The change is N-well only, adds no device, merges no separate wells, and is LVS-neutral.
+  REASONING: Not refuted.
+- XOR of all 17 layers: only 21/0 differs. Two pieces are added (62.56778 um2) and nothing is removed.
+- No COMP lies under the added well.
+- The island areas add up exactly: 402.2092 + 62.5678 = 464.7770 um2. So only the one existing island grows and no other well is merged into it. It holds 4 N-taps and 14 PCOMP before and after.
+- My own Magic flat extraction gives identical netlist bodies for original and fix: 7198 pfet + 11107 nfet, every pfet bulk on VDD.
+
+Caveats:
+- The organizers' own LVS (extra_be_checks with their lvs_config.json) was not re-run on a56_patched. The project memory says running their scripts needs the owner's explicit approval.
+- Lane A's port-order change in ypredec1_xax8 does not affect netgen, which matches pins by name.
+  EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x3_psub_and_xor.txt ; .../challenge/logs/x0_probe.txt ; .../challenge/logs/x7_magic_flat.txt
+
+* refuted=False  CLAIM: 3. The added N-well breaks no other GF180 rule, including Calibre-only ones (P-substrate-side LU rules, NW spacing to other potentials, DNWELL/LVPWELL/DUALGATE).
+  REASONING: Not refuted. I took the LU rules from GF180 DRM section 14.3.1.
+- **Dead ends:** the two filled gaps were closed pockets. They opened to the substrate only at x=145.07 (1.385 + 1.335 um) and held no COMP.
+- **P-substrate side (LU.3):** P-tap to NCOMP distances measured outside the N-well do not change: 0 of 205,783 raster cells changed, max 8.547 um before and after.
+- **Rule bands:** the new well is at least 3.53 um from any NCOMP outside N-well, beyond the 2.0 um threshold. So no PCOMP or NCOMP changes between the LU.4a/b/c or LU.3 bands. The island's NW-to-NCOMP pairs under 2 um are 11 before and after (min 0.49 um).
+- **Spacing:** the nearest other N-well is 2.77 um away (NW.2b needs 1.4); the nearest P-tap is 2.437 um away.
+- **Other layers:** no DNWELL, LVPWELL, DUALGATE or NAT within 5 um, so LU.1, LU.2 and LU.5 do not apply. LVPWELL does exist elsewhere in the macro (2618 shapes), but nowhere near.
+- **Open deck:** my re-run on the fixed macro gives 660 categories, 0 items, N-well polygons 6591 (+2).
+- **Chip fill:** in the v8-8 chip no fill or other diffusion/poly lies over the gaps at any of the 8 placements.
+  EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x3_psub_and_xor.txt ; .../challenge/logs/x8_drc_fix_macro.txt ; .../challenge/logs/x9_chip_fill_v8-8.txt ; https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_3_1.html
+
+* refuted=False  CLAIM: 4. a56_patched.gds is exactly a56_main.gds plus the PR #6 change (16 rectangles), with the submission invariants intact.
+  REASONING: Not refuted. I checked with my own GDS record walk, without the shared gdsrec.py.
+- patched = main + 128 bytes inserted at record boundary 1918918, right before the ENDSTR of the only ypredec1_3v256x8m81 structure.
+- The 128 bytes are 2 BOUNDARY records on 21/0, with exactly the PR #6 rectangles.
+- They are byte-identical to what PR #6 inserts into upstream. The upstream fix is itself d41c744 + the same 128 bytes.
+- Every other byte is identical, so hierarchy, top cell, PR boundary, labels, cell names and timestamps cannot have changed.
+- main equals the repo's gds/dla_engine_chip.gds (ad394f2e).
+
+Wording nit: '16 rectangles' means 2 boundaries in one shared cell, seen 16 times when flattened. In a merged XOR, 8 of them show as notched polygons because of a 5 nm overlap with the existing well.
+  EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x5_bytes.txt ; .../challenge/logs/x6_context.txt
+
+* refuted=True  CLAIM: 5. Nothing else in A56 needs changing for this issue (no other cell has the same pattern; A56 uses only the 256x8 SRAM).
+  REASONING: Partly refuted. The layout half holds:
+- The only SRAM size in A56 is 3v256x8m81: one SRAM cell placed 8 times at R0.
+- The strictest scan (L1 steps, all wells, whole block) finds only the 8 copies of this one island (160 = 8 x 20), and 0 after the patch. Calibre also flagged nothing else.
+
+But 'nothing else needs changing' is false for the repo:
+- The repo's SRAM views are still the unfixed d41c744 versions: gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.gds (blob 9b62e93f) and magic/ypredec1_3v256x8m81.mag (no new rect lines).
+- That GDS is what librelane/config_acv.yaml:58 and config_acv_lvds.yaml:115 stream into the layout. Patching only gds/dla_engine_chip.gds leaves the repo inconsistent, and any re-harden or re-stream silently brings the LU.4c error back.
+- The records also need updating: the 12-19 'SRAM byte-identical to upstream d41c744' statement, the 12-19 README's 'Not done' option, and the sign-off record tied to GDS sha ad394f2e.
+  EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x12_repo_consistency.txt ; .../challenge/logs/x6_context.txt ; .../challenge/logs/x10_block_main_vs_patched.txt
+
+NEW CONCERNS:
+- [major] The repo's own SRAM files (macro GDS and ypredec1 .mag) are still unfixed, and they are the LibreLane flow's input. If only gds/dla_engine_chip.gds is patched, the next re-harden or re-stream reverts the fix without warning. Replace the macro GDS with the PR #6 bytes (d41c744 + 128 B), add the 2 rect lines to the .mag, and re-run the rule checker.
+    EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x12_repo_consistency.txt
+- [major] The SRAM is organizer common IP. Mitch Bailey's 2026-12-16 rule says IP must come from a common area, not individual repos, and PR #6 is still open and unmerged. Until it merges and the organizers update $IP_ROOT, A56 would carry a locally modified IP that matches no upstream commit. In v8-8 the chip uses A56's own renamed copy (A56__gf180mcu_ocd_ip_sram__sram256x8m8wm1), so today the patch would reach the chip. If the organizers ever swap in the common-area GDS, the unfixed version returns. Tell the organizers in #213/#214 before pushing; the 12-19 record said to do this only if they ask.
+    EVIDENCE: /home/mpa216/Desktop/APIC_Return/Integration/Screenshot from 2026-12-19 10-28-14.png ; /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x9_chip_fill_v8-8.txt ; .../challenge/logs/x11_upstream_pr6_api.txt
+- [minor] The sign-off tools were not run on a56_patched. The organizers' LVS (extra_be_checks with their lvs_config.json) needs the owner's explicit approval, and the final proof that the LU.4c markers are gone is the organizers' Calibre re-run. The evidence that both pass is strong (Magic flat netlists identical; all emulations give 0), but it is not sign-off. The sign-off record also has to move from GDS sha ad394f2e to f2af101d.
+    EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x7_magic_flat.txt ; /home/mpa216/.claude/projects/-home-mpa216-Desktop-APIC-Return/memory/organizer_rules_2026_12_01.md
+- [minor] Upstream main moved past d41c744: PR #6's base is f8f374d, which adds commit aaf6874 changing the 256x8 behavioural .v to start memory as X instead of 0. If A56 takes the whole upstream cell directory rather than only the GDS and .mag, the simulation model changes, and RTL or GLS benches that rely on zero start-up could break.
+    EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x11_upstream_pr6_api.txt
+- [info] The fix relies on Calibre counting the horizontal N+ strip as a tap, which the issue thread doubted (kingmohd's comment). This is now resolved: counting the strip matches Calibre's 14 edges exactly, while ignoring it predicts 8 edges Calibre never reported. No lane stated this test, and it should go into the record.
+    EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x1_geodesic.txt
+- [info] Nit: gdsrec.py has wrong GDS record names for 0x2A-0x30: 0x2A is labelled NODE (it is NODETYPE), the next names are shifted by one, and the table has a duplicate 0x2D key. The same file sits untracked in verification/2026-12-20/scripts/ and is meant to be committed as a record. Only the printed labels are affected; fix them before committing.
+    EVIDENCE: /home/mpa216/Desktop/APIC_Return/.claude/worktrees/lvs-config-common-ip/verification/2026-12-20/scripts/gdsrec.py lines 9-10
+- [info] Nit: the 12-19 README and the project memory give the bridge as (121.5,37.03)-(145.07,38.41) and (121.5,40.005)-(145.07,41.34). PR #6's actual rectangles are (122.025,37.025)-(145.07,38.41) and (122.025,40.005)-(145.07,41.34) in SRAM coordinates, which is cell-local (20.2,19.605)-(43.245,20.99) and (20.2,22.585)-(43.245,23.92). Any record that cites the bridge should quote PR #6 exactly.
+    EVIDENCE: /home/mpa216/Desktop/APIC_Return/.claude/worktrees/lvs-config-common-ip/verification/2026-12-19/drc_v8-8/README.md ; .../challenge/logs/x5_bytes.txt
+- [info] Well-proximity side effect: the 8 PMOS rows lose their gap-side N-well edge, which sat at the 0.43 um minimum enclosure, so their threshold voltage shifts slightly towards nominal. This restores the original continuous well that R. T. Edwards described. LVS and Liberty do not see it, and the effect on a column predecoder is negligible.
+    EVIDENCE: /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/logs/x0_probe.txt
+
+OVERALL: Claims 1-4 hold up under independent checks. Claim 5 holds for the layout but fails for the repo.
+
+**Claim 1 (markers gone, with margin).** The key question the lanes skipped is whether Calibre counts the horizontal N+ strip as a tap. My own in-well distance method (a raster search) answers it:
+- Counting the strip reproduces Calibre's 14 edges exactly; ignoring it predicts 8 edges Calibre never reported. So Calibre counts the strip, and the fix works for that reason.
+- In the fixed macro every PMOS row is at most 4.99 um from a tap, so the margin is at least 10 um.
+- I bracketed Calibre's possible growth methods: diamond steps (strictest) and square steps (Calibre's default SIZE). The square-step set on the original macro is exactly Calibre's 14 edges.
+- Whole A56 block, all wells: patched gives 0 with both methods. Main gives 160 and 112 (8 x 20 and 8 x 14), so the check is live.
+
+**Claim 2 (N-well only, LVS-neutral).** Only 21/0 changes, by +62.57 um2, and one existing well grows; no other well is merged in. My own Magic flat extraction gives identical netlists for original and fix.
+
+**Claim 3 (no other rule broken).** The filled gaps were dead-end pockets with no diffusion, so substrate-side tap distances are unchanged (0 of 205,783 cells). The new well is at least 3.53 um from any NCOMP outside the well, so no latch-up rule band changes. The nearest other N-well is 2.77 um away, and no DNWELL, LVPWELL, DUALGATE or NAT lies within 5 um. My re-run of the open DRC deck on the fixed macro gives 0 items in 660 categories.
+
+**Claim 4 (patched = main + PR #6).** My own byte walk shows a 128-byte insertion just before the end of ypredec1. Those bytes are identical to PR #6's own insertion, and every other byte is unchanged. I did not re-run the 17-minute block DRC: the byte proof plus the context check (nothing outside the SRAM near any placement, in A56 or in the v8-8 chip) make it redundant.
+
+**Claim 5 (nothing else to change).** The layout half is true: A56 uses only the 256x8 SRAM, and nothing in the block exceeds 15 um after the patch. But the repo's SRAM GDS and ypredec1 .mag are still the unfixed d41c744 files, and they feed the LibreLane flow, so a re-harden would bring the error back.
+
+**Before integrating:**
+- Update the macro GDS and .mag in the repo too.
+- Coordinate with the organizers. The SRAM is their common IP and PR #6 is still unmerged; today the chip uses A56's own copy, so the patch would reach it.
+- Get owner-approved runs of the organizers' LVS and ask for their Calibre re-run.
+
+Scripts and logs are in /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/wf/challenge/scripts and .../logs; the summary is logs/SUMMARY_challenge.txt. Container work is in /tmp/a56fix/challenge (23 MB). Nothing in the repo or /foss/pdks was touched.

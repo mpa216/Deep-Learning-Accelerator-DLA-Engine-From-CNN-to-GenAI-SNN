@@ -1,0 +1,16 @@
+REF  /tmp/a56fix/a56_main.gds cells 742 dbu 0.001 top cells ['dla_engine_chip']
+TEST /tmp/a56fix/a56_patched.gds cells 742 dbu 0.001 top cells ['dla_engine_chip']
+
+REF cells compared: 742
+  identical in TEST          : 741
+  differing in TEST          : 1
+  missing in TEST            : 0
+  identical but stored differently (arrays/shape types/text presentation): 0
+
+DIFF cell ypredec1_3v256x8m81
+    layer 21/0: XOR 2 piece(s), area 62.682400 um2; only-in-TEST 2 piece(s), only-in-REF 0 piece(s)
+         only in TEST: (20.2,19.605;20.2,20.99;43.245,20.99;43.245,19.605)
+         only in TEST: (20.2,22.585;20.2,23.92;43.245,23.92;43.245,22.585)
+Command exited with non-zero status 1
+wall 9.67 s, maxrss 315324 kB
+exit 1

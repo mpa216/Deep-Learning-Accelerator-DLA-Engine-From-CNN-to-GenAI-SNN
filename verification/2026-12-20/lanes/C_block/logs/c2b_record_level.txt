@@ -1,0 +1,22 @@
+### sram256_orig_d41c744 vs a56_main
+UPSTREAM structures 590, A56 structures 742, upstream structures missing in A56: 0
+  element lists identical byte for byte, same order : 0
+  identical elements, different order               : 2
+  identical after dropping ELFLAGS/PLEX/properties   : 0
+  identical after dropping identity STRANS + canonical polygon vertex order: 463
+  different element encodings otherwise              : 125   examples (name, #el upstream, #el A56): [('pmos_5p04310591302055_3v256x8m81', 50, 50), ('nmos_5p04310591302054_3v256x8m81', 27, 27), ('pmos_5p04310591302060_3v256x8m81', 21, 21), ('pmos_5p04310591302061_3v256x8m81', 20, 20), ('nmos_5p04310591302010_3v256x8m81', 13, 13)]
+  BGNSTR time stamps identical: 0 of 590
+record types in these structures, upstream vs A56 (count):
+   STRANS       upstream     4555   A56     2216
+   (record types with equal counts are not listed)
+### sram256_fix_pr6 vs a56_patched
+UPSTREAM structures 590, A56 structures 742, upstream structures missing in A56: 0
+  element lists identical byte for byte, same order : 0
+  identical elements, different order               : 2
+  identical after dropping ELFLAGS/PLEX/properties   : 0
+  identical after dropping identity STRANS + canonical polygon vertex order: 463
+  different element encodings otherwise              : 125   examples (name, #el upstream, #el A56): [('pmos_5p04310591302055_3v256x8m81', 50, 50), ('nmos_5p04310591302054_3v256x8m81', 27, 27), ('pmos_5p04310591302060_3v256x8m81', 21, 21), ('pmos_5p04310591302061_3v256x8m81', 20, 20), ('nmos_5p04310591302010_3v256x8m81', 13, 13)]
+  BGNSTR time stamps identical: 0 of 590
+record types in these structures, upstream vs A56 (count):
+   STRANS       upstream     4555   A56     2216
+   (record types with equal counts are not listed)

@@ -1,0 +1,35 @@
+Adversarial review of the PR #6 N-well fix for A56 (2026-12-20). Every check: EXPECTED | ACTUAL | PASS/FAIL | evidence (logs/)
+Inputs re-hashed: a56_main ad394f2e (= repo gds/dla_engine_chip.gds), a56_patched f2af101d, orig 2cb69608, fix 76a9cf37 (x5_bytes.txt)
+
+X1 tap model vs Calibre (raster h=0.05, 32-direction Dijkstra; not lucheck2, not a visibility graph)    x1_geodesic.txt
+   orig, model T (strip counts as tap): EXPECTED Calibre's 14 edges | ACTUAL 14 pieces, all 14 matched, 0 extra; 10 exact,
+        4 start 0.12-0.24 um further west (raster over-estimates by <=1.3%) | PASS
+   orig, model C (strip ignored, kingmohd's idea): EXPECTED a different edge set if the models are distinguishable |
+        ACTUAL 22 pieces, 8 of them NOT in Calibre's report (PCOMP x128.04-133.2, left edges x=133.76) => Calibre counts the strip | PASS
+   fix, model T: EXPECTED 0, a few um | ACTUAL 0 pieces; max 4.985/4.989 um for all 8 PMOS rows (raster upper bound) | PASS
+   fix, model C: ACTUAL still 22 (fix would NOT help if the strip were ignored) -> the fix's validity rests on the model-T match above
+X10 stencil bracket, ALL N-wells, no NW-NCOMP qualification, 60 x 0.25 um steps                         x10_*.txt
+   macro orig: L1 (strictest) 20 pieces, Linf (Calibre default SIZE) 14 = Calibre's edges; all in this one island
+   macro fix: EXPECTED 0 | ACTUAL L1 0, Linf 0 | PASS
+   A56 block main: EXPECTED 8x | ACTUAL L1 160 = 8x20, Linf 112 = 8x14, all inside SRAM footprints | PASS (detector live)
+   A56 block patched: EXPECTED 0 | ACTUAL L1 0, Linf 0 (54 s, 254 MB) | PASS
+X3 XOR / pockets / neighbours / P-substrate side (LU.3)                                                 x3_psub_and_xor.txt
+   all 17 layers: EXPECTED only 21/0 | ACTUAL only 21/0, +2 pieces, 62.56778 um2, nothing removed | PASS
+   mouth of the filled pockets: EXPECTED dead ends | ACTUAL only the x=145.07 ends (1.385 + 1.335 um); COMP inside 0 | PASS
+   distance from added N-well: NCOMP-outside-NW 3.53 (>= 2.0, LU.3/LU.4 'y' bands unchanged), P-tap 2.437, other N-well 2.77
+        (NW.2b 1.4), LVPWELL/DNWELL/DUALGATE/NAT none within 5 um | PASS
+   island NW->NCOMP pairs < 2.0 um: orig 11 (min 0.490) | fix 11 (min 0.490) | PASS
+   P-sub geodesic P-tap -> NCOMP-outside-NW, window (95,20;170,60): EXPECTED unchanged | ACTUAL 0 of 205,783 cells changed,
+        max 8.547 um both | PASS
+X0 island geometry: orig 402.2092 um2 + 62.56778 = fix 464.7770 um2; 4 N-taps, 14 PCOMP in both | PASS   x0_probe.txt
+X7 Magic flat extraction orig vs fix: EXPECTED identical | ACTUAL identical bodies (sha 208ae7e2..), 7198 pfet + 11107 nfet,
+        all pfet bulks VDD | PASS                                                                         x7_magic_flat.txt
+X8 open KLayout deck on the fixed macro: EXPECTED 0 | ACTUAL 660 categories, 0 items, nwell 6591 polygons (+2) | PASS  x8_drc_fix_macro.txt
+X5 bytes: EXPECTED patched = main + 2 NWELL boundaries in ypredec1 | ACTUAL main + 128 B at record boundary 1918918, right
+        before ypredec1_3v256x8m81's ENDSTR; same 128 B as upstream d41c744 -> PR #6 (also a pure 128 B insertion) | PASS  x5_bytes.txt
+X6 A56 context: only SRAM family 3v256x8m81; 8 placements R0; non-SRAM shapes in island window +5 um on wells/diff/poly/contact/M1:
+        none (only the die PR boundary) at all 8; patched gaps fully N-well at all 8, main at none | PASS  x6_context.txt
+X9 organizers' chip v8-8: 8 placements of A56__gf180mcu_ocd_ip_sram__sram256x8m8wm1 (mirrored); no fill or other well/diff/poly
+        shapes in the island windows (only metal/metal fill) | PASS                                       x9_chip_fill_v8-8.txt
+X11 PR #6 .mag rects = GDS rects; PR base moved to f8f374d (.v init-to-X only) | info                   x11_upstream_pr6_api.txt
+X12 repo: macro GDS + ypredec1 .mag (flow inputs) still unfixed | FAIL for 'nothing else needs changing'   x12_repo_consistency.txt

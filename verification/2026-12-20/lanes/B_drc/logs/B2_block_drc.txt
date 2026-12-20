@@ -1,0 +1,46 @@
+Lane B / B2 - open-PDK KLayout main DRC deck on the A56 block, main vs patched
+=============================================================================
+Date: 2026-12-20 (container apic_headless), runs one at a time
+Deck/command: as in B1 (scripts/run_deck.sh; run_drc.py --variant=D --run_mode=deep --thr=3 --mp=1,
+  no --table; connectivity, offgrid, FEOL, BEOL on), top cell dla_engine_chip;
+  generated main.drc sha256 feaed0acf58bbdfa3f7bd566d860a005b9d8385955f804be9548bae0bf9d8051 (same as B1)
+Inputs
+  A  /tmp/a56fix/a56_main.gds     sha256 ad394f2ee22066a4e6f2dcfeb3c01cd0dda4436eb426ce2e3b455f4865ef83db
+     (= gds/dla_engine_chip.gds of the layout of record)
+  B  /tmp/a56fix/a56_patched.gds  sha256 f2af101d26bac0fa0fe162a3d34814943bf8fb0bc090401a4afae15222a530c1
+
+Run facts
+                         A (main)              B (patched)
+  wall time              1071 s (17:51)        1013 s (16:53)       both well under the 45 min cap -> full
+                                                                    block run, the clipped fallback was not needed
+  peak RSS               2.31 GB               2.25 GB
+  design area            1798200 um2 (1620 x 1110)  same
+  "nwell has N polygons" 140803                140819  (= +16 = 8 SRAM instances x 2 rectangles: the patched
+                                                        GDS was read with the fix in all 8 SRAMs)
+  dnwell / dualgate      0 / 12                0 / 12
+  rules executed         598 "Executing rule" lines in each run
+  run_drc.py verdict     "Klayout DRC run is clean"  "Klayout DRC run is clean"
+
+  check                                expected                                  actual                              pass
+  ------------------------------------------------------------------------------------------------------------------------
+  categories in report                 same in A and B                           A 660, B 660, none only-in-one      PASS
+  items, all categories, A (main)      0 (signed off clean with this deck:       0 (reproduces the record:           PASS
+                                       signoff/A56_modeb_esd_cellfix/             660 categories, 0 items)
+                                       klayout_drc, 660 categories, 0 items)
+  items, all categories, B (patched)   0, = A                                    0                                   PASS
+  per-category delta B - A             0 for every category                      0 for all 660 categories            PASS
+  new items in B (coords, in SRAM?)    none to list                              none (delta is zero)                PASS
+  NW.* / DF.* / NP.* / PP.* near the   0                                         0 everywhere in the block           PASS
+  16 added rectangles (A56 coords:
+  x0 = 311.925 / 668.225 / 1024.525 / 1380.825, y0 = 240.515 / 551.805, see B3)
+
+Evidence
+  logs/evidence/b2_main/{run_meta.txt,run_stdout.log.gz,a56_main_main.lyrdb}
+  logs/evidence/b2_patched/{run_meta.txt,run_stdout.log.gz,a56_patched_main.lyrdb}
+  logs/evidence/b2_counts.txt, b2_counts.json (B vs A), b2_main_counts.json
+  container copies: /tmp/a56fix/laneB/b2_main, /tmp/a56fix/laneB/b2_patched
+
+Verdict B2: PASS - the patched block is as clean as the layout of record under the open-PDK deck
+(0 items in all 660 categories, delta 0). Not covered here: antenna and density tables (not part of
+the requested main run; the fix adds no metal or poly, and N-well has no density rule), and LU.*
+latch-up rules, which this deck does not have.

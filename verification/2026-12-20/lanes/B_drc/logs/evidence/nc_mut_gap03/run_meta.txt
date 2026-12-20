@@ -1,0 +1,9 @@
+START 2026-12-20T04:37:54+01:00
+gds=/tmp/a56fix/laneB/mut/sram256_mut_gap03.gds
+sha256=e3cb395ebfdc079a7d815546d548752c4a6475835f0612898dcd84afeb0e26cb
+topcell=gf180mcu_ocd_ip_sram__sram256x8m8wm1
+klayout_binary=KLayout 0.30.8
+cmd=python3 run_drc.py --path=/tmp/a56fix/laneB/mut/sram256_mut_gap03.gds --variant=D --topcell=gf180mcu_ocd_ip_sram__sram256x8m8wm1 --run_dir=/tmp/a56fix/laneB/nc_mut_gap03 --run_mode=deep --thr=3 --mp=1
+END 2026-12-20T04:39:42+01:00 rc=1 elapsed_s=108
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:47.35
+	Maximum resident set size (kbytes): 592972

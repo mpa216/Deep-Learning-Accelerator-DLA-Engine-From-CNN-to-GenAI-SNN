@@ -130,3 +130,6 @@ Result on 2026-12-19: PASS (`organizer_lvs/dmb_cfg_22e8ccf.txt`).
 d-m-bailey's Calibre run on `SSCS_2026_09.v8-8.gds` lists 14 `LU.4c_LV` (latch-up, N-well tap distance) markers
 for A56. All 14 are inside the common-area OCD SRAM macro, not in A56's own layout, and nothing in A56 needs to
 change: `drc_v8-8/README.md`.
+
+**Update 2026-12-20:** the SRAM fix now exists upstream (pull request #6), and A56's GDS and SRAM copy carry it. The
+GDS sha256 is now `f2af101d…`: [`../2026-12-20/README.md`](../2026-12-20/README.md).

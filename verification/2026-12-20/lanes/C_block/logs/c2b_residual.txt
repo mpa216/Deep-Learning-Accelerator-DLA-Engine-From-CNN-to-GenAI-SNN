@@ -1,0 +1,21 @@
+### sram256_orig_d41c744 vs a56_main
+== pmos_5p04310591302055_3v256x8m81: 2 element(s) only upstream, 2 only A56
+   UP  TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401dc28f5c28f5c3 XY=(-200, 4665) STRING=5300 ENDEL=
+   UP  TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401dc28f5c28f5c3 XY=(480, 4665) STRING=4400 ENDEL=
+   A56 TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401db22d0e560419 XY=(-200, 4665) STRING=5300 ENDEL=
+   A56 TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401db22d0e560419 XY=(480, 4665) STRING=4400 ENDEL=
+
+residual differing elements by element type (both sides): {'TEXT': 1980, 'AREF': 24}
+structures identical after also ignoring TEXT MAG and reducing AREFs to their placements: 590 of 590
+### sram256_fix_pr6 vs a56_patched
+== pmos_5p04310591302055_3v256x8m81: 2 element(s) only upstream, 2 only A56
+   UP  TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401dc28f5c28f5c3 XY=(-200, 4665) STRING=5300 ENDEL=
+   UP  TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401dc28f5c28f5c3 XY=(480, 4665) STRING=4400 ENDEL=
+   A56 TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401db22d0e560419 XY=(-200, 4665) STRING=5300 ENDEL=
+   A56 TEXT= LAYER=0022 TEXTTYPE=0000 PRESENTATION=0005 MAG=401db22d0e560419 XY=(480, 4665) STRING=4400 ENDEL=
+
+residual differing elements by element type (both sides): {'TEXT': 1980, 'AREF': 24}
+structures identical after also ignoring TEXT MAG and reducing AREFs to their placements: 590 of 590
+
+decoded TEXT MAG values (um): upstream 0.11625 -> A56 0.116 ; upstream 0.058125 -> A56 0.058
+AREF Cell_array8x8: upstream origin x=64620 col-vector end x=82060 (pitch +2180 dbu, 8 cols) ; A56 origin x=79880 col-vector end x=62440 (pitch -2180) -> same 8 column positions 64620..79880

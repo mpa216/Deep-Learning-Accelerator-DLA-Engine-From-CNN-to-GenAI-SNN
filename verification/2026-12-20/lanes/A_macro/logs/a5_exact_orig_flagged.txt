@@ -1,0 +1,10 @@
+sram256_orig_d41c744.gds | exact in-well geodesic, window +-30.0 um, boundary sample 0.010 um
+  PCOMP (139.48,33.955;144.64,36.6)            | taps in window 3, reflex nodes 7, samples 1562 | farthest boundary point (np.float64(144.64), np.float64(33.955)): in-well 24.718 um (straight 4.970) -> margin to 15 um: -9.718 | nearest approach 19.355 um (straight 2.325) | 1 s
+        geodesic == straight (no detour) on 0.0% of the samples; max (geodesic - straight) 22.189 um
+  PCOMP (133.76,33.955;138.92,36.6)            | taps in window 4, reflex nodes 7, samples 1562 | farthest boundary point (np.float64(138.92), np.float64(33.955)): in-well 19.068 um (straight 4.970) -> margin to 15 um: -4.068 | nearest approach 13.638 um (straight 2.325) | 1 s
+        geodesic == straight (no detour) on 0.0% of the samples; max (geodesic - straight) 16.470 um
+  PCOMP (139.48,41.77;144.64,44.46)            | taps in window 3, reflex nodes 7, samples 1570 | farthest boundary point (np.float64(144.64), np.float64(44.46)): in-well 24.684 um (straight 4.975) -> margin to 15 um: -9.684 | nearest approach 19.315 um (straight 2.285) | 1 s
+        geodesic == straight (no detour) on 0.0% of the samples; max (geodesic - straight) 22.189 um
+  PCOMP (133.76,41.77;138.92,44.46)            | taps in window 4, reflex nodes 7, samples 1570 | farthest boundary point (np.float64(138.92), np.float64(44.46)): in-well 19.036 um (straight 4.975) -> margin to 15 um: -4.036 | nearest approach 13.598 um (straight 2.285) | 1 s
+        geodesic == straight (no detour) on 0.0% of the samples; max (geodesic - straight) 16.470 um
+orig flagged wall 4.15 s

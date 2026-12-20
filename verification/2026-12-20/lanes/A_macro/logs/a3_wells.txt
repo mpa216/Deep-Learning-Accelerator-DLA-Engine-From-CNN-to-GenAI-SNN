@@ -1,0 +1,17 @@
+orig: merged NWELL islands 95 (NWELL-DNWELL islands 95), N-taps (COMP&NPLUS&NWELL) 505, total NWELL area 24755.6144 um2
+fix: merged NWELL islands 95 (NWELL-DNWELL islands 95), N-taps (COMP&NPLUS&NWELL) 505, total NWELL area 24818.1822 um2
+rect 1 (122.025,37.025;145.07,38.41): orig islands touching it 1; fix islands containing it 1
+     orig island bbox (102.795,33.355;145.465,44.89) area 402.209 um2 | touches rect on 1 separate place(s)
+rect 2 (122.025,40.005;145.07,41.34): orig islands touching it 1; fix islands containing it 1
+     orig island bbox (102.795,33.355;145.465,44.89) area 402.209 um2 | touches rect on 1 separate place(s)
+fix islands holding the 2 added rects: 1
+   fix island bbox (102.795,33.355;145.465,44.89) area 464.777 um2; orig islands inside it: 1 (areas ['402.209'])
+   fix island minus that orig island = 2 polys, area 62.56778 um2 (should equal the added area 62.56778)
+   N-taps in the island: orig 4, fix 4
+islands not touching the rects: orig 94, fix 94; XOR of these sets: 0 polys (0 = identical)
+
+lucheck2-equivalent on orig: 14 violating edge pieces on 4 PCOMP shapes
+   PCOMP (133.76,33.955;138.92,36.6)        | orig: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4 | fix: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4
+   PCOMP (139.48,33.955;144.64,36.6)        | orig: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4 | fix: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4
+   PCOMP (133.76,41.77;138.92,44.46)        | orig: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4 | fix: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4
+   PCOMP (139.48,41.77;144.64,44.46)        | orig: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4 | fix: well bbox (102.795,33.355;145.465,44.89), N-taps in well 4

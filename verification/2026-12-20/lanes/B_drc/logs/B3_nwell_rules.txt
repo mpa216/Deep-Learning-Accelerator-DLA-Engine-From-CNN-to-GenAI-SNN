@@ -1,0 +1,83 @@
+Lane B / B3 - which N-well rules of the open GF180MCU KLayout deck can the PR #6 rectangles touch?
+=================================================================================================
+Deck sources read: /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/
+  nwell.drc, nwell_split.drc, main.drc (derivations, conn_space), layers_def.drc, comp.drc,
+  nplus.drc, pplus.drc, lvpwell.drc, dnwell.drc, dualgate.drc, sram_3p3.drc, geom.drc, nat.drc,
+  ymtp_mk.drc, dummy_comp.drc, dummy_poly2.drc, guard_ring.drc (grep for nwell / ntap / pactive)
+Geometry evidence: scripts/geom_context.py (logs/evidence/geom_macro.txt, geom_block.txt) and
+  scripts/comp_near.py (logs/evidence/comp_near_macro.txt), run on the original vs fixed SRAM and on
+  a56_main vs a56_patched (all 8 placements, identical results).
+
+What is added (cell ypredec1_3v256x8m81, placed once per SRAM at (101.825, 17.420) R0)
+  R1 (20.2,19.605)-(43.245,20.99)   1.385 x 23.045 um   SRAM-local (122.025,37.025)-(145.07,38.41)
+  R2 (20.2,22.585)-(43.245,23.92)   1.335 x 23.045 um   SRAM-local (122.025,40.005)-(145.07,41.34)
+  A56 positions (8 SRAMs, all R0): x0 = 311.925 / 668.225 / 1024.525 / 1380.825, y0 = 240.515 / 551.805
+  (R1 = (x0, y0)-(x0+23.045, y0+1.385); R2 starts 2.98 um higher).
+Local situation before the fix (one merged N-well polygon in a 3 um window):
+  lower PMOS finger, top edge y = 37.03 (37.025 for x 144.95..145.07)
+  tap finger y = 38.41..40.005, x up to 145.465 (N-tap COMP x 122.0..144.965, y 38.925..39.485)
+  upper PMOS finger, bottom edge y = 41.34 (x up to 145.07)
+  the fingers are closed at x = 122.025 (they join to the left of it); gaps 1.38 (1.385) and 1.335 um
+  R1 and R2 fill exactly these two gaps (R1 overlaps the lower finger by 0.005 um); 62.57 of the
+  62.68 um2 drawn is new area. The only new N-well boundary pieces are R1/R2's right ends at
+  x = 145.07 (y 37.025..38.41 and 40.005..41.34); every other edge of R1/R2 lands on existing well.
+
+Neighbourhood facts (same in the bare macro and at all 8 A56 placements)
+  - NWELL in the window after the fix: 0 pieces narrower than 0.86 um, 0 spaces/notches < 0.6 um,
+    0 < 1.4 um. Before: 0 / 0 / 3 (the two same-net gaps, 1.335..1.385 um, legal under NW.2a).
+  - other N-well island nearest the rectangles: x >= 147.84 (2.77 um from R1/R2's right ends; the
+    unchanged tap-finger end at x = 145.465 stays the closest point, 2.375 um).
+  - COMP overlapping R1/R2: none. COMP within 1 um: 8 PCOMP (PMOS S/D) inside the PMOS fingers,
+    0.425-0.43 um away (= their old enclosure by the gap-side well edge, 0.43 um), and the N-tap,
+    0.515 um away. NCOMP outside N-well within 3 um: none. Nearest PCOMP outside N-well: 2.437 um.
+  - DNWELL: 0 polygons in the macro and in the whole A56 block (deck log "dnwell has 0 polygons").
+  - LVPWELL, DUALGATE, sramcore 108/5, v5_xtor, ymtp_mk, res_mk, NAT, ESD, guard_ring_mk: none within
+    1 um of R1/R2 (DUALGATE has 12 polygons and res_mk 108 elsewhere in A56; v5_xtor, ymtp_mk, NAT,
+    dummy COMP/poly: 0 in macro and block).
+  - Field POLY2 (10.7 um2) with poly contacts and Metal1 cross R1/R2: no COMP there, so no gate is
+    created or re-classified (tgate = POLY2 AND COMP); no contact/poly rule refers to N-well.
+  - All vertices on the 0.005 um grid (cell-local and after the 8 A56 offsets); rectangles only.
+
+Rule-by-rule (expected for every line: not violated; "deck" = item count in B1 fixed macro / B2 patched block)
+ rule (deck file)          checks (value)                                why the new rectangles do / do not risk it                                  deck
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+ NW.1a_LV (nwell)          N-well width >= 0.86 (LV well)                R1/R2 are 1.385 / 1.335 um tall and merge with the fingers into one solid    0 / 0
+                                                                         block; no new narrow piece (geometry: 0 widths < 0.86)
+ NW.1a_MV                  same, wells overlapping DUALGATE (0.86)       no DUALGATE near -> not an MV well                                            0 / 0
+ NW.1b_LV/MV               N-well resistor width >= 2 (res_mk)           no res_mk near -> not a resistor                                              0 / 0
+ NW.2a_LV                  same-net N-well space/notch >= 0.6            the only places R1/R2 could create a space are their ends; both ends are      0 / 0
+                           (connectivity on: nets.space props_eq)        flush with existing well (x = 122.025 closed end, x = 145.07 finger ends),
+                                                                         and the two old 1.38/1.335 um notches disappear. Live check: the 0.3 um
+                                                                         mutant gives 18 NW.2a_LV items here (NC_negative_control.txt)
+ NW.2b_LV                  different-net N-well space >= 1.4             R1/R2 join the existing polygon (no new net); nearest other N-well 2.77 um   0 / 0
+                                                                         from them, closest approach (2.375 um, tap finger) unchanged
+ NW.2a_MV / NW.2b_MV       MV variants (0.74 / 1.7)                      no DUALGATE -> N/A                                                            0 / 0
+ NW.3                      N-well to DNWELL >= 3.1                       no DNWELL in macro or block                                                   0 / 0
+ NW.4  and LPW.12          N-well must not overlap LVPWELL (0 um space)  no LVPWELL within 1 um (LVPWELL is only in the bit-cell array)                0 / 0
+ NW.5_LV/MV, NW.6          DNWELL enclosure of N-well / resistor in DN   no DNWELL                                                                     0 / 0
+ nwell_OFFGRID, nwell_angle (geom.drc) 0.005 grid, 45/90 deg only        all vertices on grid, rectangles                                              0 / 0
+ DV.9 (dualgate)           3.3 V and 5/6 V PMOS in the same N-well       the merged well holds only 3.3 V PMOS; no DUALGATE near                       0 / 0
+ DF.16_LV (comp)           NCOMP outside N-well to N-well >= 0.43        no NCOMP outside N-well within 3 um of R1/R2                                  0 / 0
+                           (the "spacing to NCOMP in P-substrate" rule)
+ DF.17_LV                  PCOMP outside N-well to N-well >= 0.12        nearest such PCOMP (substrate tap) is 2.437 um away                           0 / 0
+ DF.4c_LV                  N-well enclosure of PCOMP >= 0.43             PMOS enclosure was exactly 0.43 at the gap-side edges; those edges become     0 / 0
+                                                                         interior, so enclosure only grows (adding well cannot reduce enclosure)
+ DF.4d_LV                  N-well enclosure of NCOMP >= 0.12             N-tap enclosure 0.515 -> larger                                              0 / 0
+ DF.13_LV                  tap reach in-well <= 20 um (grow in N-well)   more well = equal or larger reach; the fix shortens the PMOS-to-tap in-well    0 / 0
+                                                                         path from ~25 um to ~2.3 um
+ DF.14_LV                  substrate-tap reach <= 20 um for NCOMP        no COMP under R1/R2, so no substrate tap or NMOS changes class                0 / 0
+ S.DF.4c_LV, S.DF.16_LV    SRAM-core variants (sramcore 108/5)           no sramcore within 1 um -> the normal DF rules above apply instead            0 / 0
+ NP.3ci/ii, NP.5di/ii,     implant rules keyed to the N-well edge        the fix removes well edges and adds only the two 1.38/1.335 um end pieces at   0 / 0
+ NP.11, PP.3ci/ii,         (bands 0.429 um inside/outside the edge)      x = 145.07. The nearest COMP corners are 0.526 um (N-tap) and >= 0.605 um
+ PP.5di/ii, PP.11          (nplus.drc / pplus.drc)                       (PCOMP) from them, outside the 0.43 um band. So no COMP changes class: the
+                                                                         N-tap was already >= 0.5 um from every well edge, the PMOS PCOMP stay inside
+                                                                         the well, and no COMP lies in the gaps. (Had one moved inward, the
+                                                                         deep-inside values are the smaller ones: PP.3ci 0.08 vs 0.16, NP.5dii 0.02
+                                                                         vs 0.16.)
+ NAT.3/NAT.10, Y.NW.2b,    need NAT / ymtp_mk / guard-ring marker /      none of these layers is present near R1/R2 (0 polygons in macro and block)    0 / 0
+ GR.2, DCF.6a, DPF.6a      dummy COMP / dummy poly
+ (NW.2a/2b in nwell_split.drc are the same checks, run only with --split_deep; the plain run above executes the nwell.drc copy)
+ Not in this deck: LU.* latch-up rules (Calibre-only); antenna (separate deck, not run here; extra N-well area counts as diode area and can only help).
+
+Verdict B3: no N-well rule in this deck is put at risk by the two rectangles; every relevant category is 0 on the
+fixed macro (B1) and on the patched block (B2).

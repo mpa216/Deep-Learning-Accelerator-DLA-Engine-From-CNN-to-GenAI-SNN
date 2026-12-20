@@ -17,6 +17,12 @@ This folder holds the sign-off reports for the layout rebuilt on 2026-12-15 afte
   antenna diode inserted (LibreLane `Odb.InsertECODiodes`), then detailed routing, fill, power weld and the sign-off
   tail of `librelane/lvds/build_acv_lvds_connected.sh`, every step reading the corrected library from `3V3lib/`.
 - **GDS:** `gds/dla_engine_chip.gds`, 26,617,760 bytes, SHA-256 `ad394f2e…83db` (`exported_sha256.txt`).
+  - **2026-12-20:** the GDS on `main` is now this export plus the OCD SRAM N-well latch-up fix: upstream pull request
+    #6, two N-well rectangles inside the SRAM's `ypredec1_3v256x8m81`. It is 26,617,888 bytes, SHA-256 `f2af101d…30c1`.
+  - Nothing the flow reads changed (the SRAM's LEF, Liberty and SPICE), so the reports below still hold. On the new
+    file the open KLayout deck again gives 0 in all 660 categories.
+  - Record: [`verification/2026-12-20/README.md`](../../verification/2026-12-20/README.md).
+    `exported_sha256.txt` keeps the run's own export.
 - **Netlists:** `verilog/dla_engine_chip.nl.v` (`2237d661…`) and `verilog/dla_engine_chip.pnl.v` (`90e7a566…`).
   Against `acv_mb_esd5e` they differ by the ECO diode (`eco_diode_2` on `net202`) and the filler beside it.
 

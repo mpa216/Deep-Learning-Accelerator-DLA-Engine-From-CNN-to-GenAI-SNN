@@ -1,0 +1,22 @@
+A4 LVS neutrality by Magic extraction (Magic 8.3.636, netgen setup /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl), 2026-12-20
+Inputs: orig=/tmp/a56fix/sram256_orig_d41c744.gds (sha256 2cb69608eca8f739...), fix=/tmp/a56fix/sram256_fix_pr6.gds (76a9cf37507569bb...), top gf180mcu_ocd_ip_sram__sram256x8m8wm1
+Reference: ref_sram256.spice = repo gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.spice (sha256 eab1c0860d7f6b3e...)
+
+--- Flow 1: gds read; extract no all; extract all; ext2spice lvs (scripts/a4_extract.tcl, a4_extract_flat.tcl)
+.ext files differing orig vs fix: 1 of 590 (only ypredec1_3v256x8m81.ext: extra N-well merge statements)
+hierarchical netlists: 14 differing lines (port order of ypredec1_xax8_3v256x8m81 and its instance call only); sizes 824926 / 824926 bytes
+netgen orig vs fix (hier): Final result: Circuits match uniquely. | 237 subcircuits match, 0 do-not-match
+flat netlists: orig f67fc955c7f514d5  fix f67fc955c7f514d5  -> BYTE-IDENTICAL; devices 18305 (nfet_03v3 11107, pfet_03v3 7198); pfet bulk nets:  7198 VDD;
+vs reference (Flow 1, without extract unique): fix: Final result: Top level cell failed pin matching.; orig: Final result: Top level cell failed pin matching.; flat fix: Final result: Top level cell failed pin matching.; flat orig: Final result: Top level cell failed pin matching.  [identical failure for orig and fix: Circuit 1 contains 8212 devices, Circuit 2 contains 8292 devices. *** MISMATCH ***]
+
+--- Flow 2 (upstream validate flow): extract unique; extract no all; extract all; ext2spice lvs (scripts/a4_extract_upstream.tcl, a4_extract_upstream_flat.tcl)
+hierarchical netlists: 14 differing lines (same port-order effect)
+netgen orig vs fix (hier): Final result: Circuits match uniquely. | 237 subcircuits match, 0 do-not-match
+flat netlists: orig a42b88e28f1e344d  fix a42b88e28f1e344d  -> BYTE-IDENTICAL; devices 18305
+netgen fix vs reference: Final result: Circuits match uniquely. | top: Circuit 1 contains 9412 devices, Circuit 2 contains 9412 devices. Circuit 1 contains 3642 nets,    Circuit 2 contains 3642 nets. | 23 intermediate do-not-match (resolved by flattening), 4 with port errors
+netgen orig vs reference: Final result: Circuits match uniquely. | top: Circuit 1 contains 9412 devices, Circuit 2 contains 9412 devices. Circuit 1 contains 3642 nets,    Circuit 2 contains 3642 nets. | 23 intermediate do-not-match (resolved by flattening), 4 with port errors
+upstream recorded comp_schem.out (repo validate/): Final result: Circuits match uniquely; top 9412 devices / 3642 nets; pfet 4197->3505 | 3601->3505, nfet 6305->5806 | 5878->5806 (same numbers as ours)
+magflat_orig/orig_flat.spice: devices 18305, distinct nets on device terminals 5970
+magflat_fix/fix_flat.spice: devices 18305, distinct nets on device terminals 5970
+maguf_orig/orig_uf.spice: devices 18305, distinct nets on device terminals 6082
+maguf_fix/fix_uf.spice: devices 18305, distinct nets on device terminals 6082

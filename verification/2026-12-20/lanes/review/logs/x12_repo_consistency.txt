@@ -1,0 +1,14 @@
+x12 - does anything else in the A56 repo carry the unfixed SRAM?  (read-only git queries on worktree HEAD 8c571bf)
+Tracked copies of the 256x8 SRAM layout views:
+  gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.gds   blob 9b62e93f = d41c744 GDS (unfixed)
+  gf180mcu_ocd_ip_sram__sram256x8m8wm1/magic/ypredec1_3v256x8m81.mag             no 'rect 4040 3921 8649 4198' (unfixed)
+LibreLane configs that stream the SRAM GDS from that copy (git show HEAD:...):
+  librelane/config_acv.yaml:58        dir::../gf180mcu_ocd_ip_sram__sram256x8m8wm1/gf180mcu_ocd_ip_sram__sram256x8m8wm1.gds
+  librelane/config_acv_lvds.yaml:115  same path
+EXPECTED (claim 5 'nothing else needs changing'): no other A56 file feeds the SRAM layout.
+ACTUAL: the macro copy above is the flow's input; patching only gds/dla_engine_chip.gds leaves it unfixed, so any re-harden or
+        re-stream-out silently reverts the fix, and the 12-19 'SRAM byte-identical to upstream d41c744' statement / checks change
+        meaning. FAIL for the repo-level reading of claim 5 (layout-level reading holds: see x6, x10).
+Organizer context: Mitch Bailey 2026-12-16 'All standard cells/ip needs to come from a common area and not individual repos'
+  (Integration/Screenshot from 2026-12-19 10-28-14.png). In chip v8-8 the SRAM on the chip is A56's own renamed copy
+  A56__gf180mcu_ocd_ip_sram__sram256x8m8wm1 placed 8x (x9_chip_fill_v8-8.txt), so today A56's GDS copy is what reaches the chip.

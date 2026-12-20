@@ -1,0 +1,21 @@
+REF  /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/gds/a56_main.gds 26617760 bytes sha256 ad394f2ee22066a4e6f2dcfeb3c01cd0dda4436eb426ce2e3b455f4865ef83db
+TEST /home/mpa216/.claude/jobs/4b80b049/tmp/issue59/gds/a56_patched.gds 26617888 bytes sha256 f2af101d26bac0fa0fe162a3d34814943bf8fb0bc090401a4afae15222a530c1
+REF records 2725172 ; database unit = 0.001 um
+common prefix 1918920 bytes; common suffix 24698846 bytes; size difference 128 bytes
+TEST == REF with one contiguous insertion: True
+record boundaries inside the ambiguity window [1918914, 1918920]: [1918914, 1918918]
+record-aligned offsets that reproduce TEST exactly: [1918914, 1918918]
+insertion offset 1918918 (record-aligned, whole elements: True; verified REF[:off] + blob + REF[off:] == TEST)
+record at the insertion offset in REF: ENDSTR, inside structure ypredec1_3v256x8m81
+inserted block, 128 bytes:
+   BOUNDARY
+   LAYER 21
+   DATATYPE 0
+   XY ['(20.200,19.605)', '(20.200,20.990)', '(43.245,20.990)', '(43.245,19.605)', '(20.200,19.605)']  -> axis-aligned rectangle box (20.200,19.605)-(43.245,20.990)
+   ENDEL
+   BOUNDARY
+   LAYER 21
+   DATATYPE 0
+   XY ['(20.200,22.585)', '(20.200,23.920)', '(43.245,23.920)', '(43.245,22.585)', '(20.200,22.585)']  -> axis-aligned rectangle box (20.200,22.585)-(43.245,23.920)
+   ENDEL
+BOUNDARY elements in the inserted block: 2

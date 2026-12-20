@@ -1,0 +1,10 @@
+== x10_block_main.txt
+   L1: PCOMP-in-NW edge pieces with in-well tap reach > 15 um: 160
+   Linf: PCOMP-in-NW edge pieces with in-well tap reach > 15 um: 112
+   54.41 s 254296 KB
+   listed edges (first 40 per stencil): 80 inside an SRAM footprint: 80
+== x10_block_patched.txt
+   L1: PCOMP-in-NW edge pieces with in-well tap reach > 15 um: 0
+   Linf: PCOMP-in-NW edge pieces with in-well tap reach > 15 um: 0
+   53.77 s 254328 KB
+   listed edges (first 40 per stencil): 0 inside an SRAM footprint: 0

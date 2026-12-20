@@ -1,0 +1,32 @@
+layers in MAIN   (28): [(0, 0), (21, 0), (21, 10), (22, 0), (30, 0), (31, 0), (32, 0), (33, 0), (34, 0), (34, 10), (35, 0), (36, 0), (36, 10), (38, 0), (40, 0), (41, 0), (42, 0), (42, 10), (46, 0), (49, 0), (55, 0), (62, 0), (81, 0), (108, 5), (110, 5), (115, 5), (204, 0), (204, 10)]
+layers in PATCHED(28): same list as MAIN: True
+XOR output: top cells ['dla_engine_chip']; layers with shapes: {(21, 0): 16}
+placements of ypredec1_3v256x8m81 under dla_engine_chip: 8
+expected rectangles: 16 (2 per placement); merged 16; overlap with MAIN N-well already there: 8 piece(s), area 0.917000 um2
+XOR 21/0 pieces: 16 ; expected pieces: 16 ; XOR 21/0 == expected (exact, dbu level): True
+XOR on any other layer: none
+
+the 16 XOR pieces (A56 um) with their SRAM instance and local coordinates:
+  SRAM#0 @189.9,203.49 A56 (311.925,240.515;334.97,241.9) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#1 @546.2,203.49 A56 (668.225,240.515;691.27,241.9) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#2 @902.5,203.49 A56 (1024.525,240.515;1047.57,241.9) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#3 @1258.8,203.49 A56 (1380.825,240.515;1403.87,241.9) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#0 @189.9,203.49 A56 (311.925,243.495;334.97,244.83) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#1 @546.2,203.49 A56 (668.225,243.495;691.27,244.83) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#2 @902.5,203.49 A56 (1024.525,243.495;1047.57,244.83) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#3 @1258.8,203.49 A56 (1380.825,243.495;1403.87,244.83) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#4 @189.9,514.78 A56 (311.925,551.805;334.97,553.19) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#5 @546.2,514.78 A56 (668.225,551.805;691.27,553.19) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#6 @902.5,514.78 A56 (1024.525,551.805;1047.57,553.19) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#7 @1258.8,514.78 A56 (1380.825,551.805;1403.87,553.19) | SRAM-local (122.025,37.025;145.07,38.41) | ypredec1-local (20.2,19.605;43.245,20.99) | PR#6 rect (20.2,19.605;43.245,20.99) | bbox==rect True | plain rect False | area 0.9964 of rect
+  SRAM#4 @189.9,514.78 A56 (311.925,554.785;334.97,556.12) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#5 @546.2,514.78 A56 (668.225,554.785;691.27,556.12) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#6 @902.5,514.78 A56 (1024.525,554.785;1047.57,556.12) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+  SRAM#7 @1258.8,514.78 A56 (1380.825,554.785;1403.87,556.12) | SRAM-local (122.025,40.005;145.07,41.34) | ypredec1-local (20.2,22.585;43.245,23.92) | PR#6 rect (20.2,22.585;43.245,23.92) | bbox==rect True | plain rect True | area 1.0000 of rect
+pieces per SRAM instance: {'SRAM#0 @ 189.9,203.49': 2, 'SRAM#1 @ 546.2,203.49': 2, 'SRAM#2 @ 902.5,203.49': 2, 'SRAM#3 @ 1258.8,203.49': 2, 'SRAM#4 @ 189.9,514.78': 2, 'SRAM#5 @ 546.2,514.78': 2, 'SRAM#6 @ 902.5,514.78': 2, 'SRAM#7 @ 1258.8,514.78': 2}
+pre-existing N-well inside the PR #6 rectangles, ypredec1-local um (placement 0): ['(20.2,19.605;43.125,19.61)']
+
+example placement path of ypredec1_3v256x8m81: dla_engine_chip / gf180mcu_ocd_ip_sram__sram256x8m8wm1 / control_3v256x8_3v256x8m81 / ypredec1_3v256x8m81 ; full transform r0 *1 648.025,532.2
+ypredec1 origin in SRAM-local um, over all placements: ['101.825,17.42']
+
+C1 VERDICT: PASS: only 21/0 differs, 16 rectangles = 2 per SRAM x 8, at the PR #6 positions

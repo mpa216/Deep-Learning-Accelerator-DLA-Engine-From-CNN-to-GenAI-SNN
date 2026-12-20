@@ -1,0 +1,10 @@
+REF  /tmp/a56fix/sram256_orig_d41c744.gds cells 590 dbu 0.001 top cells ['gf180mcu_ocd_ip_sram__sram256x8m8wm1']
+TEST /tmp/a56fix/a56_main.gds cells 742 dbu 0.001 top cells ['dla_engine_chip']
+
+REF cells compared: 590
+  identical in TEST          : 590
+  differing in TEST          : 0
+  missing in TEST            : 0
+  identical but stored differently (arrays/shape types/text presentation): 0
+wall 1.08 s, maxrss 100712 kB
+exit 0

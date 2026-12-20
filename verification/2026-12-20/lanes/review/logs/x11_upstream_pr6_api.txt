@@ -1,0 +1,15 @@
+x11 - upstream PR #6 facts (public GitHub API, fetched 2026-12-20; saved copy of the PR object: ../../../api/pr6.json)
+Source URLs: api.github.com/repos/RTimothyEdwards/gf180mcu_ocd_ip_sram/pulls/6, .../pulls/6/files, .../pulls/6/commits,
+             .../compare/d41c744...f8f374d
+PR #6 state: open, merged=False, mergeable_state=clean, 2 commits, 8 files, +8/-0 lines.
+  commit d112027 (TimothyJNewman, 2026-12-18T21:12Z) parent d41c744 "Placed Nwell in gaps to fix latch-up violation"
+  commit 1f9101d (2026-12-20T01:01Z) = merge of upstream main f8f374d into the PR branch (head = 1f9101d, base = f8f374d)
+Files: GDS (binary) + magic/ypredec1_3v<N>x8m81.mag for each of 64x8 / 256x8 / 512x8 / 1024x8. No LEF/lib/spice/cdl/v change.
+.mag change (256x8, hunk after 'timestamp 1765833960', under << nwell >>):
+    rect 4040 3921 8649 4198   -> x 0.005 um (magscale 1 10) = (20.2,19.605)-(43.245,20.99)
+    rect 4040 4517 8649 4784   -> (20.2,22.585)-(43.245,23.92)
+  EXPECTED: same rectangles as the GDS change.  ACTUAL: identical to the 2 BOUNDARY records found in the GDS (x5_bytes.txt). PASS
+upstream main moved after d41c744: compare d41c744...f8f374d = 2 commits (aaf6874 "Initialize SRAM contents to x instead of 0",
+  f8f374d merge of PR #4), files: the behavioural .v of 1024x8/256x8/512x8 only (mem init 8'd0 -> 8'bx). No layout change.
+  => PR #6 GDS for 256x8 = d41c744 GDS + 128 B (x5_bytes.txt); A56's patched SRAM equals upstream-main-after-PR#6 in layout.
+  => if A56 ever takes the whole upstream cell directory instead of just GDS/.mag, its .v sim model changes (init X, not 0).

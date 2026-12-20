@@ -1,0 +1,11 @@
+SRAM cells in chip: ['A56__gf180mcu_ocd_ip_sram__sram256x8m8wm1']
+A56__gf180mcu_ocd_ip_sram__sram256x8m8wm1: 8 placements
+  placement disp 1608.8,945.22 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '41/0', '46/0', '81/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 1252.5,945.22 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '34/4', '41/0', '46/0', '81/0']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 896.2,945.22 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '34/4', '41/0', '46/0', '81/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 896.2,1256.51 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '34/4', '46/0', '81/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 539.9,945.22 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '34/4', '41/0', '46/0', '81/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 539.9,1256.51 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '46/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 1608.8,1256.51 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '34/4', '46/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+  placement disp 1252.5,1256.51 mirror True rot 0.0: non-SRAM well/diff/poly/contact shapes in window: none; other layers: ['0/0', '46/0', '81/4']; well/diff/poly shapes overlapping the gaps: 0
+2.02 s 154616 KB
